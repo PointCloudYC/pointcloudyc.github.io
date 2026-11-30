@@ -1,0 +1,7 @@
+# LaTeX build artifacts; keep the canonical CV source and compiled PDF tracked.
+/static/cv/*.aux
+/static/cv/*.fdb_latexmk
+/static/cv/*.fls
+/static/cv/*.log
+/static/cv/*.out
+/static/cv/*.synctex.gz
