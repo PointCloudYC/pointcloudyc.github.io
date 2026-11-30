@@ -1,0 +1,20 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "academic-site-preview",
+      "runtimeExecutable": "uv",
+      "runtimeArgs": [
+        "run",
+        "--no-project",
+        "python",
+        "-m",
+        "http.server",
+        "4321",
+        "--bind",
+        "127.0.0.1"
+      ],
+      "port": 4321
+    }
+  ]
+}

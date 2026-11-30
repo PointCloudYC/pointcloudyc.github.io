@@ -5,3 +5,10 @@
 /static/cv/*.log
 /static/cv/*.out
 /static/cv/*.synctex.gz
+
+# Local archives and tool settings are not website content.
+/.legacy-astro-backup/
+/.claude/settings.local.json
+/.claude/worktrees/
+/.agents/
+.DS_Store
