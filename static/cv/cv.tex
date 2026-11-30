@@ -28,9 +28,11 @@
 \setlength{\emergencystretch}{2em}
 \raggedright
 \raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
 \titleformat{\section}{\large\scshape}{}{0pt}{}[\titlerule]
 \titlespacing*{\section}{0pt}{10pt}{5pt}
-\setlist[itemize]{leftmargin=1.6em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[itemize]{leftmargin=1.6em,itemsep=2pt,topsep=3pt,parsep=0pt}
 \newcommand{\cvsection}[2]{\Needspace{5\baselineskip}\section{\texorpdfstring{{\normalfont #1}\hspace{5pt}}{}#2}}
 \newcommand{\cvheading}[1]{\Needspace{4\baselineskip}\par\vspace{4pt}\textbf{#1}\par}
 \newcommand{\appointment}[4]{\Needspace{4\baselineskip}\textbf{#1}\hfill #2\\\textit{#3}\hfill\textit{#4}\par}
@@ -48,13 +50,13 @@
 \small
 
 \cvsection{\faLightbulbO}{Research Interests}
-\textbf{3D point-cloud processing and change detection (PCCD)}; semantic and instance segmentation; weakly supervised, long-tailed and label-efficient learning; geometric reasoning across repeated surveys and acquisition types; \textbf{agentic AI for 3D perception}, including tool orchestration, verification and adaptive processing; multimodal foundation models and 2D/3D LLMs; dataset and benchmark construction; scan-to-BIM, construction monitoring, remote sensing and GIS.
+\textbf{3D perception for built environments}, with a focus on point-cloud change detection (PCCD), semantic and instance segmentation, and weakly supervised and long-tailed learning. \textbf{Agentic AI and multimodal foundation models} for adaptive 3D processing, tool orchestration and verification. Applications include scan-to-BIM, construction monitoring and remote sensing, supported by dataset development and reproducible evaluation.
 
 \cvsection{\faStar}{Research Highlights}
 \begin{itemize}
-\item \textbf{Label-efficient 3D learning:} first-author research on industrial segmentation and long-tailed learning; current PCCD work studies sparse point labels, cross-epoch geometric cues, and the distinction between training, calibration and assessment budgets.
-\item \textbf{Agentic 3D perception:} ongoing research on registration-tool orchestration and verification (AgentReg), preprocessing-policy evaluation (AgentPrep), and measurement-aware change-map assessment (AgentCD), with explicit fixed-policy baselines and failure analysis.
-\item \textbf{Research to engineering practice:} Industrial3D dataset and benchmark; reproducible point-cloud software; team contributions to AI-enabled construction monitoring recognized by the CIC AI Award 2026 and AEII 2026.
+\item \textbf{Label-efficient 3D learning:} First-author work on industrial point-cloud segmentation and long-tailed learning. Current change-detection research combines sparse point labels with cross-epoch geometry and distinguishes training, calibration and assessment budgets.
+\item \textbf{Agentic 3D perception:} Ongoing research on adaptive preprocessing, registration-tool orchestration and verification, and change-map assessment. Evaluation compares adaptive workflows with fixed policies and examines computational cost and failure modes.
+\item \textbf{Research to engineering practice:} Developed the Industrial3D dataset and benchmark and released point-cloud research software. Contributed to AI-enabled construction monitoring projects recognized by the CIC AI Award 2026 and AEII 2026.
 \end{itemize}
 
 \cvsection{\faFileTextO}{Publications}
@@ -63,24 +65,24 @@
 \cvheading{Preprints and Papers in Preparation}
 \begin{itemize}
 \item \me, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, and J. C. P. Cheng, ``Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure,'' \href{https://arxiv.org/abs/2603.28660}{arXiv:2603.28660}, 2026. \textit{Preprint.}
-\item \me, Z. Liang, B. Wang, M. Chen, B. Sun, M. Li*, W. Yao, and J. C. P. Cheng*, ``Multi-class 3D point cloud change detection from sparse point labels: DeltaQuery and its complementarity with handcrafted geometry,'' 2026. \textit{Submitted to ISPRS Journal of Photogrammetry and Remote Sensing.}
+\item \me, Z. Liang, B. Wang, M. Chen, B. Sun, M. Li*, W. Yao, and J. C. P. Cheng*, ``Multi-class 3D point cloud change detection from sparse point labels: DeltaQuery and its complementarity with handcrafted geometry,'' 2026. \textit{Under review.}
 \item \me\ et al., ``DeltaCue: Bidirectional cross-epoch geometry as input and supervision for multi-class 3D point cloud change detection,'' 2026. \textit{Manuscript in preparation.}
 \item \me, H. Yue, Q. Han, D. Hu, Z. Liang, B. Wang, M. Li, W. Yao, and J. C. P. Cheng*, ``Label budgets and operating points for 3D point-cloud change detection'' (SixSensor), 2026. \textit{Manuscript in preparation.}
 \end{itemize}
 
 \cvheading{Published Journal Papers}
 \begin{itemize}
-\item \me, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, and W. Yao*, ``Resolving primitive-sharing ambiguity in long-tailed TLS-based industrial MEP point cloud segmentation via spatial context constraints,'' \textit{Advanced Engineering Informatics}, vol. 77, article 105394, 2027 (published online in 2026). \href{https://doi.org/10.1016/j.aei.2026.105394}{DOI: 10.1016/j.aei.2026.105394}.
+\item \me, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, and W. Yao*, ``Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial MEP Point Cloud Segmentation via Spatial Context Constraints,'' \textit{Advanced Engineering Informatics}, vol. 77, article 105394, 2027 (published online in 2026). \href{https://doi.org/10.1016/j.aei.2026.105394}{DOI: 10.1016/j.aei.2026.105394}.
 \item H. Yue, Q. Wang, \me, D. Hu, J. Yang, and Z. Guo, ``Deep learning framework for point cloud instance segmentation in construction sites,'' \textit{Automation in Construction}, vol. 191, article 107159, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107159}{DOI: 10.1016/j.autcon.2026.107159}.
-\item S. Jing and \me*, ``From Geometric Labels to Semantic Understanding of Indoor Building Components Using Multimodal Large Language Models,'' \textit{Automation in Construction}, vol. 190, article 107117, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107117}{DOI: 10.1016/j.autcon.2026.107117}.
+\item S. Jing and \me*, ``From geometric labels to semantic understanding of indoor building components using multimodal large language models,'' \textit{Automation in Construction}, vol. 190, article 107117, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107117}{DOI: 10.1016/j.autcon.2026.107117}.
 \item Q. Han, Z. Wang, \me*, Z. Hou, and T. Yao, ``Semi-Supervised AI for Architectural Heritage Classification and Style Lineage Discovery in Chinese Traditional Settlements,'' \textit{ISPRS International Journal of Geo-Information}, vol. 15, no. 5, article 221, 2026.
 \item B. Wang, Z. Chen, M. Li, Q. Wang, \me, and J. C. P. Cheng, ``Omni-Scan2BIM: A ready-to-use Scan2BIM approach based on vision foundation models for MEP scenes,'' \textit{Automation in Construction}, vol. 162, article 105384, 2024.
-\item \me, B. Yang, J. C. P. Cheng*, V. J. L. Gan*, B. Wang, and J. Yang, ``Label-efficient semantic segmentation of large-scale industrial point clouds using weakly supervised learning,'' \textit{Automation in Construction}, vol. 148, article 104757, 2023.
 \item D. Hu, V. J. L. Gan, and \me, ``Robot-assisted mobile scanning for automated 3D reconstruction and point cloud semantic segmentation of building interiors,'' \textit{Automation in Construction}, vol. 152, article 104949, 2023.
-\item \me, J. C. P. Cheng*, B. Wang, and V. J. L. Gan*, ``Automated Classification of Piping Components from 3D LiDAR Point Clouds using SE-PseudoGrid,'' \textit{Automation in Construction}, vol. 139, article 104300, 2022.
+\item \me, B. Yang, J. C. P. Cheng*, V. J. L. Gan*, B. Wang, and J. Yang, ``Label-efficient semantic segmentation of large-scale industrial point clouds using weakly supervised learning,'' \textit{Automation in Construction}, vol. 148, article 104757, 2023.
 \item Q. Han, \me*, Y. Deng, and P. Liu, ``Towards Classification of Architectural Styles of Chinese Traditional Settlements Using Deep Learning: A Dataset, a New Framework, and Its Interpretability,'' \textit{Remote Sensing}, vol. 14, no. 20, 2022.
-\item B. Wang, Q. Wang, J. C. P. Cheng, C. Song, and \me, ``Vision-assisted BIM reconstruction from 3D LiDAR point clouds for MEP scenes,'' \textit{Automation in Construction}, vol. 133, article 103997, 2022.
 \item B. Wang, Q. Wang*, J. C. P. Cheng*, and \me, ``Object verification based on deep learning point feature comparison for scan-to-BIM,'' \textit{Automation in Construction}, vol. 142, article 104515, 2022.
+\item \me, J. C. P. Cheng*, B. Wang, and V. J. L. Gan*, ``Automated classification of piping components from 3D LiDAR point clouds using SE-PseudoGrid,'' \textit{Automation in Construction}, vol. 139, article 104300, 2022.
+\item B. Wang, Q. Wang, J. C. P. Cheng, C. Song, and \me, ``Vision-assisted BIM reconstruction from 3D LiDAR point clouds for MEP scenes,'' \textit{Automation in Construction}, vol. 133, article 103997, 2022.
 \item \me, B. Wang, V. J. L. Gan, M. Wang, and J. C. P. Cheng*, ``Automated semantic segmentation of industrial point clouds using ResPointNet++,'' \textit{Automation in Construction}, vol. 130, article 103874, 2021.
 \item B. Wang, \me, H. Luo, J. C. P. Cheng, and Q. Wang, ``Fully automated generation of parametric BIM for MEP scenes based on terrestrial laser scanning data,'' \textit{Automation in Construction}, vol. 125, article 103615, 2021.
 \end{itemize}
@@ -106,9 +108,9 @@ Advisor: Prof. Zhongliang Fu.
 \appointment{Anhui University of Science and Technology}{Anhui, China}{B.S., Geographic Information System (GIS)}{Sep 2007--Jun 2011}
 
 \cvsection{\faFlask}{Research \& Professional Experience}
-\appointment{Hong Kong University of Science and Technology}{Hong Kong}{Research Associate, Department of Civil and Environmental Engineering}{2026--Present}
+\appointment{Hong Kong University of Science and Technology}{Hong Kong}{Research Associate, BIM Lab}{2026--Present}
 \begin{itemize}
-\item Research on point-cloud change detection and agentic 3D perception; construction monitoring with geometric, learning-based and BIM-linked methods.
+\item Work with Prof. Jack C. P. Cheng in the Department of Civil and Environmental Engineering on point-cloud change detection, agentic 3D perception and BIM-based construction monitoring.
 \end{itemize}
 \appointment{Geography Institute of Guangzhou, Guangdong Academy of Sciences}{Guangzhou, China}{Research Scientist (Associate Researcher)}{Sep 2022--2026}
 \begin{itemize}
@@ -137,7 +139,7 @@ Advisor: Prof. Zhongliang Fu.
 \end{itemize}
 
 \cvsection{\faCogs}{Technical Skills}
-\textbf{Agentic AI \& 3D Tool Orchestration:} LLM/VLM tool-use workflows; structured observations and action interfaces; planner--verifier separation; registration-candidate verification; adaptive tool scheduling; fixed-policy baselines, cost-aware evaluation and failure analysis. Research applications include AgentReg, AgentPrep and AgentCD.
+\textbf{Agentic AI \& 3D Tool Orchestration:} LLM/VLM tool-use workflows for preprocessing, registration and change assessment; structured observations and action interfaces; planner--verifier separation; adaptive tool scheduling; fixed-policy baselines, cost-aware evaluation and failure analysis.
 
 \textbf{Point-Cloud Change Detection:} Bi-temporal and multi-class PCCD; sparse point-label supervision; Siamese KPConv and multi-scale query heads; bidirectional cross-epoch geometric cues; geometric forests; label-budget design, threshold calibration and uncertainty-aware assessment.
 
