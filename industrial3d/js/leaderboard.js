@@ -60,12 +60,14 @@
       const paradigmClass = PARADIGM_COLORS[e.paradigm] || '';
       const miouColor = mIoUColor(e.miou);
       const width = barWidth(e.miou);
-      const oaStr = e.oa !== null ? e.oa.toFixed(2) + '%' : '—';
-      const methodLink = e.paper_url
-        ? '<a href="' + e.paper_url + '" target="_blank" rel="noopener">' + escHtml(e.method) + '</a>'
+      const oaStr = (e.oa !== null && e.oa !== undefined) ? e.oa.toFixed(2) + '%' : '—';
+      const paperHref = safeUrl(e.paper_url);
+      const codeHref  = safeUrl(e.code_url);
+      const methodLink = paperHref
+        ? '<a href="' + escHtml(paperHref) + '" target="_blank" rel="noopener noreferrer">' + escHtml(e.method) + '</a>'
         : escHtml(e.method);
-      const codeLink = e.code_url
-        ? '<a href="' + e.code_url + '" target="_blank" rel="noopener" class="code-link" title="Code / Repo">⎘</a>'
+      const codeLink = codeHref
+        ? '<a href="' + escHtml(codeHref) + '" target="_blank" rel="noopener noreferrer" class="code-link" title="Code / Repo">⎘</a>'
         : '<span style="color:var(--text-muted)">—</span>';
       const verifiedHtml = e.verified
         ? '<span class="verified-badge">✓ verified</span>'
@@ -83,7 +85,7 @@
           '</div>' +
         '</td>' +
         '<td class="mono">' + oaStr + '</td>' +
-        '<td class="mono">' + (e.year || '—') + '</td>' +
+        '<td class="mono">' + escHtml(e.year || '—') + '</td>' +
         '<td>' + verifiedHtml + ' ' + codeLink + '</td>' +
       '</tr>';
     }).join('');
@@ -108,7 +110,7 @@
 
     thead.innerHTML = '<tr>' +
       '<th>Method</th><th>Labels</th>' +
-      classes.map(function (c) { return '<th>' + c + '</th>'; }).join('') +
+      classes.map(function (c) { return '<th>' + escHtml(c) + '</th>'; }).join('') +
       '<th>mIoU</th></tr>';
 
     tbody.innerHTML = withData.map(function (e) {
@@ -169,12 +171,21 @@
     });
   }
 
+  function safeUrl(u) {
+    if (!u || typeof u !== 'string') return '';
+    const trimmed = u.trim();
+    if (/^https:\/\//i.test(trimmed)) return trimmed;
+    if (/^[a-zA-Z0-9._/-]+$/.test(trimmed) && trimmed.indexOf('//') !== 0) return trimmed;
+    return '';
+  }
+
   function escHtml(str) {
     return String(str)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
   }
 
   function showError(msg) {

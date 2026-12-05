@@ -3,7 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Dataset — Industrial3D</title>
+  <link rel="canonical" href="https://pointcloudyc.github.io/industrial3d/dataset.html">
   <meta name="description" content="Industrial3D dataset details: 12 semantic classes, 13 areas from 7 water treatment facilities, 612.7M labeled points, scene gallery, and download instructions.">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/nav.js" defer></script>
@@ -53,7 +56,7 @@
         <span class="theme-icon-dark">☽</span>
         <span class="theme-icon-light">☀</span>
       </button>
-      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener" aria-label="GitHub">
+      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
         <span>GitHub</span>
       </a>
@@ -223,7 +226,7 @@
     <div class="grid-2" style="align-items:start">
       <div class="figure-block" data-zoom="image"
            data-full="assets/class_distribution_tiers.png"
-           data-caption="Long-tail distribution of 612.7M labeled points across 3 tiers. The 215:1 head:tail ratio drives the dual crisis. <a href='assets/class_distribution_tiers.png' target='_blank' rel='noopener'>Open full resolution ↗</a>">
+           data-caption="Long-tail distribution of 612.7M labeled points across 3 tiers. The 215:1 head:tail ratio drives the dual crisis.">
         <picture>
           <source srcset="assets/class_distribution_tiers.webp" type="image/webp">
           <img
@@ -299,7 +302,7 @@
 
     <div class="figure-block" style="margin-bottom:1.5rem" data-zoom="image"
          data-full="assets/scene_gallery_v1.png"
-         data-caption="Scene gallery: 4 representative rooms showing annotated point clouds from training and test areas. <a href='assets/scene_gallery_v1.png' target='_blank' rel='noopener'>Open full resolution ↗</a>">
+         data-caption="Scene gallery: 4 representative rooms showing annotated point clouds from training and test areas.">
       <picture>
         <source srcset="assets/scene_gallery_v1.webp" type="image/webp">
         <img
@@ -384,7 +387,7 @@
 
     <div class="figure-block" style="margin-top:1.5rem" data-zoom="image"
          data-full="assets/scene_gallery_more_v1.png"
-         data-caption="Additional scenes showing the diversity of industrial environments across the 13 areas. <a href='assets/scene_gallery_more_v1.png' target='_blank' rel='noopener'>Open full resolution ↗</a>">
+         data-caption="Additional scenes showing the diversity of industrial environments across the 13 areas.">
       <picture>
         <source srcset="assets/scene_gallery_more_v1.webp" type="image/webp">
         <img
@@ -473,21 +476,21 @@
         <div class="download-icon">📄</div>
         <div class="download-title">Paper (arXiv)</div>
         <div class="download-desc">Read the full paper including dataset construction protocol, annotation methodology, benchmark results, and analysis.</div>
-        <a href="https://arxiv.org/abs/2603.28660" class="btn btn-primary btn-sm" target="_blank" rel="noopener">arXiv:2603.28660 →</a>
+        <a href="https://arxiv.org/abs/2603.28660" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">arXiv:2603.28660 →</a>
       </div>
 
       <div class="download-card">
         <div class="download-icon">⎘</div>
         <div class="download-title">GitHub Repository</div>
         <div class="download-desc">Benchmark code, PyTorch implementations, training configs, and evaluation scripts. Pre-trained models released upon acceptance.</div>
-        <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline btn-sm" target="_blank" rel="noopener">github.com/PointCloudYC/Industrial3D →</a>
+        <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">github.com/PointCloudYC/Industrial3D →</a>
       </div>
 
       <div class="download-card">
         <div class="download-icon">🗂</div>
         <div class="download-title">Preview Materials</div>
         <div class="download-desc">RGB + ground-truth videos and renders for 4 representative rooms. Available on Google Drive now.</div>
-        <a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="btn btn-outline btn-sm" target="_blank" rel="noopener">Google Drive →</a>
+        <a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Google Drive →</a>
       </div>
 
       <div class="download-card">
@@ -539,9 +542,9 @@
       <div>
         <p class="footer-col-title">Links</p>
         <ul class="footer-links">
-          <li><a href="https://arxiv.org/abs/2603.28660" class="footer-link" target="_blank" rel="noopener">Paper (arXiv)</a></li>
-          <li><a href="https://github.com/PointCloudYC/Industrial3D" class="footer-link" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener">Google Drive</a></li>
+          <li><a href="https://arxiv.org/abs/2603.28660" class="footer-link" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a></li>
+          <li><a href="https://github.com/PointCloudYC/Industrial3D" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive</a></li>
           <li><a href="submit.html#cite" class="footer-link">Cite</a></li>
           <li><a href="https://pointcloudyc.github.io" class="footer-link">← Author Homepage</a></li>
         </ul>
