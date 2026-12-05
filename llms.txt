@@ -55,9 +55,9 @@
 - **Deep learning-based scan-to-BIM framework for complex MEP scene using laser scanning data** — C. Yin, B. Wang, J. C. P. Cheng. *ICCBEI*, 2019. (Best Paper Award)
 - **Digital modelling layer: two digital modelling methods** (Book Chapter) — C. Yin, B. Wang, K. Chen, H. Liu, C. Huang, J. C. P. Cheng*, L. Chen. *Digital Twins in the Built Environment: Fundamentals, Principles and Applications*, ICE Publishing, pp. 101–159, 2022.
 
-## Grants, Honors, Teaching & Service
+## Honors, Teaching & Service
 
-- **Grants & Funded Projects**: Guangdong Province Overseas Postdoctoral Talent Support Program (PI, Jun 2023–2025); China Postdoctoral Science Foundation (PI, Sep 2023–Dec 2024); National Natural Science Foundation of China (Co-PI, Jan 2021–Dec 2023); Hong Kong ITF HK$3.4M Automated BIM Generation (Key Participant, PI: Prof. Jack C. P. Cheng, HKUST, Oct 2018–Dec 2021); Hong Kong ITF HK$6.06M 3D Geodatabase Framework (Key Participant, PI: Prof. Wenzhong Shi, PolyU, Aug 2017–Jun 2018).
+- **Grants & Funded Projects**: Listed in the [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf).
 - **Honors & Awards**: Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, *OmniBuilt–Delta* team with HKUST, CEDD, TYFRON); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, team member); Best Paper Award, ICCBEI 2019.
 - **Teaching & Mentoring**: Primary Instructor in GIS, Hengyang Normal University (2013–2018); Teaching Assistant & Guest Lecturer, HKUST (2020–2021); Research mentoring of Ph.D., M.Phil./M.Sc., and undergraduate students at HKUST and GIG (guided Shuju Jing to publication in *Automation in Construction*, vol. 190, 2026, corresponding author).
 - **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
