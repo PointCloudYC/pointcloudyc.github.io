@@ -1,4 +1,75 @@
+# AI search & citation bots
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: Claude-User
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+# LLM knowledge bots
+User-agent: GPTBot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /omnibuilt-delta/
+
+# Major search engines
+User-agent: Googlebot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: Bingbot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+User-agent: Applebot
+Allow: /
+Disallow: /omnibuilt-delta/
+
+# Disallow bulk SEO & junk scrapers
+User-agent: Bytespider
+Disallow: /
+
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: BLEXBot
+Disallow: /
+
+User-agent: DataForSeoBot
+Disallow: /
+
+# Default crawler policy
 User-agent: *
 Allow: /
+Disallow: /omnibuilt-delta/
 
 Sitemap: https://pointcloudyc.github.io/sitemap.xml

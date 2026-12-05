@@ -1,0 +1,4 @@
+Contact: https://github.com/PointCloudYC
+Expires: 2027-12-02T00:00:00Z
+Preferred-Languages: en, zh
+Canonical: https://pointcloudyc.github.io/.well-known/security.txt

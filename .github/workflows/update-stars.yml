@@ -1,0 +1,73 @@
+name: Update GitHub Stars
+
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stars:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Fetch star counts
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - << 'EOF'
+          import datetime, json, os, urllib.request
+
+          path = "static/data/stars.json"
+          with open(path, "r", encoding="utf-8") as f:
+              current = json.load(f)
+
+          repos = current.get("repos", {})
+          token = os.environ.get("GITHUB_TOKEN", "")
+          headers = {"Accept": "application/vnd.github+json", "User-Agent": "pointcloudyc-stars-sync"}
+          if token:
+              headers["Authorization"] = f"Bearer {token}"
+
+          updated_repos = {}
+          changed = False
+          for repo, old_val in repos.items():
+              req = urllib.request.Request(f"https://api.github.com/repos/{repo}", headers=headers)
+              try:
+                  with urllib.request.urlopen(req, timeout=15) as resp:
+                      data = json.loads(resp.read().decode("utf-8"))
+                      cnt = data.get("stargazers_count")
+                      if isinstance(cnt, int):
+                          updated_repos[repo] = cnt
+                          if cnt != old_val:
+                              changed = True
+                          continue
+              except Exception as exc:
+                  print(f"Warning: failed to fetch {repo}: {exc}")
+              updated_repos[repo] = old_val
+
+          if changed:
+              payload = {
+                  "updated": datetime.date.today().isoformat(),
+                  "repos": updated_repos,
+              }
+              with open(path, "w", encoding="utf-8") as f:
+                  json.dump(payload, f, indent=2)
+                  f.write("\n")
+              print("Updated static/data/stars.json")
+          else:
+              print("No star count changes; skipping write.")
+          EOF
+
+      - name: Commit changes if any
+        run: |
+          if ! git diff --quiet static/data/stars.json; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add static/data/stars.json
+            git commit -m "chore: update cached GitHub star counts"
+            git push
+          fi

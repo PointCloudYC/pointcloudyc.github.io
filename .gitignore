@@ -12,3 +12,7 @@
 /.claude/worktrees/
 /.agents/
 .DS_Store
+.playwright-mcp/console-2026-11-30T12-38-43-169Z.log
+.playwright-mcp/console-2026-11-30T12-41-02-136Z.log
+.playwright-mcp/console-2026-11-30T12-41-17-835Z.log
+.playwright-mcp/console-2026-11-30T12-44-00-745Z.log

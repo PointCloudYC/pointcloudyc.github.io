@@ -1,0 +1,9 @@
+include:
+  - .well-known
+exclude:
+  - AGENTS.md
+  - CLAUDE.md
+  - static/img/papers/MANIFEST.md
+  - .claude
+  - .github
+  - .gitignore
