@@ -224,16 +224,46 @@ img {
 
 /* ===== Link bar & anti-scraper reveal ===== */
 .links {
-  margin-top: 12px;
-  font-size: 13px;
+  margin-top: 14px;
+  font-size: 12.5px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 6px 14px;
+  gap: 6px 8px;
 }
 
 .links a,
-.links button,
+.links button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  background: var(--paper-alt);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 4px 10px;
+  margin: 0;
+  font: inherit;
+  font-weight: 500;
+  color: var(--accent-strong);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease, transform 0.15s ease;
+}
+
+.links a.link-primary {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.links a:hover,
+.links button:hover {
+  color: var(--ember);
+  border-color: var(--ember);
+  background: var(--paper);
+  transform: translateY(-1px);
+}
+
 .pub-links a,
 .pub-links button {
   display: inline-flex;
@@ -247,19 +277,12 @@ img {
   font: inherit;
   color: var(--accent);
   cursor: pointer;
-  transition: color 0.15s ease, transform 0.15s ease;
+  transition: color 0.15s ease;
 }
 
-.links a:hover,
-.links button:hover,
 .pub-links a:hover,
 .pub-links button:hover {
   color: var(--ember);
-}
-
-.links a:hover,
-.links button:hover {
-  transform: translateY(-1px);
 }
 
 .ico {
@@ -441,11 +464,12 @@ h3 {
   border-top: 3px solid var(--accent);
   border-radius: 8px;
   padding: 14px 15px;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
 }
 
 .pillar-card:hover {
   transform: translateY(-2px);
+  border-color: var(--accent) var(--line-strong) var(--line-strong);
   box-shadow: 0 12px 24px -14px rgba(28, 29, 33, 0.22);
 }
 
@@ -562,7 +586,7 @@ h3 {
   border: 1px solid var(--line);
   border-radius: 10px;
   background: rgba(251, 250, 246, 0.85);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .pub-card.has-thumb {
@@ -572,6 +596,7 @@ h3 {
 
 .pub-card:hover {
   transform: translateY(-2px);
+  border-color: var(--line-strong);
   box-shadow: 0 14px 28px -16px rgba(28, 29, 33, 0.22);
 }
 
@@ -764,6 +789,12 @@ h3 {
   border-radius: 8px;
   background: rgba(251, 250, 246, 0.85);
   padding: 12px 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.teach-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 10px 20px -14px rgba(28, 29, 33, 0.18);
 }
 
 .teach-card p {
@@ -1082,5 +1113,33 @@ h3 {
   .filter-count {
     margin-left: 0;
     width: 100%;
+  }
+}
+
+/* ===== Print styles ===== */
+@media print {
+  body {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #000000;
+    font-size: 11pt;
+  }
+
+  #progress-bar,
+  .section-rail,
+  .back-to-top,
+  .topnav,
+  .filter-bar,
+  .gallery-dots,
+  .lightbox {
+    display: none !important;
+  }
+
+  .pub-card,
+  .pillar-card,
+  .teach-card {
+    break-inside: avoid;
+    box-shadow: none !important;
+    background: #ffffff !important;
   }
 }

@@ -92,8 +92,8 @@
 
     if (emailBtn) {
       emailBtn.addEventListener('click', function () {
-        var user = ['chao', 'yin'].join('');
-        var host = ['ust', 'hk'].join('.');
+        var user = ['cyin', 'ac'].join('');
+        var host = ['connect', 'ust', 'hk'].join('.');
         var addr = user + '@' + host;
 
         var link = document.createElement('a');

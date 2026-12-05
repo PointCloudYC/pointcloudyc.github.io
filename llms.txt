@@ -58,6 +58,6 @@
 ## Honors, Teaching & Service
 
 - **Grants & Funded Projects**: Listed in the [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf).
-- **Honors & Awards**: Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, *OmniBuilt–Delta* team with HKUST, CEDD, TYFRON); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, team member); Best Paper Award, ICCBEI 2019.
+- **Honors & Awards**: Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, Project Manager, *OmniBuilt–Delta* team with HKUST, CEDD, TYFRON); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, Project Manager); Best Paper Award, ICCBEI 2019.
 - **Teaching & Mentoring**: Primary Instructor in GIS, Hengyang Normal University (2013–2018); Teaching Assistant & Guest Lecturer, HKUST (2020–2021); Research mentoring of Ph.D., M.Phil./M.Sc., and undergraduate students at HKUST and GIG (guided Shuju Jing to publication in *Automation in Construction*, vol. 190, 2026, corresponding author).
 - **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
