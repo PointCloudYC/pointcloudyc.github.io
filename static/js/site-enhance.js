@@ -59,6 +59,7 @@
 (function () {
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (reduced || !('IntersectionObserver' in window)) return;
+  document.documentElement.classList.add('has-io');
   var els = document.querySelectorAll('.reveal');
   var observer = new IntersectionObserver(function (entries, obs) {
     entries.forEach(function (entry) {
