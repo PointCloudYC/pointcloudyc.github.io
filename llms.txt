@@ -1,6 +1,7 @@
 # Dr. Chao YIN (尹超)
 
 > Research Associate in the BIM Lab, Department of Civil and Environmental Engineering, The Hong Kong University of Science and Technology (HKUST), working with Prof. Jack C. P. Cheng. Research focuses on 3D point-cloud processing for built environments, point-cloud change detection (PCCD), label-efficient and long-tailed 3D learning, multimodal foundation models, and agentic 3D perception for scan-to-BIM and construction monitoring.
+> Long-term vision: To make the built environment continuously computable—advancing 3D scene understanding from geometry and components to semantics, function, and physical change—so that label-efficient, agentic 3D perception keeps living digital twins synchronized with reality, enabling engineers, asset owners, and conservators to inspect, maintain, and plan infrastructure and heritage.
 
 ## Key Resources
 
@@ -11,6 +12,7 @@
 - [Google Scholar](https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en): Full citation metrics and publication index.
 - [GitHub](https://github.com/PointCloudYC): Open-source point-cloud research code and benchmarks.
 - [ORCID](https://orcid.org/0000-0002-8656-1874): Persistent researcher identifier (`0000-0002-8656-1874`).
+- [ResearchGate](https://www.researchgate.net/profile/Chao-Yin-7): Publication distribution, full-text requests, and academic network.
 
 ## Research Pillars
 
@@ -40,7 +42,7 @@
 - **Omni-Scan2BIM: A ready-to-use Scan2BIM approach based on vision foundation models for MEP scenes** — B. Wang, Z. Chen, M. Li, Q. Wang, C. Yin, J. C. P. Cheng. *Automation in Construction*, vol. 162, 105384, 2024. DOI: `10.1016/j.autcon.2024.105384`
 - **Robot-assisted mobile scanning for automated 3D reconstruction and point cloud semantic segmentation of building interiors** — D. Hu, V. J. L. Gan, C. Yin. *Automation in Construction*, vol. 152, 104949, 2023. DOI: `10.1016/j.autcon.2023.104949`
 - **Label-efficient semantic segmentation of large-scale industrial point clouds using weakly supervised learning** — C. Yin, B. Yang, J. C. P. Cheng*, V. J. L. Gan*, B. Wang, J. Yang. *Automation in Construction*, vol. 148, 104757, 2023. DOI: `10.1016/j.autcon.2023.104757`
-- **Towards Classification of Architectural Styles of Chinese Traditional Settlements Using Deep Learning: A Dataset, a New Framework, and Its Interpretability** — Q. Han, C. Yin*, Y. Deng, P. Liu. *Remote Sensing*, vol. 14, no. 20, 5000, 2022. DOI: `10.3390/rs14205000`
+- **Towards Classification of Architectural Styles of Chinese Traditional Settlements Using Deep Learning: A Dataset, a New Framework, and Its Interpretability** — Q. Han, C. Yin*, Y. Deng, P. Liu. *Remote Sensing*, vol. 14, no. 20, 5250, 2022. DOI: `10.3390/rs14205250`
 - **Object verification based on deep learning point feature comparison for scan-to-BIM** — B. Wang, Q. Wang*, J. C. P. Cheng*, C. Yin. *Automation in Construction*, vol. 142, 104515, 2022. DOI: `10.1016/j.autcon.2022.104515`
 - **Automated Classification of Piping Components from 3D LiDAR Point Clouds using SE-PseudoGrid** — C. Yin, J. C. P. Cheng*, B. Wang, V. J. L. Gan*. *Automation in Construction*, vol. 139, 104300, 2022. DOI: `10.1016/j.autcon.2022.104300`
 - **Vision-assisted BIM reconstruction from 3D LiDAR point clouds for MEP scenes** — B. Wang, Q. Wang, J. C. P. Cheng, C. Song, C. Yin. *Automation in Construction*, vol. 133, 103997, 2022. DOI: `10.1016/j.autcon.2021.103997`
@@ -53,7 +55,7 @@
 - **Automatic Geometry Extraction from Design Drawings and Design Compliance Checking for Steel Scaffolds** — B. Sun, B. Wang, C. Yin, B. García de Soto, J. C. P. Cheng. *Proceedings of the 43rd ISARC*, pp. 1920–1927, 2026. DOI: `10.22260/ISARC2026/0245`
 - **Automated Classification of Piping Components from 3D LiDAR Point Clouds using Deep Learning and Squeeze-Excite Mechanism** — C. Yin, J. C. P. Cheng*, B. Wang, V. J. L. Gan. *IPC*, 2022.
 - **Deep learning-based scan-to-BIM framework for complex MEP scene using laser scanning data** — C. Yin, B. Wang, J. C. P. Cheng. *ICCBEI*, 2019. (Best Paper Award)
-- **Digital modelling layer: two digital modelling methods** (Book Chapter) — C. Yin, B. Wang, K. Chen, H. Liu, C. Huang, J. C. P. Cheng*, L. Chen. *Digital Twins in the Built Environment: Fundamentals, Principles and Applications*, ICE Publishing, pp. 101–159, 2022.
+- **Digital modelling layer: two digital modelling methods** (Book Chapter) — C. Yin, B. Wang, K. Chen, H. Liu, C. Huang, J. C. P. Cheng*, L. Chen. *Digital Twins in the Built Environment: Fundamentals, Principles and Applications*, ICE Publishing, pp. 101–159, 2022. DOI: `10.1680/dtbe.65802.101`
 
 ## Honors, Teaching & Service
 

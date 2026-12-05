@@ -222,6 +222,13 @@ img {
   margin: 0 0 10px;
 }
 
+.hero-bio p.hero-vision {
+  margin-top: 10px;
+  padding-left: 12px;
+  border-left: 2.5px solid var(--accent);
+  color: var(--ink);
+}
+
 /* ===== Link bar & anti-scraper reveal ===== */
 .links {
   margin-top: 14px;
