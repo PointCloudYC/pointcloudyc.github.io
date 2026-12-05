@@ -92,6 +92,7 @@
 }
 
 \newcommand{\me}{\textbf{C. Yin}}
+\DeclareRobustCommand{\revlabel}[2]{[#1\the\numexpr#2-\value{enumi}\relax]}
 
 \begin{document}
 \thispagestyle{firstpage}
@@ -110,7 +111,7 @@
 \end{center}
 
 \cvsection{Research Profile}
-\textbf{Long-term vision:} Making the built environment continuously computable---advancing 3D scene understanding from geometry and components to semantics, function, and physical change through \textbf{label-efficient, agentic 3D perception} and \textbf{multimodal foundation models} for living digital twins, scan-to-BIM, construction monitoring, and heritage.
+\textbf{Long-term vision:} Making the built environment continuously computable---from geometry and semantics to physical change---through \textbf{label-efficient, agentic 3D perception} and \textbf{multimodal foundation models} for living digital twins, scan-to-BIM, construction monitoring, and heritage.
 \begin{itemize}
 \item \textbf{Label-efficient \& long-tailed 3D learning:} First-author work on industrial MEP segmentation (\textit{Automation in Construction}, 2021, 2022, 2023; \textit{Advanced Engineering Informatics}, 2027) and sparse-label PCCD combining cross-epoch geometry with explicit training, calibration, and assessment budgets.
 \item \textbf{Agentic 3D perception:} Ongoing research on adaptive preprocessing, planner--verifier separation, and change-map assessment, evaluated against fixed-policy baselines on accuracy, computational cost, and failure modes.
@@ -181,8 +182,9 @@ Advisor: Prof. Zhongliang Fu.
 \cvsection{Publications}
 \textit{Bold denotes my name; an asterisk (*) denotes corresponding author. Full citation profile on \href{https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en}{Google Scholar}.}
 
-\cvsub{Refereed Journal Articles (13)}
-\begin{enumerate}[label={[J\arabic*]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
+\cvsub{Refereed Journal Articles (14)}
+\begin{enumerate}[label={\revlabel{J}{15}},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
+\item F. Lin et al. (\me* and J. C. P. Cheng*, co-corresponding authors), ``Multi-Robot Inspection Planning for Built Infrastructure: Integrating Visual Quality Constraints and Reinforcement Learning,'' \textit{Automation in Construction}, 2026. \textit{Accepted.}
 \item \me, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, and W. Yao*, ``Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial MEP Point Cloud Segmentation via Spatial Context Constraints,'' \textit{Advanced Engineering Informatics}, vol. 77, article 105394, 2027 (published online in 2026). \href{https://doi.org/10.1016/j.aei.2026.105394}{DOI: 10.1016/j.aei.2026.105394}.
 \item H. Yue, Q. Wang, \me, D. Hu, J. Yang, and Z. Guo, ``Deep learning framework for point cloud instance segmentation in construction sites,'' \textit{Automation in Construction}, vol. 191, article 107159, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107159}{DOI: 10.1016/j.autcon.2026.107159}.
 \item S. Jing and \me*, ``From geometric labels to semantic understanding of indoor building components using multimodal large language models,'' \textit{Automation in Construction}, vol. 190, article 107117, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107117}{DOI: 10.1016/j.autcon.2026.107117}.
@@ -199,7 +201,7 @@ Advisor: Prof. Zhongliang Fu.
 \end{enumerate}
 
 \cvsub{Peer-Reviewed Conference Papers (5)}
-\begin{enumerate}[label={[C\arabic*]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
+\begin{enumerate}[label={\revlabel{C}{6}},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
 \item \me, B. Sun, D. Hu, B. Wang, M. Li, and J. C. P. Cheng, ``Industrial3D: A Large-Scale Industrial MEP Point Cloud Dataset and Benchmark for Complex Industrial Scene Understanding,'' \textit{Proceedings of the 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp. 1563--1569, 2026. \href{https://doi.org/10.22260/ISARC2026/0200}{DOI: 10.22260/ISARC2026/0200}.
 \item V. Gan, M. Li, J. Li, \me, and B. Wang, ``NUS3D: A BIM-Synthetic, Mobile-Scan and TLS Point Cloud Dataset for Robotic 3D Scene Understanding in Built Environment,'' \textit{Proceedings of the 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp. 1522--1529, 2026. \href{https://doi.org/10.22260/ISARC2026/0195}{DOI: 10.22260/ISARC2026/0195}.
 \item B. Sun, B. Wang, \me, B. Garc\'{i}a de Soto, and J. C. P. Cheng, ``Automatic Geometry Extraction from Design Drawings and Design Compliance Checking for Steel Scaffolds,'' \textit{Proceedings of the 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp. 1920--1927, 2026. \href{https://doi.org/10.22260/ISARC2026/0245}{DOI: 10.22260/ISARC2026/0245}.
@@ -208,15 +210,16 @@ Advisor: Prof. Zhongliang Fu.
 \end{enumerate}
 
 \cvsub{Book Chapter (1)}
-\begin{enumerate}[label={[B\arabic*]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
+\begin{enumerate}[label={\revlabel{B}{2}},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
 \item \me, B. Wang, K. Chen, H. Liu, C. Huang, J. C. P. Cheng*, and L. Chen, ``Digital modelling layer: two digital modelling methods,'' in \textit{Digital Twins in the Built Environment: Fundamentals, Principles and Applications}, ICE Publishing, 2022, pp. 101--159. \href{https://doi.org/10.1680/dtbe.65802.101}{DOI: 10.1680/dtbe.65802.101}.
 \end{enumerate}
 
-\cvsub{Preprints \& Manuscripts Under Review / in Preparation (4)}
-\begin{enumerate}[label={[P\arabic*]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
+\cvsub{Preprints \& Manuscripts Under Review / in Preparation (5)}
+\begin{enumerate}[label={\revlabel{P}{6}},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
 \item \me, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, and J. C. P. Cheng, ``Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure,'' \href{https://arxiv.org/abs/2603.28660}{arXiv:2603.28660}, 2026. \textit{Preprint.} (\href{https://github.com/PointCloudYC/Industrial3D}{Code \& Dataset})
 \item \me, Z. Liang, B. Wang, M. Chen, B. Sun, M. Li*, W. Yao, and J. C. P. Cheng*, ``Multi-class 3D point cloud change detection from sparse point labels: DeltaQuery and its complementarity with handcrafted geometry,'' 2026. \textit{Under review.}
 \item \me\ et al., ``DeltaCue: Bidirectional cross-epoch geometry as input and supervision for multi-class 3D point cloud change detection,'' 2026. \textit{Under review.}
+\item D. Hu et al. (\me*, corresponding author), ``Advancing Semantic Segmentation of Urban-Scale Point Clouds with PointMeta++,'' 2026. \textit{Under review.}
 \item \me, H. Yue, Q. Han, D. Hu, Z. Liang, B. Wang, M. Li, W. Yao, and J. C. P. Cheng*, ``Label budgets and operating points for 3D point-cloud change detection'' (SixSensor), 2026. \textit{Manuscript in preparation.}
 \end{enumerate}
 

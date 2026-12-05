@@ -1,7 +1,7 @@
 # Dr. Chao YIN (尹超)
 
-> Research Associate in the BIM Lab, Department of Civil and Environmental Engineering, The Hong Kong University of Science and Technology (HKUST), working with Prof. Jack C. P. Cheng. Research focuses on 3D point-cloud processing for built environments, point-cloud change detection (PCCD), label-efficient and long-tailed 3D learning, multimodal foundation models, and agentic 3D perception for scan-to-BIM and construction monitoring.
-> Long-term vision: To make the built environment continuously computable—advancing 3D scene understanding from geometry and components to semantics, function, and physical change—so that label-efficient, agentic 3D perception keeps living digital twins synchronized with reality, enabling engineers, asset owners, and conservators to inspect, maintain, and plan infrastructure and heritage.
+> Research Associate in the BIM Lab at HKUST, working with Prof. Jack C. P. Cheng. Research spans 3D point-cloud processing, point-cloud change detection (PCCD), label-efficient and long-tailed learning, multimodal foundation models, and agentic 3D perception for scan-to-BIM, construction monitoring, and heritage.
+> Long-term vision: To make the built environment continuously computable—from geometry and semantics to physical change—via label-efficient, agentic 3D perception that keeps living digital twins synchronized with reality.
 
 ## Key Resources
 
