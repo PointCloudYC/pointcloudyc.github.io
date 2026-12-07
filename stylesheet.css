@@ -198,22 +198,8 @@ img {
   font-weight: 400;
 }
 
-.role-title {
-  text-align: center;
-  font-family: var(--font-body);
-  font-weight: 700;
-  font-size: 12.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 10px 0 3px;
-}
-
-.role-sub {
-  text-align: center;
-  font-size: 14px;
-  color: var(--ink-soft);
-  margin: 0 0 14px;
+.hero-bio {
+  margin-top: 14px;
 }
 
 .hero-bio p {
@@ -230,6 +216,17 @@ img {
 }
 
 /* ===== Link bar & anti-scraper reveal ===== */
+.links-group {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.links-group .links {
+  margin-top: 0;
+}
+
 .links {
   margin-top: 14px;
   font-size: 12.5px;
@@ -506,6 +503,22 @@ h3 {
   margin: 0;
 }
 
+.pillar-card a {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-decoration-color: rgba(31, 92, 96, 0.35);
+  text-underline-offset: 2px;
+}
+
+.pillar-card a:hover {
+  color: var(--ember);
+  text-decoration-color: var(--ember);
+}
+
+.pub-card[id] {
+  scroll-margin-top: 24px;
+}
+
 /* ===== Lists (News, Honors, Service, Open Source) ===== */
 .clean-list {
   padding-left: 20px;
@@ -540,6 +553,10 @@ h3 {
 
 /* ===== Publications & Filters ===== */
 .pub-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 24px;
   font-size: 13.5px;
   color: var(--ink-soft);
   margin: 0 0 12px;

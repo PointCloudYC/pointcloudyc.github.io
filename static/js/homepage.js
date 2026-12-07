@@ -175,6 +175,18 @@
     });
 
     applyFilter('all');
+
+    function revealHashTarget() {
+      var hash = window.location.hash;
+      if (!hash || hash.indexOf('#pub-') !== 0) return;
+      var target = document.getElementById(hash.slice(1));
+      if (target && target.hidden) {
+        applyFilter('all');
+        target.scrollIntoView();
+      }
+    }
+    window.addEventListener('hashchange', revealHashTarget);
+    revealHashTarget();
   }
 
   // ---- BibTeX toggles & copy -------------------------------------------------
