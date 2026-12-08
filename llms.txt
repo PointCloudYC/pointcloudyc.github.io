@@ -5,7 +5,8 @@
 
 ## Key Resources
 
-- [Homepage](https://pointcloudyc.github.io/): Academic profile, research pillars, selected publications, funding, teaching, and open-source software.
+- [Homepage](https://pointcloudyc.github.io/): Academic profile, research pillars, selected publications, open-source software, honors, and service.
+- [Short Bio (Plain Text)](https://pointcloudyc.github.io/bio.txt): Concise third-person speaker biography.
 - [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf): Academic CV.
 - [Full BibTeX Bibliography](https://pointcloudyc.github.io/publications.bib): Machine-readable BibTeX entries for all 21 published papers, conference proceedings, book chapter, and preprints.
 - [Industrial3D Project & Benchmark](https://pointcloudyc.github.io/industrial3d/): Dataset overview, class taxonomy, and cross-paradigm leaderboard.
@@ -64,4 +65,4 @@
 - **Grants & Funded Projects**: Listed in the [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf).
 - **Honors & Awards**: Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, Project Manager, *OmniBuilt–Delta* team with HKUST, CEDD, TYFRON); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, Project Manager); Best Paper Award, ICCBEI 2019.
 - **Teaching & Mentoring**: Five years as University Lecturer (Primary Instructor) in GIS, Hengyang Normal University (2013–2018); Teaching Assistant & English Guest Lecturer, HKUST (2020–2021); Research mentoring of Ph.D., M.Phil./M.Sc., and undergraduate students at HKUST and GIG (guided Shuju Jing [published] and Fangzhou Lin [accepted] to *Automation in Construction*, 2026, corresponding / co-corresponding author).
-- **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
+- **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Artificial Intelligence Review* (`https://link.springer.com/journal/10462`), *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.

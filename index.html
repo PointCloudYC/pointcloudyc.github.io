@@ -149,7 +149,6 @@
   <a href="#news" data-label="News"></a>
   <a href="#publications" data-label="Publications"></a>
   <a href="#opensource" data-label="Code"></a>
-  <a href="#teaching" data-label="Teaching"></a>
   <a href="#honors" data-label="Honors"></a>
   <a href="#service" data-label="Service"></a>
 </nav>
@@ -166,7 +165,6 @@
     <a href="#research">Research</a>
     <a href="#publications">Publications</a>
     <a href="#opensource">Code</a>
-    <a href="#teaching">Teaching</a>
     <a href="industrial3d/">Industrial3D</a>
   </nav>
 
@@ -176,8 +174,8 @@
       <h1 class="name">Chao YIN <span class="name-zh">(尹超)</span></h1>
 
       <div class="hero-bio">
-        <p>I am a <strong>Research Associate in the BIM Lab at HKUST</strong>, working with <a href="https://facultyprofiles.hkust.edu.hk/profiles.php?profile=jack-chin-pang-cheng-cejcheng" target="_blank" rel="noopener noreferrer">Prof. Jack C. P. Cheng</a>. I earned my Ph.D. from HKUST (2022) and M.Phil. from Wuhan University (2013, advised by <a href="https://rsgis.whu.edu.cn/info/1004/7291.htm" target="_blank" rel="noopener noreferrer">Prof. Zhongliang Fu</a>).</p>
-        <p>My research spans <strong>3D point-cloud processing</strong>, <strong>change detection</strong>, <strong>label-efficient and long-tailed learning</strong>, and <strong>agentic 3D perception</strong> for scan-to-BIM, construction monitoring, and heritage.</p>
+        <p>I am a <strong>Research Associate in the BIM Lab at HKUST</strong>, working with <a href="https://facultyprofiles.hkust.edu.hk/profiles.php?profile=jack-chin-pang-cheng-cejcheng" target="_blank" rel="noopener noreferrer">Prof. Jack C. P. Cheng</a>. I received my Ph.D. from HKUST (2022) and M.Phil. from Wuhan University (2013).</p>
+        <p>My research spans <strong>3D point-cloud perception</strong>, <strong>change detection</strong>, <strong>label-efficient and long-tailed learning</strong>, and <strong>agentic 3D workflows</strong> for scan-to-BIM, construction monitoring, and heritage.</p>
         <p class="hero-vision"><strong>Long-term vision:</strong> To make the built environment continuously computable&mdash;from geometry and semantics to physical change&mdash;via label-efficient, agentic 3D perception that keeps living digital twins synchronized with reality.</p>
       </div>
 
@@ -204,10 +202,6 @@
         <div class="photo-frame">
           <img class="gallery-photo" id="gphoto" src="static/img/chaoyin2.webp" width="600" height="750" fetchpriority="high" decoding="async" alt="Portrait of Dr. Chao Yin">
         </div>
-        <div class="gallery-dots" role="group" aria-label="Portrait photo switcher">
-          <button type="button" class="gdot active" data-photo-idx="0" aria-label="Academic portrait" aria-pressed="true"></button>
-          <button type="button" class="gdot" data-photo-idx="1" aria-label="Family photo" aria-pressed="false"></button>
-        </div>
       </div>
     </div>
   </header>
@@ -220,18 +214,18 @@
       <div class="pillars-grid reveal">
         <article class="pillar-card">
           <span class="pillar-tag">01 &middot; 3D Perception</span>
-          <h3>Label-Efficient &amp; Long-Tailed Segmentation</h3>
-          <p>Resolving primitive-sharing geometric ambiguity and severe class imbalance in large-scale industrial TLS scans (<a href="industrial3d/"><em>Industrial3D</em></a>, <a href="#pub-longtail3d"><em>LongTail3D</em></a>, <a href="#pub-sqn"><em>SQN</em></a>, <a href="#pub-respointnet2"><em>ResPointNet++</em></a>).</p>
+          <h3>Label-Efficient &amp; Long-Tailed 3D Segmentation</h3>
+          <p>Accurate semantic parsing of complex industrial LiDAR scenes under sparse labels and severe class imbalance (<a href="industrial3d/"><em>Industrial3D</em></a>, <a href="#pub-longtail3d"><em>LongTail3D</em></a>, <a href="#pub-sqn"><em>SQN</em></a>, <a href="#pub-respointnet2"><em>ResPointNet++</em></a>).</p>
         </article>
         <article class="pillar-card">
-          <span class="pillar-tag">02 &middot; 4D / Bi-Temporal</span>
-          <h3>Point-Cloud Change Detection</h3>
-          <p>Multi-class 3D change detection from sparse point labels, combining cross-epoch geometric cues with explicit separation of training, calibration, and assessment budgets.</p>
+          <span class="pillar-tag">02 &middot; 4D Change</span>
+          <h3>Sparse-Label 3D Change Detection</h3>
+          <p>Multi-class bi-temporal point-cloud change detection using cross-epoch geometric cues and budget-aware evaluation.</p>
         </article>
         <article class="pillar-card">
-          <span class="pillar-tag">03 &middot; Agentic &amp; BIM</span>
-          <h3>Agentic 3D Perception &amp; Scan-to-BIM</h3>
-          <p>Adaptive preprocessing, planner&ndash;verifier tool orchestration, <a href="#pub-mllm">multimodal LLM component semantics</a>, and deployed construction progress systems (<a href="#honors"><em>OmniBuilt&ndash;Delta</em></a>).</p>
+          <span class="pillar-tag">03 &middot; Agentic AI &amp; BIM</span>
+          <h3>Agentic 3D Perception &amp; Living Digital Twins</h3>
+          <p>Tool-orchestrated 3D workflows, <a href="#pub-mllm">multimodal LLM component semantics</a>, and field-deployed construction monitoring (<a href="#honors"><em>OmniBuilt&ndash;Delta</em></a>).</p>
         </article>
       </div>
     </section>
@@ -285,17 +279,17 @@
     <section id="publications" aria-labelledby="heading-publications">
       <h2 id="heading-publications"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2-1 5-1 8 .5v13c-3-1.5-6-1.5-8-.5z"/><path d="M20 5.5c-2-1-5-1-8 .5v13c3-1.5 6-1.5 8-.5z"/></svg>Publications <span class="h3-note">(* corresponding author; <span class="pub-highlight">highlighted</span> = flagship works)</span></h2>
       <p class="pub-note">
-        <span>For the full paper list, see <a href="https://scholar.google.com/citations?user=MD3X7kwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</span>
+        <span>Showing selected works by default. For the complete list (20+ papers), see <a href="https://scholar.google.com/citations?user=MD3X7kwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</span>
         <span>Download <a href="publications.bib">full BibTeX (.bib)</a>.</span>
       </p>
 
       <div class="filter-bar" role="group" aria-label="Filter publications">
-        <button type="button" class="filter-btn active" data-pub-filter="all" aria-pressed="true">All (15)</button>
-        <button type="button" class="filter-btn" data-pub-filter="featured" aria-pressed="false">Selected</button>
+        <button type="button" class="filter-btn active" data-pub-filter="featured" aria-pressed="true">Selected (6)</button>
+        <button type="button" class="filter-btn" data-pub-filter="all" aria-pressed="false">All Listed (15)</button>
         <button type="button" class="filter-btn" data-pub-filter="lead" aria-pressed="false">First / Corr.</button>
         <button type="button" class="filter-btn" data-pub-filter="pointcloud" aria-pressed="false">Point Cloud &amp; MEP</button>
         <button type="button" class="filter-btn" data-pub-filter="multimodal" aria-pressed="false">Multimodal &amp; BIM</button>
-        <span class="filter-count" id="pub-filter-count" aria-live="polite">Showing all 15 works</span>
+        <span class="filter-count" id="pub-filter-count" aria-live="polite">Showing 6 of 15 listed works</span>
       </div>
 
       <!-- Preprint -->
@@ -848,28 +842,6 @@
       </ul>
     </section>
 
-    <!-- ===== TEACHING & MENTORING ===== -->
-    <section id="teaching" aria-labelledby="heading-teaching">
-      <h2 id="heading-teaching"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c0 2 2.7 3 6 3s6-1 6-3v-5"/></svg>Teaching &amp; Mentoring</h2>
-      <div class="teaching-grid reveal">
-        <article class="teach-card">
-          <h3>University Lecturer (5 Years, GIS)</h3>
-          <div class="teach-meta">Hengyang Normal University &middot; 2013&ndash;2018</div>
-          <p>Five years of independent undergraduate teaching as primary instructor, delivering full lecture courses and hands-on engineering labs in C#/.NET Programming, ArcGIS Engine, Web GIS, and GIS Software Design &amp; Development.</p>
-        </article>
-        <article class="teach-card">
-          <h3>Teaching Assistant &amp; Guest Lecturer</h3>
-          <div class="teach-meta">HKUST &middot; 2020&ndash;2021</div>
-          <p>Supported undergraduate and postgraduate instruction in <em>BIM and Smart Construction</em> and <em>Infrastructure Systems Engineering</em>; delivered English-medium guest lectures on BIM and infrastructure systems.</p>
-        </article>
-        <article class="teach-card">
-          <h3>Research Mentoring</h3>
-          <div class="teach-meta">HKUST &amp; GIG &middot; Ongoing</div>
-          <p>Mentor Ph.D., M.Phil./M.Sc., and undergraduate students on 3D perception, change detection, and manuscript writing; guided Shuju Jing (published) and Fangzhou Lin (accepted) to <em>Automation in Construction</em> (2026, corresponding / co-corresponding author).</p>
-        </article>
-      </div>
-    </section>
-
     <!-- ===== HONORS & AWARDS ===== -->
     <section id="honors" aria-labelledby="heading-honors">
       <h2 id="heading-honors"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 6.5 21l5.5-3 5.5 3-2-7.5"/></svg>Honors &amp; Awards</h2>
@@ -894,11 +866,13 @@
     <section id="service" aria-labelledby="heading-service">
       <h2 id="heading-service"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15.5 13.2c2.6.3 4.5 2.2 4.5 5.3"/></svg>Academic Service</h2>
       <ul class="clean-list reveal">
-        <li class="news-item"><strong>Peer Reviewer:</strong> <em>Automation in Construction</em>, <em>ISPRS Journal of Photogrammetry and Remote Sensing</em>, <em>Science of Remote Sensing</em>, <em>Geo-spatial Information Science</em>, <em>Results in Engineering</em>, <em>Remote Sensing</em>.</li>
+        <li class="news-item"><strong>Peer Reviewer:</strong> <em>Automation in Construction</em>, <em>ISPRS Journal of Photogrammetry and Remote Sensing</em>, <a href="https://link.springer.com/journal/10462" target="_blank" rel="noopener noreferrer"><em>Artificial Intelligence Review</em></a>, <em>Science of Remote Sensing</em>, <em>Geo-spatial Information Science</em>, <em>Results in Engineering</em>, <em>Remote Sensing</em>.</li>
         <li class="news-item"><strong>Committee Member:</strong> LiDAR Professional Committee, China National Committee for the International Society for Digital Earth (CNISDE). <a href="https://www.cnisde.digitalearth-isde.org/professional-committee/index_58.html" target="_blank" rel="noopener noreferrer">[Details]</a></li>
         <li class="news-item"><strong>Open-Source Contributions:</strong> Maintainer of <a href="#opensource">point-cloud datasets, benchmarks, and research code</a> released for reproducible 3D scene understanding.</li>
       </ul>
     </section>
+
+    <p class="personal-note reveal">Outside research, I enjoy basketball, fitness training, and hiking mountains with my kids.</p>
 
   </main>
 
@@ -908,6 +882,7 @@
     <p>Design system &ldquo;Contour &amp; Ink&rdquo; &middot; Inspired by <a href="https://jonbarron.info/" target="_blank" rel="noopener noreferrer">Jon Barron</a>.</p>
     <p>
       Last updated: December 2026 &middot;
+      <a href="bio.txt">bio.txt</a> &middot;
       <a href="llms.txt">llms.txt</a> &middot;
       <a href="publications.bib">publications.bib</a> &middot;
       <a href=".well-known/security.txt">security.txt</a>

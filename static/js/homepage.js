@@ -3,9 +3,6 @@
 (function () {
   'use strict';
 
-  var PHOTO_SOURCES = ['static/img/chaoyin2.webp', 'static/img/family2.webp'];
-  var currentPhotoIdx = 0;
-
   function copyText(text, onDone) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
@@ -32,49 +29,6 @@
       // Ignore if clipboard is blocked
     }
     document.body.removeChild(ta);
-  }
-
-  // ---- Photo switcher (lazy-loads family2.webp on demand) ---------------------
-  function initPhotoSwitcher() {
-    var img = document.getElementById('gphoto');
-    var dots = document.querySelectorAll('[data-photo-idx]');
-    if (!img || !dots.length) return;
-
-    function selectPhoto(idx) {
-      if (idx === currentPhotoIdx || !PHOTO_SOURCES[idx]) return;
-      currentPhotoIdx = idx;
-
-      dots.forEach(function (dot) {
-        var active = Number(dot.getAttribute('data-photo-idx')) === idx;
-        dot.classList.toggle('active', active);
-        dot.setAttribute('aria-pressed', String(active));
-      });
-
-      img.style.opacity = '0';
-      window.dispatchEvent(new CustomEvent('pcip:photochange', { detail: { index: idx } }));
-
-      window.setTimeout(function () {
-        var reveal = function () {
-          img.style.opacity = '1';
-          img.removeEventListener('load', reveal);
-          img.removeEventListener('error', reveal);
-        };
-        img.addEventListener('load', reveal);
-        img.addEventListener('error', reveal);
-        img.src = PHOTO_SOURCES[idx];
-        img.alt = idx === 0 ? 'Portrait of Dr. Chao Yin' : 'Dr. Chao Yin with family';
-        if (img.complete) {
-          reveal();
-        }
-      }, 180);
-    }
-
-    dots.forEach(function (dot) {
-      dot.addEventListener('click', function () {
-        var idx = Number(dot.getAttribute('data-photo-idx'));
-        selectPhoto(idx);
-      });
-    });
   }
 
   // ---- Anti-scraper contact reveal & copy ------------------------------------
@@ -163,8 +117,8 @@
 
       if (counter) {
         counter.textContent = filter === 'all'
-          ? 'Showing all ' + total + ' works'
-          : 'Showing ' + visible + ' of ' + total + ' works';
+          ? 'Showing all ' + total + ' listed works'
+          : 'Showing ' + visible + ' of ' + total + ' listed works';
       }
     }
 
@@ -174,7 +128,7 @@
       });
     });
 
-    applyFilter('all');
+    applyFilter('featured');
 
     function revealHashTarget() {
       var hash = window.location.hash;
@@ -288,7 +242,6 @@
   }
 
   document.addEventListener('DOMContentLoaded', function () {
-    initPhotoSwitcher();
     initContacts();
     initPubFilter();
     initBibtex();

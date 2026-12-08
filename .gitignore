@@ -13,3 +13,6 @@
 /.agents/
 .DS_Store
 .playwright-mcp/**
+
+# Private internal/job-application CV (never publish to GitHub Pages).
+/static/cv/cv_internal.*

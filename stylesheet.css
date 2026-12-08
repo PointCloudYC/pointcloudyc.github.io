@@ -362,36 +362,6 @@ img {
   display: block;
 }
 
-.gallery-dots {
-  margin-top: 12px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 8px;
-}
-
-.gdot {
-  width: 10px;
-  height: 10px;
-  padding: 0;
-  border-radius: 50%;
-  background: var(--line-strong);
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-  border: none;
-  display: inline-block;
-}
-
-.gdot:hover {
-  background: var(--ink-faint);
-  transform: scale(1.2);
-}
-
-.gdot.active {
-  background: var(--accent);
-  transform: scale(1.15);
-}
-
 /* ===== Section headings ===== */
 h2 {
   position: relative;
@@ -801,45 +771,13 @@ h3 {
   color: #ffffff;
 }
 
-/* ===== Teaching & Mentoring ===== */
-.teaching-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.teach-card {
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: rgba(251, 250, 246, 0.85);
-  padding: 12px 14px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.teach-card:hover {
-  border-color: var(--line-strong);
-  box-shadow: 0 10px 20px -14px rgba(28, 29, 33, 0.18);
-}
-
-.teach-card p {
-  margin: 0;
+.personal-note {
+  margin: 30px 0 0;
+  padding-top: 14px;
+  border-top: 1px dashed var(--line);
   font-size: 13.5px;
-  line-height: 1.5;
   color: var(--ink-soft);
-}
-
-.teach-card h3 {
-  font-style: normal;
-  font-weight: 600;
-  font-size: 15px;
-  margin: 0 0 4px;
-}
-
-.teach-meta {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--accent-strong);
-  margin-bottom: 6px;
+  font-style: italic;
 }
 
 /* ===== Footer ===== */
@@ -1125,8 +1063,7 @@ h3 {
     height: 196px;
   }
 
-  .pillars-grid,
-  .teaching-grid {
+  .pillars-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -1154,14 +1091,12 @@ h3 {
   .back-to-top,
   .topnav,
   .filter-bar,
-  .gallery-dots,
   .lightbox {
     display: none !important;
   }
 
   .pub-card,
-  .pillar-card,
-  .teach-card {
+  .pillar-card {
     break-inside: avoid;
     box-shadow: none !important;
     background: #ffffff !important;
