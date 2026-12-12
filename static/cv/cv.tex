@@ -1,99 +1,10 @@
 % Canonical source for https://pointcloudyc.github.io/static/cv/cv.pdf.
 % Public general-audience CV. Keep monetary grant amounts and under-review/in-prep titles in cv_internal.tex.
-% Compile here with: latexmk -pdf -interaction=nonstopmode -halt-on-error cv.tex
+% Compile from repo root with `make cv`, or here with: latexmk -pdf -interaction=nonstopmode -halt-on-error cv.tex
 \documentclass[letterpaper,10pt]{article}
-\usepackage[left=0.58in,right=0.58in,top=0.52in,bottom=0.58in]{geometry}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage{microtype}
-\usepackage{xcolor}
-\usepackage{enumitem}
-\usepackage{needspace}
-\usepackage{fancyhdr}
-\usepackage{lastpage}
-\usepackage{fontawesome5}
-\usepackage[colorlinks=true,urlcolor=linkblue,linkcolor=linkblue]{hyperref}
-
-\input{glyphtounicode}
-\pdfgentounicode=1
-
-\definecolor{navy}{HTML}{1B365D}
-\definecolor{linkblue}{HTML}{1D4E89}
-\definecolor{sectionbg}{HTML}{EEF2F6}
-\definecolor{muted}{HTML}{555555}
-
-\hypersetup{
-  pdftitle={Dr. Chao Yin - Curriculum Vitae},
-  pdfauthor={Chao Yin},
-  pdfsubject={3D point-cloud perception, sparse-label change detection, and agentic AI}
-}
-
-% Page styles: clean page 1, running name header + Page X of Y on pages 2+
-\fancypagestyle{firstpage}{
-  \fancyhf{}
-  \fancyfoot[L]{\footnotesize\textit{\color{muted} Curriculum Vitae \textperiodcentered\ Last updated: December 8, 2026}}
-  \fancyfoot[R]{\footnotesize\color{muted} Page \thepage\ of \pageref{LastPage}}
-  \renewcommand{\headrulewidth}{0pt}
-}
-\pagestyle{fancy}
-\fancyhf{}
-\fancyhead[R]{\small\color{muted} Dr. Chao YIN}
-\fancyfoot[L]{\footnotesize\textit{\color{muted} Curriculum Vitae \textperiodcentered\ Last updated: December 8, 2026}}
-\fancyfoot[R]{\footnotesize\color{muted} Page \thepage\ of \pageref{LastPage}}
-\renewcommand{\headrulewidth}{0pt}
-
-\setlength{\headheight}{13pt}
-\setlength{\headsep}{10pt}
-\setlength{\footskip}{16pt}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{3pt}
-\setlength{\emergencystretch}{2em}
-\raggedright
-\raggedbottom
-\clubpenalty=10000
-\widowpenalty=10000
-
-\setlist[itemize]{leftmargin=1.4em,itemsep=2.2pt,topsep=2.2pt,parsep=0pt}
-
-\newcommand{\cvsection}[1]{%
-  \Needspace{6\baselineskip}%
-  \par\vspace{8.5pt}%
-  \begingroup
-  \setlength{\fboxsep}{3.5pt}%
-  \noindent\colorbox{sectionbg}{%
-    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
-      \strut\textbf{\large\color{navy} #1}%
-    }%
-  }%
-  \endgroup
-  \par\nointerlineskip
-  {\color{navy}\hrule height 0.6pt}%
-  \nopagebreak[4]%
-  \par\vspace{4.5pt}%
-}
-
-\newcommand{\cvsub}[1]{%
-  \Needspace{7\baselineskip}%
-  \par\vspace{5.5pt}%
-  {\textbf{\color{navy} #1}}%
-  \nopagebreak[4]%
-  \par\vspace{2pt}%
-}
-
-\newcommand{\appointment}[4]{%
-  \Needspace{4\baselineskip}%
-  \textbf{#1} \hfill #2\\
-  \noindent\parbox[t]{0.81\textwidth}{\raggedright\textit{#3}}\hfill\parbox[t]{0.18\textwidth}{\raggedleft\textit{#4}}\par
-}
-
-\newcommand{\grantentry}[4]{%
-  \Needspace{3\baselineskip}%
-  \textbf{#1} \hfill \textbf{#2}\\
-  \noindent\parbox[t]{0.80\textwidth}{\raggedright\textit{#3}}\hfill\parbox[t]{0.18\textwidth}{\raggedleft\textit{#4}}\par\vspace{2.5pt}
-}
-
-\newcommand{\me}{\textbf{C. Yin}}
-\DeclareRobustCommand{\revlabel}[2]{[#1\the\numexpr#2-\value{enumi}\relax]}
+\newcommand{\cvlabel}{Curriculum Vitae}
+\newcommand{\cvupdated}{December 8, 2026}
+\input{cv-common}
 
 \begin{document}
 \thispagestyle{firstpage}

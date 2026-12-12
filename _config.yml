@@ -3,7 +3,8 @@ include:
 exclude:
   - AGENTS.md
   - CLAUDE.md
-  - static/img/papers/MANIFEST.md
+  - Makefile
+  - scripts
   - .claude
   - .github
   - .gitignore

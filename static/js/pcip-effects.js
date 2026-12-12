@@ -41,11 +41,6 @@
     var frame = img && img.closest ? img.closest('.photo-frame') : null;
     if (!img || !frame) return;
 
-    var portraitFile = (img.getAttribute('src') || '').split('/').pop();
-    function isPortrait() {
-      return (img.currentSrc || img.src || '').indexOf(portraitFile) !== -1;
-    }
-
     var canvas = document.createElement('canvas');
     canvas.className = 'pcip-portrait-canvas';
     canvas.setAttribute('aria-hidden', 'true');
@@ -141,7 +136,7 @@
     }
 
     function ensureBuilt() {
-      if (built || !isPortrait() || !img.naturalWidth) return;
+      if (built || !img.naturalWidth) return;
       var f = fit(canvas);
       if (!f) return;
       ctx = f.ctx;
@@ -163,42 +158,16 @@
 
     if (!REDUCED) {
       frame.addEventListener('pointerenter', function () {
-        if (!isPortrait()) return;
         targetDisp = 1;
         start();
       });
       frame.addEventListener('pointerleave', function () {
         targetDisp = 0;
-        if (isPortrait()) start();
+        start();
       });
     }
 
-    window.addEventListener('pcip:photochange', function (ev) {
-      var idx = ev && ev.detail ? ev.detail.index : 0;
-      if (idx !== 0) {
-        running = false;
-        targetDisp = 0;
-        dispE = 0;
-        canvas.style.display = 'none';
-      } else {
-        canvas.style.display = 'block';
-        if (built && points) {
-          if (REDUCED) {
-            renderStatic();
-          } else {
-            introStart = performance.now();
-            start();
-          }
-        }
-      }
-    });
-
-    img.addEventListener('load', function () {
-      ensureBuilt();
-      if (built && points) {
-        canvas.style.display = isPortrait() ? 'block' : 'none';
-      }
-    });
+    img.addEventListener('load', ensureBuilt);
     if (img.complete) ensureBuilt();
 
     var rt;

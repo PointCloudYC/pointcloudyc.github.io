@@ -679,8 +679,7 @@ h3 {
 }
 
 .venue-chip,
-.metric-chip,
-.award-chip {
+.metric-chip {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.02em;
@@ -698,12 +697,6 @@ h3 {
   background: var(--paper-alt);
   border: 1px solid var(--line-strong);
   color: var(--ink-soft);
-}
-
-.award-chip {
-  background: var(--ember);
-  color: #ffffff;
-  font-weight: 600;
 }
 
 .pub-links {

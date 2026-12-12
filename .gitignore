@@ -11,6 +11,8 @@
 /.claude/settings.local.json
 /.claude/worktrees/
 /.agents/
+__pycache__/
+*.pyc
 .DS_Store
 .playwright-mcp/**
 
