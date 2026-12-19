@@ -38,14 +38,34 @@
     var panel = document.getElementById('contact-reveal');
     if (!panel) return;
 
-    function showPanel(nodeList) {
+    var activeKey = null;
+
+    function setExpanded(key) {
+      if (emailBtn) emailBtn.setAttribute('aria-expanded', String(key === 'email'));
+      if (wechatBtn) wechatBtn.setAttribute('aria-expanded', String(key === 'wechat'));
+    }
+
+    function closePanel() {
+      panel.hidden = true;
+      panel.textContent = '';
+      activeKey = null;
+      setExpanded(null);
+    }
+
+    function showPanel(key, nodeList) {
       panel.textContent = '';
       nodeList.forEach(function (n) { panel.appendChild(n); });
       panel.hidden = false;
+      activeKey = key;
+      setExpanded(key);
     }
 
     if (emailBtn) {
       emailBtn.addEventListener('click', function () {
+        if (activeKey === 'email') {
+          closePanel();
+          return;
+        }
         var user = ['cyin', 'ac'].join('');
         var host = ['connect', 'ust', 'hk'].join('.');
         var addr = user + '@' + host;
@@ -58,14 +78,17 @@
         note.className = 'contact-copied';
         note.textContent = ' (copied)';
 
-        showPanel([document.createTextNode('Email: '), link, note]);
-        emailBtn.setAttribute('aria-expanded', 'true');
+        showPanel('email', [document.createTextNode('Email: '), link, note]);
         copyText(addr);
       });
     }
 
     if (wechatBtn) {
       wechatBtn.addEventListener('click', function () {
+        if (activeKey === 'wechat') {
+          closePanel();
+          return;
+        }
         var wid = ['ychao', 'online'].join('');
         var code = document.createElement('code');
         code.textContent = wid;
@@ -74,8 +97,7 @@
         note.className = 'contact-copied';
         note.textContent = ' (copied)';
 
-        showPanel([document.createTextNode('WeChat ID: '), code, note]);
-        wechatBtn.setAttribute('aria-expanded', 'true');
+        showPanel('wechat', [document.createTextNode('WeChat ID: '), code, note]);
         copyText(wid);
       });
     }

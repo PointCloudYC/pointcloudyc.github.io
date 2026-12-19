@@ -32,7 +32,7 @@
   });
 })();
 
-// Section dot-rail — highlights the section currently in view
+// Section dot-rail — highlights the section currently in view (used on industrial3d/)
 (function () {
   var rail = document.getElementById('section-rail');
   if (!rail || !('IntersectionObserver' in window)) return;
@@ -55,19 +55,69 @@
   targets.forEach(function (t) { observer.observe(t); });
 })();
 
-// Scroll-reveal for sections and cards (skipped entirely when reduced motion is preferred)
+// Top navigation active-section tracking for single-page anchor links
 (function () {
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduced || !('IntersectionObserver' in window)) return;
-  document.documentElement.classList.add('has-io');
-  var els = document.querySelectorAll('.reveal');
-  var observer = new IntersectionObserver(function (entries, obs) {
-    entries.forEach(function (entry) {
-      if (entry.isIntersecting) {
-        entry.target.classList.add('is-visible');
-        obs.unobserve(entry.target);
+  var nav = document.querySelector('.topnav');
+  if (!nav) return;
+  var hashLinks = Array.prototype.slice.call(nav.querySelectorAll('a[href^="#"]'));
+  if (!hashLinks.length) return;
+
+  var homeLink = null;
+  var sections = [];
+  hashLinks.forEach(function (a) {
+    var id = a.getAttribute('href').slice(1);
+    if (id === 'top') {
+      homeLink = a;
+      return;
+    }
+    var el = document.getElementById(id);
+    if (el) sections.push({ id: id, el: el, link: a });
+  });
+  if (!sections.length) return;
+
+  function setActive(activeLink) {
+    hashLinks.forEach(function (a) {
+      var isActive = a === activeLink;
+      a.classList.toggle('active', isActive);
+      if (isActive) {
+        a.setAttribute('aria-current', 'location');
+      } else {
+        a.removeAttribute('aria-current');
       }
     });
-  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-  els.forEach(function (el) { observer.observe(el); });
+  }
+
+  var ticking = false;
+  function updateActive() {
+    var offset = 120;
+    var chosen = homeLink || sections[0].link;
+    var nearBottom = window.scrollY > 0 &&
+      (window.innerHeight + window.scrollY) >= (document.documentElement.scrollHeight - 24);
+    if (nearBottom) {
+      chosen = sections[sections.length - 1].link;
+    } else {
+      for (var i = 0; i < sections.length; i++) {
+        if (sections[i].el.getBoundingClientRect().top <= offset) {
+          chosen = sections[i].link;
+        }
+      }
+    }
+    setActive(chosen);
+    ticking = false;
+  }
+
+  window.addEventListener('scroll', function () {
+    if (!ticking) {
+      requestAnimationFrame(updateActive);
+      ticking = true;
+    }
+  }, { passive: true });
+
+  hashLinks.forEach(function (a) {
+    a.addEventListener('click', function () {
+      setActive(a);
+    });
+  });
+
+  updateActive();
 })();

@@ -9,7 +9,7 @@
   <title>Chao YIN (尹超) — 3D Point-Cloud Perception &amp; Intelligent Construction</title>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/fraunces-normal-300-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/public-sans-normal-400-700.woff2" crossorigin>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=4">
   <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
   <link rel="canonical" href="https://pointcloudyc.github.io/">
   <meta name="description" content="Chao YIN — Research Associate in the BIM Lab at HKUST, working on 3D point-cloud processing, change detection, label-efficient learning, and agentic 3D perception.">
@@ -136,22 +136,15 @@
     ]
   }
   </script>
-  <script src="static/js/site-enhance.js" defer></script>
-  <script src="static/js/homepage.js" defer></script>
-  <script src="static/js/pcip-effects.js" defer></script>
+  <script src="static/js/site-enhance.js?v=3" defer></script>
+  <script src="static/js/homepage.js?v=2" defer></script>
+  <script src="static/js/pcip-effects.js?v=3" defer></script>
 </head>
 <body id="top">
 
-<div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
+<a class="skip-link" href="#main">Skip to main content</a>
 
-<nav class="section-rail" id="section-rail" aria-label="Page sections">
-  <a href="#research" data-label="Research"></a>
-  <a href="#news" data-label="News"></a>
-  <a href="#publications" data-label="Publications"></a>
-  <a href="#opensource" data-label="Code"></a>
-  <a href="#honors" data-label="Honors"></a>
-  <a href="#service" data-label="Service"></a>
-</nav>
+<div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
 
 <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
@@ -194,7 +187,9 @@
           <a href="publications.bib"><img class="ico" src="static/img/icons/bibtex.svg?v=2" alt="">BibTeX</a>
         </p>
       </div>
-      <p class="contact-reveal" id="contact-reveal" role="status" aria-live="polite" hidden></p>
+      <div class="contact-slot" role="status" aria-live="polite">
+        <p class="contact-reveal" id="contact-reveal" hidden></p>
+      </div>
     </div>
 
     <div class="hero-photo">
@@ -206,12 +201,12 @@
     </div>
   </header>
 
-  <main>
+  <main id="main" tabindex="-1">
 
     <!-- ===== RESEARCH PILLARS ===== -->
     <section id="research" aria-labelledby="heading-research">
       <h2 id="heading-research"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>Research Pillars</h2>
-      <div class="pillars-grid reveal">
+      <div class="pillars-grid">
         <article class="pillar-card">
           <span class="pillar-tag">01 &middot; 3D Perception</span>
           <h3>Label-Efficient &amp; Long-Tailed 3D Segmentation</h3>
@@ -233,54 +228,67 @@
     <!-- ===== NEWS ===== -->
     <section id="news" aria-labelledby="heading-news">
       <h2 id="heading-news"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6"/><path d="M10.3 19a1.9 1.9 0 0 0 3.4 0"/></svg>News</h2>
-      <ul class="clean-list reveal">
-        <li class="news-item">
-          <span class="news-date">[Dec 2026]</span>
-          Our review article on <strong>synthetic point clouds and sim-to-real transfer for the AEC industry</strong> was published online in <em>Advanced Engineering Informatics</em> (vol. 78, 2027, article 105572).
-          <a href="https://doi.org/10.1016/j.aei.2026.105572" target="_blank" rel="noopener noreferrer">[DOI]</a>
+      <ul class="timeline-list">
+        <li class="timeline-item">
+          <span class="news-date">Dec 2026</span>
+          <div class="timeline-body">
+            Our review article on <strong>synthetic point clouds and sim-to-real transfer for the AEC industry</strong> was published online in <em>Advanced Engineering Informatics</em> (vol. 78, 2027, article 105572).
+            <a href="https://doi.org/10.1016/j.aei.2026.105572" target="_blank" rel="noopener noreferrer">[DOI]</a>
+          </div>
         </li>
-        <li class="news-item">
-          <span class="news-date">[Nov 2026]</span>
-          Our HKUST team&rsquo;s <strong>OmniBuilt&ndash;Delta</strong> construction progress management system (Project Manager), developed with CEDD and TYFRON, won the <strong>Gold Medal with Congratulations of the Jury</strong> at the 6th Asia Exhibition of Innovations and Inventions Hong Kong (AEII 2026).
+        <li class="timeline-item">
+          <span class="news-date">Nov 2026</span>
+          <div class="timeline-body">
+            Our HKUST team&rsquo;s <strong>OmniBuilt&ndash;Delta</strong> construction progress management system (Project Manager), developed with CEDD and TYFRON, won the <strong>Gold Medal with Congratulations of the Jury</strong> at the 6th Asia Exhibition of Innovations and Inventions Hong Kong (AEII 2026).
+          </div>
         </li>
-        <li class="news-item">
-          <span class="news-date">[Oct 2026]</span>
-          Our paper on <strong>long-tailed industrial MEP point cloud segmentation</strong> (LongTail3D) was published online in <em>Advanced Engineering Informatics</em> (vol. 77, 2027, article 105394).
-          <a href="https://doi.org/10.1016/j.aei.2026.105394" target="_blank" rel="noopener noreferrer">[DOI]</a>
-          <a href="https://arxiv.org/abs/2601.19128" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-          <a href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer">[Code]</a>
+        <li class="timeline-item">
+          <span class="news-date">Oct 2026</span>
+          <div class="timeline-body">
+            Our paper on <strong>long-tailed industrial MEP point cloud segmentation</strong> (LongTail3D) was published online in <em>Advanced Engineering Informatics</em> (vol. 77, 2027, article 105394).
+            <a href="https://doi.org/10.1016/j.aei.2026.105394" target="_blank" rel="noopener noreferrer">[DOI]</a>
+            <a href="https://arxiv.org/abs/2601.19128" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+            <a href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer">[Code]</a>
+          </div>
         </li>
-        <li class="news-item">
-          <span class="news-date">[Aug 2026]</span>
-          Our team received the <strong>CIC AI Award 2026 Gold Award in AI for Construction and Monitoring</strong> (Project Manager) for applying AI to the development of the Loop.
-          <a href="https://mp.weixin.qq.com/s/Aysy0R5kVk_lZQdxHHn_6w" target="_blank" rel="noopener noreferrer">[Award announcement]</a>
+        <li class="timeline-item">
+          <span class="news-date">Aug 2026</span>
+          <div class="timeline-body">
+            Our team received the <strong>CIC AI Award 2026 Gold Award in AI for Construction and Monitoring</strong> (Project Manager) for applying AI to the development of the Loop.
+            <a href="https://mp.weixin.qq.com/s/Aysy0R5kVk_lZQdxHHn_6w" target="_blank" rel="noopener noreferrer">[Award announcement]</a>
+          </div>
         </li>
-        <li class="news-item">
-          <span class="news-date">[2026]</span>
-          Three papers accepted at <strong>ISARC 2026</strong>, including first-author work on the <em>Industrial3D</em> dataset and co-authored work on <em>NUS3D</em> and steel scaffold compliance checking.
+        <li class="timeline-item">
+          <span class="news-date">2026</span>
+          <div class="timeline-body">
+            Three papers accepted at <strong>ISARC 2026</strong>, including first-author work on the <em>Industrial3D</em> dataset and co-authored work on <em>NUS3D</em> and steel scaffold compliance checking.
+          </div>
         </li>
-        <li class="news-item">
-          <span class="news-date">[2026]</span>
-          New papers in <em>Automation in Construction</em> on <strong>multimodal LLMs for indoor building components</strong> (corresponding author) and <strong>construction-site instance segmentation</strong>.
-          <a href="https://doi.org/10.1016/j.autcon.2026.107117" target="_blank" rel="noopener noreferrer">[MLLM DOI]</a>
-          <a href="https://doi.org/10.1016/j.autcon.2026.107159" target="_blank" rel="noopener noreferrer">[Instance Seg DOI]</a>
+        <li class="timeline-item">
+          <span class="news-date">2026</span>
+          <div class="timeline-body">
+            New papers in <em>Automation in Construction</em> on <strong>multimodal LLMs for indoor building components</strong> (corresponding author) and <strong>construction-site instance segmentation</strong>.
+            <a href="https://doi.org/10.1016/j.autcon.2026.107117" target="_blank" rel="noopener noreferrer">[MLLM DOI]</a>
+            <a href="https://doi.org/10.1016/j.autcon.2026.107159" target="_blank" rel="noopener noreferrer">[Instance Seg DOI]</a>
+          </div>
         </li>
-        <li class="news-item">
-          <span class="news-date">[2026]</span>
-          Released <strong>Industrial3D</strong>, a terrestrial LiDAR dataset and cross-paradigm benchmark with 612.7M labeled points across 13 areas from 7 operational water treatment facilities.
-          <a href="industrial3d/">[Project Page]</a>
-          <a href="https://arxiv.org/abs/2603.28660" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-          <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer">[Code]</a>
+        <li class="timeline-item">
+          <span class="news-date">2026</span>
+          <div class="timeline-body">
+            Released <strong>Industrial3D</strong>, a terrestrial LiDAR dataset and cross-paradigm benchmark with 612.7M labeled points across 13 areas from 7 operational water treatment facilities.
+            <a href="industrial3d/">[Project Page]</a>
+            <a href="https://arxiv.org/abs/2603.28660" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+            <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer">[Code]</a>
+          </div>
         </li>
       </ul>
     </section>
 
     <!-- ===== PUBLICATIONS ===== -->
     <section id="publications" aria-labelledby="heading-publications">
-      <h2 id="heading-publications"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2-1 5-1 8 .5v13c-3-1.5-6-1.5-8-.5z"/><path d="M20 5.5c-2-1-5-1-8 .5v13c3-1.5 6-1.5 8-.5z"/></svg>Publications <span class="h3-note">(* corresponding author; <span class="pub-highlight">highlighted</span> = flagship works)</span></h2>
+      <h2 id="heading-publications"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2-1 5-1 8 .5v13c-3-1.5-6-1.5-8-.5z"/><path d="M20 5.5c-2-1-5-1-8 .5v13c3-1.5 6-1.5 8-.5z"/></svg>Publications</h2>
       <p class="pub-note">
-        <span>Showing selected works by default. For the complete list (20+ papers), see <a href="https://scholar.google.com/citations?user=MD3X7kwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>.</span>
-        <span>Download <a href="publications.bib">full BibTeX (.bib)</a>.</span>
+        <span>Showing selected works by default (* corresponding author; <span class="pub-highlight">accented</span> = flagship works). For the complete list (20+ papers), see <a href="https://scholar.google.com/citations?user=MD3X7kwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a> or download <a href="publications.bib">full BibTeX (.bib)</a>.</span>
       </p>
 
       <div class="filter-bar" role="group" aria-label="Filter publications">
@@ -296,7 +304,7 @@
       <div class="pub-group">
         <h3>Preprint</h3>
 
-        <article class="pub-card pub-featured has-thumb reveal" data-tags="featured lead pointcloud">
+        <article class="pub-card pub-featured has-thumb" data-tags="featured lead pointcloud">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/industrial3d.webp" data-caption="Industrial3D: Terrestrial LiDAR point-cloud dataset and cross-paradigm benchmark.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/industrial3d.webp" width="480" height="366" alt="Industrial3D dataset benchmark overview">
@@ -307,8 +315,7 @@
             <h4 class="papertitle">Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure</h4>
             <p class="pub-authors"><b>Chao YIN</b>, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, J. C. P. Cheng</p>
             <p class="pub-venue">
-              <span>arXiv:2603.28660, 2026</span>
-              <span class="venue-chip">Preprint</span>
+              <span class="pub-venue-text">arXiv:2603.28660, 2026</span>
               <span class="metric-chip">First Author</span>
               <span class="metric-chip">612.7M pts</span>
               <span class="metric-chip">13 areas / 7 facilities</span>
@@ -339,13 +346,12 @@
       <div class="pub-group">
         <h3>Refereed Journal Articles</h3>
 
-        <article class="pub-card reveal" data-tags="pointcloud">
+        <article class="pub-card" data-tags="pointcloud">
           <div class="pub-body">
             <h4 class="papertitle">Overcoming data scarcity in the AEC industry: State-of-the-art review on synthetic point clouds and sim-to-real transfer</h4>
             <p class="pub-authors">H. Yue, <b>Chao YIN</b>, Y. Su, L. Li, Q. Wang*, G. Huang</p>
             <p class="pub-venue">
-              <em>Advanced Engineering Informatics</em>, vol. 78, article 105572, 2027 (online 2026)
-              <span class="venue-chip">AEI 2027</span>
+              <span class="pub-venue-text"><em>Advanced Engineering Informatics</em>, vol. 78, article 105572, 2027 (online 2026)</span>
               <span class="metric-chip">Review Article</span>
             </p>
             <p class="pub-links">
@@ -368,7 +374,7 @@
           </div>
         </article>
 
-        <article id="pub-longtail3d" class="pub-card pub-featured has-thumb reveal" data-tags="featured lead pointcloud">
+        <article id="pub-longtail3d" class="pub-card pub-featured has-thumb" data-tags="featured lead pointcloud">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/longtail3d.webp" data-caption="LongTail3D: Boundary-CB and Density-CB modules for long-tailed industrial MEP segmentation.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/longtail3d.webp" width="480" height="275" alt="LongTail3D spatial context constraints figure">
@@ -379,8 +385,7 @@
             <h4 class="papertitle">Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial MEP Point Cloud Segmentation via Spatial Context Constraints</h4>
             <p class="pub-authors"><b>Chao YIN</b>, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, W. Yao*</p>
             <p class="pub-venue">
-              <em>Advanced Engineering Informatics</em>, vol. 77, article 105394, 2027 (online 2026)
-              <span class="venue-chip">AEI 2027</span>
+              <span class="pub-venue-text"><em>Advanced Engineering Informatics</em>, vol. 77, article 105394, 2027 (online 2026)</span>
               <span class="metric-chip">First Author</span>
               <span class="metric-chip">55.74% mIoU</span>
               <span class="metric-chip">+21.7% tail gain</span>
@@ -408,13 +413,12 @@
           </div>
         </article>
 
-        <article class="pub-card reveal" data-tags="pointcloud">
+        <article class="pub-card" data-tags="pointcloud">
           <div class="pub-body">
             <h4 class="papertitle">Deep learning framework for point cloud instance segmentation in construction sites</h4>
             <p class="pub-authors">H. Yue, Q. Wang, <b>Chao YIN</b>, D. Hu, J. Yang, Z. Guo</p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 191, article 107159, 2026
-              <span class="venue-chip">AutoCon 2026</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 191, article 107159, 2026</span>
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.autcon.2026.107159" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
@@ -436,7 +440,7 @@
           </div>
         </article>
 
-        <article id="pub-mllm" class="pub-card pub-featured has-thumb reveal" data-tags="featured lead multimodal">
+        <article id="pub-mllm" class="pub-card pub-featured has-thumb" data-tags="featured lead multimodal">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/Building-MLLM.webp" data-caption="Multimodal LLM framework for semantic understanding of indoor building components.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/Building-MLLM.webp" width="480" height="156" alt="Multimodal LLM building component understanding figure">
@@ -447,8 +451,7 @@
             <h4 class="papertitle">From Geometric Labels to Semantic Understanding of Indoor Building Components Using Multimodal Large Language Models</h4>
             <p class="pub-authors">S. Jing, <b>Chao YIN*</b></p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 190, article 107117, 2026
-              <span class="venue-chip">AutoCon 2026</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 190, article 107117, 2026</span>
               <span class="metric-chip">Corresponding</span>
             </p>
             <p class="pub-links">
@@ -472,7 +475,7 @@
           </div>
         </article>
 
-        <article class="pub-card has-thumb reveal" data-tags="lead multimodal">
+        <article class="pub-card has-thumb" data-tags="lead multimodal">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/CTSMatch.webp" data-caption="Semi-supervised AI for architectural heritage classification and style lineage discovery.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/CTSMatch.webp" width="480" height="341" alt="Heritage classification framework figure">
@@ -483,8 +486,7 @@
             <h4 class="papertitle">Semi-Supervised AI for Architectural Heritage Classification and Style Lineage Discovery in Chinese Traditional Settlements</h4>
             <p class="pub-authors">Q. Han, Z. Wang, <b>Chao YIN*</b>, Z. Hou, T. Yao</p>
             <p class="pub-venue">
-              <em>ISPRS International Journal of Geo-Information</em>, vol. 15, no. 5, article 221, 2026
-              <span class="venue-chip">ISPRS IJGI 2026</span>
+              <span class="pub-venue-text"><em>ISPRS International Journal of Geo-Information</em>, vol. 15, no. 5, article 221, 2026</span>
               <span class="metric-chip">Corresponding</span>
             </p>
             <p class="pub-links">
@@ -508,13 +510,12 @@
           </div>
         </article>
 
-        <article class="pub-card reveal" data-tags="pointcloud multimodal">
+        <article class="pub-card" data-tags="pointcloud multimodal">
           <div class="pub-body">
             <h4 class="papertitle">Omni-Scan2BIM: A ready-to-use Scan2BIM approach based on vision foundation models for MEP scenes</h4>
             <p class="pub-authors">B. Wang, Z. Chen, M. Li, Q. Wang, <b>Chao YIN</b>, J. C. P. Cheng</p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 162, article 105384, 2024
-              <span class="venue-chip">AutoCon 2024</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 162, article 105384, 2024</span>
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.autcon.2024.105384" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
@@ -536,13 +537,12 @@
           </div>
         </article>
 
-        <article class="pub-card reveal" data-tags="pointcloud multimodal">
+        <article class="pub-card" data-tags="pointcloud multimodal">
           <div class="pub-body">
             <h4 class="papertitle">Robot-assisted mobile scanning for automated 3D reconstruction and point cloud semantic segmentation of building interiors</h4>
             <p class="pub-authors">D. Hu, V. J. L. Gan, <b>Chao YIN</b></p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 152, article 104949, 2023
-              <span class="venue-chip">AutoCon 2023</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 152, article 104949, 2023</span>
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.autcon.2023.104949" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
@@ -564,7 +564,7 @@
           </div>
         </article>
 
-        <article id="pub-sqn" class="pub-card pub-featured has-thumb reveal" data-tags="featured lead pointcloud">
+        <article id="pub-sqn" class="pub-card pub-featured has-thumb" data-tags="featured lead pointcloud">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/WSSS-ST.webp" data-caption="Weakly supervised semantic segmentation of large-scale industrial point clouds.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/WSSS-ST.webp" width="480" height="232" alt="Weakly supervised industrial point cloud segmentation figure">
@@ -575,8 +575,7 @@
             <h4 class="papertitle">Label-efficient semantic segmentation of large-scale industrial point clouds using weakly supervised learning</h4>
             <p class="pub-authors"><b>Chao YIN</b>, B. Yang, J. C. P. Cheng*, V. J. L. Gan*, B. Wang, J. Yang</p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 148, article 104757, 2023
-              <span class="venue-chip">AutoCon 2023</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 148, article 104757, 2023</span>
               <span class="metric-chip">First Author</span>
               <span class="metric-chip">Weakly Supervised</span>
             </p>
@@ -604,7 +603,7 @@
           </div>
         </article>
 
-        <article class="pub-card has-thumb reveal" data-tags="lead multimodal">
+        <article class="pub-card has-thumb" data-tags="lead multimodal">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/CTS.webp" data-caption="Deep learning framework and dataset for Chinese traditional settlement architectural styles.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/CTS.webp" width="480" height="236" alt="Chinese traditional settlements classification figure">
@@ -615,8 +614,7 @@
             <h4 class="papertitle">Towards Classification of Architectural Styles of Chinese Traditional Settlements Using Deep Learning: A Dataset, a New Framework, and Its Interpretability</h4>
             <p class="pub-authors">Q. Han, <b>Chao YIN*</b>, Y. Deng, P. Liu</p>
             <p class="pub-venue">
-              <em>Remote Sensing</em>, vol. 14, no. 20, article 5250, 2022
-              <span class="venue-chip">Remote Sensing 2022</span>
+              <span class="pub-venue-text"><em>Remote Sensing</em>, vol. 14, no. 20, article 5250, 2022</span>
               <span class="metric-chip">Corresponding</span>
             </p>
             <p class="pub-links">
@@ -640,13 +638,12 @@
           </div>
         </article>
 
-        <article class="pub-card reveal" data-tags="pointcloud multimodal">
+        <article class="pub-card" data-tags="pointcloud multimodal">
           <div class="pub-body">
             <h4 class="papertitle">Object verification based on deep learning point feature comparison for scan-to-BIM</h4>
             <p class="pub-authors">B. Wang, Q. Wang*, J. C. P. Cheng*, <b>Chao YIN</b></p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 142, article 104515, 2022
-              <span class="venue-chip">AutoCon 2022</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 142, article 104515, 2022</span>
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.autcon.2022.104515" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
@@ -668,7 +665,7 @@
           </div>
         </article>
 
-        <article class="pub-card pub-featured has-thumb reveal" data-tags="featured lead pointcloud">
+        <article class="pub-card pub-featured has-thumb" data-tags="featured lead pointcloud">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/SE-PseudoGrid.webp" data-caption="SE-PseudoGrid: Piping component classification from 3D LiDAR point clouds.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/SE-PseudoGrid.webp" width="480" height="183" alt="SE-PseudoGrid piping component classification figure">
@@ -679,8 +676,7 @@
             <h4 class="papertitle">Automated Classification of Piping Components from 3D LiDAR Point Clouds using SE-PseudoGrid</h4>
             <p class="pub-authors"><b>Chao YIN</b>, J. C. P. Cheng*, B. Wang, V. J. L. Gan*</p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 139, article 104300, 2022
-              <span class="venue-chip">AutoCon 2022</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 139, article 104300, 2022</span>
               <span class="metric-chip">First Author</span>
             </p>
             <p class="pub-links">
@@ -705,13 +701,12 @@
           </div>
         </article>
 
-        <article class="pub-card reveal" data-tags="pointcloud multimodal">
+        <article class="pub-card" data-tags="pointcloud multimodal">
           <div class="pub-body">
             <h4 class="papertitle">Vision-assisted BIM reconstruction from 3D LiDAR point clouds for MEP scenes</h4>
             <p class="pub-authors">B. Wang, Q. Wang, J. C. P. Cheng, C. Song, <b>Chao YIN</b></p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 133, article 103997, 2022
-              <span class="venue-chip">AutoCon 2022</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 133, article 103997, 2022</span>
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.autcon.2021.103997" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
@@ -733,7 +728,7 @@
           </div>
         </article>
 
-        <article id="pub-respointnet2" class="pub-card pub-featured has-thumb reveal" data-tags="featured lead pointcloud">
+        <article id="pub-respointnet2" class="pub-card pub-featured has-thumb" data-tags="featured lead pointcloud">
           <div class="pub-media">
             <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/ResPointNet++.webp" data-caption="ResPointNet++: Deep residual point network for automated industrial point-cloud segmentation.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/ResPointNet++.webp" width="480" height="122" alt="ResPointNet++ architecture figure">
@@ -744,8 +739,7 @@
             <h4 class="papertitle">Automated semantic segmentation of industrial point clouds using ResPointNet++</h4>
             <p class="pub-authors"><b>Chao YIN</b>, B. Wang, V. J. L. Gan, M. Wang, J. C. P. Cheng*</p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 130, article 103874, 2021
-              <span class="venue-chip">AutoCon 2021</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 130, article 103874, 2021</span>
               <span class="metric-chip">First Author</span>
             </p>
             <p class="pub-links">
@@ -770,13 +764,12 @@
           </div>
         </article>
 
-        <article class="pub-card reveal" data-tags="pointcloud multimodal">
+        <article class="pub-card" data-tags="pointcloud multimodal">
           <div class="pub-body">
             <h4 class="papertitle">Fully automated generation of parametric BIM for MEP scenes based on terrestrial laser scanning data</h4>
             <p class="pub-authors">B. Wang, <b>Chao YIN</b>, H. Luo, J. C. P. Cheng, Q. Wang</p>
             <p class="pub-venue">
-              <em>Automation in Construction</em>, vol. 125, article 103615, 2021
-              <span class="venue-chip">AutoCon 2021</span>
+              <span class="pub-venue-text"><em>Automation in Construction</em>, vol. 125, article 103615, 2021</span>
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.autcon.2021.103615" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
@@ -804,40 +797,53 @@
     <!-- ===== OPEN SOURCE ===== -->
     <section id="opensource" aria-labelledby="heading-opensource">
       <h2 id="heading-opensource"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="5" r="2"/><circle cx="6" cy="19" r="2"/><circle cx="18" cy="9" r="2"/><path d="M6 7v10"/><path d="M6 12c0-3.5 3-5 8-5.5"/></svg>Open Source</h2>
-      <ul class="clean-list reveal">
-        <li class="news-item">
-          <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> Industrial3D</a>
-          <span class="stars" data-gh-repo="PointCloudYC/Industrial3D">&#9733; 27</span>
-          <a href="industrial3d/"><img class="ico" src="static/img/icons/blog.svg?v=2" alt=""> Website</a>
-          <span class="badge-new">[New!]</span>
-          &mdash; Terrestrial LiDAR MEP dataset and cross-paradigm benchmark with <strong>612.7 million labeled points</strong> across 13 areas from 7 water treatment facilities.
+      <ul class="entry-list">
+        <li class="entry-item">
+          <div class="entry-head">
+            <a class="repo-link" href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Industrial3D</a>
+            <span class="stars" data-gh-repo="PointCloudYC/Industrial3D">&#9733; 27</span>
+            <a class="repo-meta-link" href="industrial3d/"><img class="ico" src="static/img/icons/blog.svg?v=2" alt="">Website</a>
+            <span class="badge-new">New</span>
+          </div>
+          <p class="entry-desc">Terrestrial LiDAR MEP dataset and cross-paradigm benchmark with <strong>612.7 million labeled points</strong> across 13 areas from 7 water treatment facilities.</p>
         </li>
-        <li class="news-item">
-          <a href="https://github.com/PointCloudYC/ResPointNet2" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> ResPointNet++</a>
-          <span class="stars" data-gh-repo="PointCloudYC/ResPointNet2">&#9733; 50</span>
-          &mdash; Automated semantic segmentation of industrial point clouds using a deep residual point network (<em>Automation in Construction</em>, 2021).
+        <li class="entry-item">
+          <div class="entry-head">
+            <a class="repo-link" href="https://github.com/PointCloudYC/ResPointNet2" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">ResPointNet++</a>
+            <span class="stars" data-gh-repo="PointCloudYC/ResPointNet2">&#9733; 50</span>
+          </div>
+          <p class="entry-desc">Automated semantic segmentation of industrial point clouds using a deep residual point network (<em>Automation in Construction</em>, 2021).</p>
         </li>
-        <li class="news-item">
-          <a href="https://github.com/PointCloudYC/Deep-Learning-On-Point-Clouds" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> Deep-Learning-On-Point-Clouds</a>
-          <span class="stars" data-gh-repo="PointCloudYC/Deep-Learning-On-Point-Clouds">&#9733; 63</span>
-          &mdash; A curated survey and tutorials on deep learning methods for 3D point-cloud processing.
+        <li class="entry-item">
+          <div class="entry-head">
+            <a class="repo-link" href="https://github.com/PointCloudYC/Deep-Learning-On-Point-Clouds" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Deep-Learning-On-Point-Clouds</a>
+            <span class="stars" data-gh-repo="PointCloudYC/Deep-Learning-On-Point-Clouds">&#9733; 63</span>
+          </div>
+          <p class="entry-desc">A curated survey and tutorials on deep learning methods for 3D point-cloud processing.</p>
         </li>
-        <li class="news-item">
-          <a href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> LongTail3D</a>
-          <span class="stars" data-gh-repo="PointCloudYC/LongTail3D">&#9733; 3</span>
-          &mdash; Boundary-CB and Density-CB loss modules for resolving primitive-sharing ambiguity in long-tailed industrial point-cloud segmentation (<em>AEI</em>, 2027).
+        <li class="entry-item">
+          <div class="entry-head">
+            <a class="repo-link" href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">LongTail3D</a>
+            <span class="stars" data-gh-repo="PointCloudYC/LongTail3D">&#9733; 3</span>
+          </div>
+          <p class="entry-desc">Boundary-CB and Density-CB loss modules for resolving primitive-sharing ambiguity in long-tailed industrial point-cloud segmentation (<em>AEI</em>, 2027).</p>
         </li>
-        <li class="news-item">
-          <a href="https://github.com/PointCloudYC/SE-PseudoGrid" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> SE-PseudoGrid</a>
-          <span class="stars" data-gh-repo="PointCloudYC/SE-PseudoGrid">&#9733; 10</span>
-          &mdash; Piping component classification from 3D LiDAR point clouds using squeeze-and-excitation networks (<em>Automation in Construction</em>, 2022).
+        <li class="entry-item">
+          <div class="entry-head">
+            <a class="repo-link" href="https://github.com/PointCloudYC/SE-PseudoGrid" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SE-PseudoGrid</a>
+            <span class="stars" data-gh-repo="PointCloudYC/SE-PseudoGrid">&#9733; 10</span>
+          </div>
+          <p class="entry-desc">Piping component classification from 3D LiDAR point clouds using squeeze-and-excitation networks (<em>Automation in Construction</em>, 2022).</p>
         </li>
-        <li class="news-item">
-          <strong>SQN (Weakly Supervised Segmentation)</strong> &mdash; Two implementations:
-          <a href="https://github.com/PointCloudYC/SQN_tensorflow" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> SQN-TensorFlow</a>
-          <span class="stars" data-gh-repo="PointCloudYC/SQN_tensorflow">&#9733; 14</span> &amp;
-          <a href="https://github.com/PointCloudYC/SQN-pytorch" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt=""> SQN-PyTorch</a>
-          <span class="stars" data-gh-repo="PointCloudYC/SQN-pytorch">&#9733; 1</span>.
+        <li class="entry-item">
+          <div class="entry-head">
+            <strong class="repo-title">SQN (Weakly Supervised Segmentation)</strong>
+            <a class="repo-meta-link" href="https://github.com/PointCloudYC/SQN_tensorflow" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SQN-TensorFlow</a>
+            <span class="stars" data-gh-repo="PointCloudYC/SQN_tensorflow">&#9733; 14</span>
+            <a class="repo-meta-link" href="https://github.com/PointCloudYC/SQN-pytorch" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SQN-PyTorch</a>
+            <span class="stars" data-gh-repo="PointCloudYC/SQN-pytorch">&#9733; 1</span>
+          </div>
+          <p class="entry-desc">Two open-source implementations for weakly supervised industrial point-cloud segmentation (<em>Automation in Construction</em>, 2023).</p>
         </li>
       </ul>
     </section>
@@ -845,18 +851,18 @@
     <!-- ===== HONORS & AWARDS ===== -->
     <section id="honors" aria-labelledby="heading-honors">
       <h2 id="heading-honors"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M8.5 13.5 6.5 21l5.5-3 5.5 3-2-7.5"/></svg>Honors &amp; Awards</h2>
-      <ul class="clean-list reveal">
-        <li class="news-item">
+      <ul class="entry-list">
+        <li class="entry-item">
           <strong>Gold Medal with Congratulations of the Jury</strong>, 6th Asia Exhibition of Innovations and Inventions Hong Kong (AEII 2026), November 2026.<br>
-          Project Manager, <em>OmniBuilt&ndash;Delta: Hybrid-based AI Construction Progress Management System</em>, developed by HKUST with CEDD and TYFRON.
+          <span class="entry-sub">Project Manager, <em>OmniBuilt&ndash;Delta: Hybrid-based AI Construction Progress Management System</em>, developed by HKUST with CEDD and TYFRON.</span>
         </li>
-        <li class="news-item">
+        <li class="entry-item">
           <strong>Gold Award &mdash; AI for Construction and Monitoring</strong>, CIC AI Award 2026, Construction Industry Council.<br>
-          Project Manager, <em>Leveraging AI Application in Driving Project Excellence in Development of the Loop</em>.
+          <span class="entry-sub">Project Manager, <em>Leveraging AI Application in Driving Project Excellence in Development of the Loop</em>.
           <a href="https://mp.weixin.qq.com/s/Aysy0R5kVk_lZQdxHHn_6w" target="_blank" rel="noopener noreferrer">[Award announcement]</a>
-          <a href="https://www.cic.hk/content/dam/cic-data/common/event-highlights/media/2026/06/cic-ai-award-2026-awardee-list.pdf" target="_blank" rel="noopener noreferrer">[CIC awardee list]</a>
+          <a href="https://www.cic.hk/content/dam/cic-data/common/event-highlights/media/2026/06/cic-ai-award-2026-awardee-list.pdf" target="_blank" rel="noopener noreferrer">[CIC awardee list]</a></span>
         </li>
-        <li class="news-item">
+        <li class="entry-item">
           <strong>Best Paper Award</strong>, International Conference on Civil and Building Engineering Informatics (ICCBEI), 2019.
         </li>
       </ul>
@@ -865,14 +871,14 @@
     <!-- ===== ACADEMIC SERVICE ===== -->
     <section id="service" aria-labelledby="heading-service">
       <h2 id="heading-service"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8.5" cy="8" r="3"/><path d="M2.5 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><circle cx="17" cy="8.5" r="2.4"/><path d="M15.5 13.2c2.6.3 4.5 2.2 4.5 5.3"/></svg>Academic Service</h2>
-      <ul class="clean-list reveal">
-        <li class="news-item"><strong>Peer Reviewer:</strong> <em>Automation in Construction</em>, <em>ISPRS Journal of Photogrammetry and Remote Sensing</em>, <a href="https://link.springer.com/journal/10462" target="_blank" rel="noopener noreferrer"><em>Artificial Intelligence Review</em></a>, <em>Science of Remote Sensing</em>, <em>Geo-spatial Information Science</em>, <em>Results in Engineering</em>, <em>Remote Sensing</em>.</li>
-        <li class="news-item"><strong>Committee Member:</strong> LiDAR Professional Committee, China National Committee for the International Society for Digital Earth (CNISDE). <a href="https://www.cnisde.digitalearth-isde.org/professional-committee/index_58.html" target="_blank" rel="noopener noreferrer">[Details]</a></li>
-        <li class="news-item"><strong>Open-Source Contributions:</strong> Maintainer of <a href="#opensource">point-cloud datasets, benchmarks, and research code</a> released for reproducible 3D scene understanding.</li>
+      <ul class="entry-list">
+        <li class="entry-item"><strong>Peer Reviewer:</strong> <em>Automation in Construction</em>, <em>ISPRS Journal of Photogrammetry and Remote Sensing</em>, <a href="https://link.springer.com/journal/10462" target="_blank" rel="noopener noreferrer"><em>Artificial Intelligence Review</em></a>, <em>Science of Remote Sensing</em>, <em>Geo-spatial Information Science</em>, <em>Results in Engineering</em>, <em>Remote Sensing</em>.</li>
+        <li class="entry-item"><strong>Committee Member:</strong> LiDAR Professional Committee, China National Committee for the International Society for Digital Earth (CNISDE). <a href="https://www.cnisde.digitalearth-isde.org/professional-committee/index_58.html" target="_blank" rel="noopener noreferrer">[Details]</a></li>
+        <li class="entry-item"><strong>Open-Source Contributions:</strong> Maintainer of <a href="#opensource">point-cloud datasets, benchmarks, and research code</a> released for reproducible 3D scene understanding.</li>
       </ul>
     </section>
 
-    <p class="personal-note reveal">Outside research, I enjoy basketball, fitness training, and hiking mountains with my kids.</p>
+    <p class="personal-note">Outside research, I enjoy basketball, fitness training, and hiking mountains with my kids.</p>
 
   </main>
 

@@ -37,6 +37,7 @@
   }
 
   (function portrait() {
+    if (REDUCED) return;
     var img = document.getElementById('gphoto');
     var frame = img && img.closest ? img.closest('.photo-frame') : null;
     if (!img || !frame) return;
@@ -119,9 +120,12 @@
         return { x: bx + p.dvx * dispE, y: by + p.dvy * dispE };
       });
       dispE += (targetDisp - dispE) * 0.08;
-      if (e >= 1 && targetDisp === 0 && dispE < 0.003) {
-        dispE = 0;
-        renderStatic();
+      if (e >= 1 && Math.abs(targetDisp - dispE) < 0.003) {
+        dispE = targetDisp;
+        if (targetDisp === 0) {
+          renderStatic();
+          canvas.classList.add('is-settled');
+        }
         running = false;
         return;
       }
@@ -148,24 +152,24 @@
         return;
       }
       built = true;
-      if (REDUCED) {
-        renderStatic();
-      } else {
-        introStart = performance.now();
-        start();
-      }
+      introStart = performance.now();
+      start();
     }
 
-    if (!REDUCED) {
-      frame.addEventListener('pointerenter', function () {
-        targetDisp = 1;
-        start();
-      });
-      frame.addEventListener('pointerleave', function () {
-        targetDisp = 0;
-        start();
-      });
+    function settleBack() {
+      if (!built || !points) return;
+      targetDisp = 0;
+      start();
     }
+
+    frame.addEventListener('pointerenter', function (e) {
+      if (!built || !points || e.pointerType === 'touch') return;
+      canvas.classList.remove('is-settled');
+      targetDisp = 1;
+      start();
+    });
+    frame.addEventListener('pointerleave', settleBack);
+    frame.addEventListener('pointercancel', settleBack);
 
     img.addEventListener('load', ensureBuilt);
     if (img.complete) ensureBuilt();
@@ -180,12 +184,14 @@
         ctx = f.ctx;
         W = f.w;
         H = f.h;
-        if (build()) {
-          if (REDUCED) {
+        if (build() && !running) {
+          if (targetDisp === 0) {
             renderStatic();
+            canvas.classList.add('is-settled');
           } else {
-            introStart = performance.now();
-            start();
+            draw(function (p) {
+              return { x: p.tx + p.dvx * dispE, y: p.ty + p.dvy * dispE };
+            });
           }
         }
       }, 200);
