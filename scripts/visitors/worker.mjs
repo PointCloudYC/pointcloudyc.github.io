@@ -19,9 +19,28 @@ async function identifier(ip, secret) {
   return crypto.subtle.sign('HMAC', key, encode.encode(ip));
 }
 
+// The mailer keeps the random access token. The Worker only needs its SHA-256 digest.
+async function monthlyReport(request, env) {
+  const token = /^Bearer ([a-f0-9]{64})$/.exec(request.headers.get('Authorization') || '');
+  const denied = () => new Response(null, { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  if (request.method !== 'GET' || !token || !/^[a-f0-9]{64}$/.test(env.REPORT_SHA256)) return denied();
+  const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(token[1]));
+  const expected = Uint8Array.from(env.REPORT_SHA256.match(/../g), pair => parseInt(pair, 16));
+  if (!crypto.subtle.timingSafeEqual(hash, expected)) return denied();
+
+  // No client-selected dates, individual visitor rows, or public CORS headers.
+  const date = new Date(Date.now() + HKT);
+  date.setUTCDate(0);
+  const month = date.toISOString().slice(0, 7);
+  const rows = await env.VISITORS.getByName('homepage').report(month);
+  return Response.json(rows, { headers: { 'Cache-Control': 'no-store' } });
+}
+
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/visitors') return new Response(null, { status: 404 });
+    const path = new URL(request.url).pathname;
+    if (path === '/monthly-report') return monthlyReport(request, env);
+    if (path !== '/visitors') return new Response(null, { status: 404 });
     if (request.headers.get('Origin') !== SITE) return new Response(null, { status: 403 });
     const headers = { 'Access-Control-Allow-Origin': SITE, 'Cache-Control': 'no-store' };
     if (!['GET', 'POST'].includes(request.method)) return new Response(null, { status: 405, headers });
@@ -57,6 +76,11 @@ export class Visitors extends DurableObject {
       month_hkt TEXT, region TEXT, visitors_7d INTEGER, visitors_30d INTEGER,
       PRIMARY KEY (month_hkt, region)
     ) WITHOUT ROWID`);
+  }
+
+  async report(month) {
+    return this.sql.exec(`SELECT month_hkt, region, visitors_7d, visitors_30d
+      FROM monthly_reports WHERE month_hkt = ? ORDER BY visitors_30d DESC, region`, month).toArray();
   }
 
   breakdown(at) {
