@@ -7,10 +7,8 @@ User-agent: ChatGPT-User
 Allow: /
 Disallow: /omnibuilt-delta/
 
-User-agent: Claude-SearchBot
-Allow: /
-Disallow: /omnibuilt-delta/
-
+# Permit human-initiated on-demand lookups (e.g., faculty committees/reviewers),
+# consistent with MITNC-1.1 Section 2(d) ephemeral session inference
 User-agent: Claude-User
 Allow: /
 Disallow: /omnibuilt-delta/
@@ -24,13 +22,22 @@ User-agent: GPTBot
 Allow: /
 Disallow: /omnibuilt-delta/
 
-User-agent: ClaudeBot
-Allow: /
-Disallow: /omnibuilt-delta/
-
 User-agent: Google-Extended
 Allow: /
 Disallow: /omnibuilt-delta/
+
+# Disallow Anthropic automated training, search indexing, and capture bots
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Claude-SearchBot
+Disallow: /
+
+User-agent: anthropic-ai
+Disallow: /
+
+User-agent: Claude-Web
+Disallow: /
 
 # Major search engines
 User-agent: Googlebot
