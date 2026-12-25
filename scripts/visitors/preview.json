@@ -1,0 +1,28 @@
+{
+  "7": {
+    "total": 48,
+    "regions": [
+      "CN",
+      "GB",
+      "HK",
+      "SG",
+      "US"
+    ]
+  },
+  "30": {
+    "total": 186,
+    "regions": [
+      "AU",
+      "CA",
+      "CN",
+      "DE",
+      "GB",
+      "HK",
+      "IN",
+      "JP",
+      "NL",
+      "SG",
+      "US"
+    ]
+  }
+}

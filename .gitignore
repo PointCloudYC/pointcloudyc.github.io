@@ -16,5 +16,10 @@ __pycache__/
 .DS_Store
 .playwright-mcp/**
 
+# Local Cloudflare state and visitor-counter secrets.
+/scripts/visitors/.wrangler/
+/scripts/visitors/.dev.vars*
+/scripts/visitors/.env*
+
 # Private internal/job-application CV (never publish to GitHub Pages).
 /static/cv/cv_internal.*

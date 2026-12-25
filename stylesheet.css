@@ -888,6 +888,118 @@ h3 {
   color: #ffffff;
 }
 
+/* ===== Visitor globe ===== */
+#visitors {
+  margin: 26px auto 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--ink-soft);
+  scroll-margin-top: 84px;
+}
+
+#visitors:has(.visitor-earth[hidden]) {
+  min-height: 182px;
+}
+
+html:has(#visitors:target) {
+  scroll-behavior: auto;
+}
+
+.visitor-earth {
+  position: relative;
+  width: 152px;
+  margin: 0 auto;
+}
+
+#visitor-globe {
+  display: block;
+  width: 100%;
+  height: auto;
+  cursor: grab;
+  touch-action: pan-y pinch-zoom;
+  border-radius: 50%;
+}
+
+#visitor-globe:active {
+  cursor: grabbing;
+}
+
+.visitor-label {
+  position: absolute;
+  left: 50%;
+  bottom: 60%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: 146px;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 12px;
+  background: var(--accent-strong);
+  color: white;
+  pointer-events: none;
+}
+
+.visitor-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 4px;
+}
+
+#visitor-preview {
+  font-size: 12px;
+}
+
+#visitors button,
+.visitor-range {
+  border: none;
+  background: transparent;
+  font: inherit;
+  color: var(--accent);
+  padding: 4px;
+  cursor: pointer;
+}
+
+#visitor-spin,
+#visitor-info {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+}
+
+#visitor-spin {
+  position: absolute;
+  right: -6px;
+  bottom: 0;
+}
+
+#visitor-spin .play,
+#visitor-spin.paused .pause {
+  display: none;
+}
+
+#visitor-spin.paused .play {
+  display: block;
+}
+
+#visitors button:hover,
+.visitor-range:hover {
+  color: var(--ember);
+}
+
+#visitor-privacy {
+  max-width: 435px;
+  margin: 6px auto;
+  font-size: 13px;
+  text-align: left;
+}
+
+#visitor-privacy p {
+  margin: 6px 0;
+}
+
 .personal-note {
   margin: 30px 0 0;
   padding-top: 14px;
@@ -1127,6 +1239,11 @@ h3 {
     grid-template-columns: minmax(0, 1fr);
   }
 
+  /* Reserve the thumbnail's width before lazy loading moves lower anchors. */
+  .pub-media .thumb-btn {
+    width: min(100%, 340px);
+  }
+
   .paper-thumb {
     width: 100%;
     max-width: 340px;
@@ -1177,6 +1294,7 @@ h3 {
   }
 
   #progress-bar,
+  #visitors,
   .skip-link,
   .pcip-portrait-canvas,
   .back-to-top,

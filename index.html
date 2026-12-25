@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self' https://pointcloudyc-visitors.ychaowhu.workers.dev; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#fbfaf6">
   <title>Chao YIN (尹超) — 3D Point-Cloud Perception &amp; Intelligent Construction</title>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/fraunces-normal-300-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/public-sans-normal-400-700.woff2" crossorigin>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=4">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=6">
   <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
   <link rel="canonical" href="https://pointcloudyc.github.io/">
   <meta name="description" content="Chao YIN — Research Associate in the BIM Lab at HKUST, working on 3D point-cloud processing, change detection, label-efficient learning, and agentic 3D perception.">
@@ -139,6 +139,7 @@
   <script src="static/js/site-enhance.js?v=3" defer></script>
   <script src="static/js/homepage.js?v=2" defer></script>
   <script src="static/js/pcip-effects.js?v=3" defer></script>
+  <script src="static/js/visitors.js?v=2" data-endpoint="https://pointcloudyc-visitors.ychaowhu.workers.dev/visitors" defer></script>
 </head>
 <body id="top">
 
@@ -877,6 +878,35 @@
         <li class="entry-item"><strong>Open-Source Contributions:</strong> Maintainer of <a href="#opensource">point-cloud datasets, benchmarks, and research code</a> released for reproducible 3D scene understanding.</li>
       </ul>
     </section>
+
+    <aside id="visitors" aria-label="Homepage visitors" hidden>
+      <div class="visitor-earth" hidden>
+        <canvas id="visitor-globe" width="528" height="528" tabindex="0" role="group" aria-label="Visitor globe. Drag to rotate or use the arrow keys to explore locations."></canvas>
+        <span class="visitor-label" role="status" hidden></span>
+        <button type="button" id="visitor-spin" aria-label="Pause rotation">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path class="pause" d="M4 3h3v10H4zm5 0h3v10H9z"/>
+            <path class="play" d="M4 2v12l10-6z"/>
+          </svg>
+        </button>
+      </div>
+      <div class="visitor-caption">
+        <span class="visitor-total" role="status"></span>
+        <span id="visitor-preview" hidden>(sample)</span>
+        <select class="visitor-range" aria-label="Visitor time period" hidden>
+          <option value="7">Last 7 days</option>
+          <option value="30" selected>Last 30 days</option>
+        </select>
+        <button type="button" id="visitor-info" aria-label="How visits are counted" aria-expanded="false" aria-controls="visitor-privacy">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 9v5m0-9v2"/></svg>
+        </button>
+      </div>
+      <div id="visitor-privacy" hidden>
+        <p id="visitor-local-note" hidden>This preview uses sample data and records no visits.</p>
+        <p>Visits are estimated by IP address. Dots mark countries or regions with at least three visitors. Shared or changing networks can affect the estimate.</p>
+        <p>Cloudflare processes the IP address. The counter deletes the coded identifier, region and visit time 30 days after the most recent visit. Monthly reports keep only totals by region. The counter stores no raw IPs or cookies and respects Do Not Track and Global Privacy Control.</p>
+      </div>
+    </aside>
 
     <p class="personal-note">Outside research, I enjoy basketball, fitness training, and hiking mountains with my kids.</p>
 
