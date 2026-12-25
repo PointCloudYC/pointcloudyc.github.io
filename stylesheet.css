@@ -529,6 +529,125 @@ h3 {
   text-decoration-color: var(--ember);
 }
 
+/* Two aligned renders, clipped at the native range control's position. */
+#industrial3d-scene {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(242px, 35%);
+  align-items: center;
+  gap: 4%;
+  margin: 22px 0 0;
+  scroll-margin-top: 70px;
+}
+
+.scene-view {
+  position: relative;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #ecebeb;
+}
+
+.scene-view img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scene-labels {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 var(--split, 50%));
+}
+
+.scene-view input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y pinch-zoom;
+}
+
+.scene-view:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.scene-divider {
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 2px;
+  background: var(--accent);
+  box-shadow: 0 0 0 1px white;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.scene-divider svg {
+  position: absolute;
+  top: 72%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  padding: 4px;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: var(--accent);
+  color: white;
+}
+
+/* Reserve space while the two lazy images load. With no JS, show the scan. */
+#industrial3d-scene:not(.scene-ready) .scene-controls {
+  visibility: hidden;
+}
+
+#industrial3d-scene:not(.scene-ready) .scene-labels,
+#industrial3d-scene:not(.scene-ready) .scene-divider {
+  opacity: 0;
+}
+
+#industrial3d-scene figcaption a {
+  font: 600 21px var(--font-display);
+}
+
+#industrial3d-scene figcaption p {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-soft);
+}
+
+.scene-controls {
+  display: inline-flex;
+  margin-top: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.scene-controls button {
+  border: 0;
+  padding: 9px 13px;
+  color: var(--accent);
+  background: transparent;
+  font: 500 13px var(--font-body);
+  cursor: pointer;
+}
+
+.scene-controls button:hover {
+  background: var(--accent-soft);
+}
+
+.scene-controls button[aria-pressed="true"] {
+  background: var(--accent);
+  color: white;
+}
+
+.scene-controls button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+}
+
 .pub-card[id] {
   scroll-margin-top: 64px;
 }
@@ -1286,6 +1405,16 @@ html:has(#visitors:target) {
 }
 
 @media screen and (max-width: 600px) {
+  #industrial3d-scene {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    text-align: center;
+  }
+
+  .scene-controls {
+    margin-top: 10px;
+  }
+
   .personal-story {
     flex-direction: column;
     gap: 8px;

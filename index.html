@@ -9,7 +9,7 @@
   <title>Chao YIN (尹超) — 3D Point-Cloud Perception &amp; Intelligent Construction</title>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/fraunces-normal-300-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/public-sans-normal-400-700.woff2" crossorigin>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=7">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=8">
   <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
   <link rel="canonical" href="https://pointcloudyc.github.io/">
   <meta name="description" content="Chao YIN — Research Associate in the BIM Lab at HKUST, working on 3D point-cloud processing, change detection, label-efficient learning, and agentic 3D perception.">
@@ -137,7 +137,7 @@
   }
   </script>
   <script src="static/js/site-enhance.js?v=3" defer></script>
-  <script src="static/js/homepage.js?v=2" defer></script>
+  <script src="static/js/homepage.js?v=3" defer></script>
   <script src="static/js/pcip-effects.js?v=3" defer></script>
   <script src="static/js/visitors.js?v=2" data-endpoint="https://pointcloudyc-visitors.ychaowhu.workers.dev/visitors" defer></script>
 </head>
@@ -224,6 +224,26 @@
           <p>Tool-orchestrated 3D workflows, <a href="#pub-mllm">multimodal LLM component semantics</a>, and field-deployed construction monitoring (<a href="#honors"><em>OmniBuilt&ndash;Delta</em></a>).</p>
         </article>
       </div>
+
+      <figure id="industrial3d-scene">
+        <div class="scene-view">
+          <img src="static/img/industrial3d-scan.webp" alt="An overhead LiDAR view of the service gallery with parallel beams and long duct runs." width="960" height="512" loading="lazy" decoding="async" fetchpriority="low">
+          <img class="scene-labels" src="static/img/industrial3d-labels.webp" alt="Ground-truth labels distinguish ducts, beams and pipes in the service gallery by color." aria-hidden="true" width="960" height="512" loading="lazy" decoding="async" fetchpriority="low">
+          <input type="range" min="0" max="100" value="50" aria-label="Share of the scene shown in RGB" hidden>
+          <span class="scene-divider" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+          </span>
+        </div>
+        <figcaption>
+          <a href="industrial3d/">Industrial3D <span aria-hidden="true">↗</span></a>
+          <p>Area 2 · Service gallery · 79.6M points</p>
+          <div class="scene-controls" role="group" aria-label="Industrial3D view">
+            <button type="button" value="100">RGB scan</button>
+            <button type="button" value="50">Split</button>
+            <button type="button" value="0">Class labels</button>
+          </div>
+        </figcaption>
+      </figure>
     </section>
 
     <!-- ===== NEWS ===== -->

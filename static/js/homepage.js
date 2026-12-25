@@ -244,6 +244,52 @@
     });
   }
 
+  // ---- Industrial3D scan / ground-truth comparison ---------------------------
+  function initScene() {
+    var scene = document.getElementById('industrial3d-scene');
+    if (!scene) return;
+    var slider = scene.querySelector('input');
+    var divider = scene.querySelector('.scene-divider');
+    var buttons = scene.querySelectorAll('button');
+    var images = scene.querySelectorAll('img');
+
+    function render() {
+      var split = slider.valueAsNumber;
+      var preset = split > 0 && split < 100 ? '50' : slider.value;
+      scene.style.setProperty('--split', split + '%');
+      divider.hidden = split === 0 || split === 100;
+      images[0].setAttribute('aria-hidden', String(split === 0));
+      images[1].setAttribute('aria-hidden', String(split === 100));
+      slider.setAttribute('aria-valuetext', split + '% RGB scan, ' + (100 - split) + '% class labels');
+      buttons.forEach(function (button) {
+        button.setAttribute('aria-pressed', String(button.value === preset));
+      });
+    }
+
+    slider.addEventListener('input', render);
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        slider.value = button.value;
+        render();
+      });
+    });
+
+    // Let native lazy loading finish before enabling the controls.
+    function ready() {
+      if (!images[0].complete || !images[1].complete) return;
+      scene.hidden = !images[0].naturalWidth;
+      if (scene.hidden || !images[1].naturalWidth) return;
+      render();
+      slider.hidden = false;
+      scene.classList.add('scene-ready');
+    }
+    images.forEach(function (image) {
+      image.addEventListener('load', ready);
+      image.addEventListener('error', ready);
+    });
+    ready();
+  }
+
   // ---- Same-origin GitHub star counts ----------------------------------------
   function initStars() {
     var badges = document.querySelectorAll('[data-gh-repo]');
@@ -268,6 +314,7 @@
     initPubFilter();
     initBibtex();
     initLightbox();
+    initScene();
     initStars();
   });
 })();
