@@ -598,7 +598,8 @@ h3 {
 }
 
 /* Reserve space while the two lazy images load. With no JS, show the scan. */
-#industrial3d-scene:not(.scene-ready) .scene-controls {
+#industrial3d-scene:not(.scene-ready) .scene-controls,
+#industrial3d-scene:has(.scene-labels[aria-hidden="true"]) .scene-legend {
   visibility: hidden;
 }
 
@@ -647,6 +648,35 @@ h3 {
   outline: 2px solid currentColor;
   outline-offset: -4px;
 }
+
+.scene-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+
+.scene-legend li {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.scene-legend span {
+  width: 10px;
+  height: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  border-radius: 2px;
+}
+
+/* Match the Area 2 ground-truth render. */
+.scene-legend .duct { background: #0000f1; }
+.scene-legend .beam { background: #d6ec11; }
+.scene-legend .pipe { background: #74ef09; }
 
 .pub-card[id] {
   scroll-margin-top: 64px;
@@ -1413,6 +1443,10 @@ html:has(#visitors:target) {
 
   .scene-controls {
     margin-top: 10px;
+  }
+
+  .scene-legend {
+    justify-content: center;
   }
 
   .personal-story {
