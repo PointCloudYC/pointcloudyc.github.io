@@ -61,9 +61,10 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script src="js/nav.js" defer></script>
-  <script src="js/media.js" defer></script>
+  <script src="js/media.js?v=2" defer></script>
+  <script src="js/scenes.js" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
@@ -78,13 +79,13 @@
 
 <!-- ===== SECTION DOT-RAIL (desktop only) ===== -->
 <nav class="section-rail" id="section-rail" aria-label="Page sections">
-  <a href="#data-move" data-label="Data in Motion"></a>
-  <a href="#overview" data-label="Overview"></a>
-  <a href="#offer" data-label="What We Offer"></a>
-  <a href="#crisis" data-label="The Dual Crisis"></a>
-  <a href="#results" data-label="Best Results"></a>
-  <a href="#facilities" data-label="Facilities"></a>
-  <a href="#authors" data-label="Authors"></a>
+  <a href="#data-move" data-label="Scene explorer" aria-label="Scene explorer"></a>
+  <a href="#overview" data-label="Overview" aria-label="Overview"></a>
+  <a href="#offer" data-label="What We Offer" aria-label="What We Offer"></a>
+  <a href="#crisis" data-label="The Dual Crisis" aria-label="The Dual Crisis"></a>
+  <a href="#results" data-label="Best Results" aria-label="Best Results"></a>
+  <a href="#facilities" data-label="Facilities" aria-label="Facilities"></a>
+  <a href="#authors" data-label="Authors" aria-label="Authors"></a>
 </nav>
 
 <!-- ── Navigation ─────────────────────────────────────────── -->
@@ -140,18 +141,11 @@
       </p>
 
       <div class="hero-buttons animate-in delay-3">
-        <a href="https://arxiv.org/abs/2603.28660" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          📄 Paper (arXiv)
-        </a>
-        <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          ⎘ Code
-        </a>
-        <a href="dataset.html#download" class="btn btn-outline">
-          ↓ Download
-        </a>
-        <a href="benchmark.html" class="btn btn-outline">
-          ↑ Leaderboard
-        </a>
+        <a href="#data-move" class="btn btn-primary">Explore scenes ↓</a>
+        <a href="https://arxiv.org/abs/2603.28660" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Paper</a>
+        <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Code</a>
+        <a href="dataset.html#download" class="btn btn-outline">Download</a>
+        <a href="benchmark.html" class="btn btn-outline">Leaderboard</a>
       </div>
     </div>
 
@@ -207,79 +201,41 @@
   </div>
 </div>
 
-<!-- ── Scene Showcase (live videos) ───────────────────────── -->
-<section class="section reveal" id="data-move" style="padding-bottom:0">
-  <div class="container">
-    <span class="section-label">Live Scenes</span>
-    <h2 class="section-title">See the Data Move</h2>
-    <p class="section-subtitle">
-      Ground-truth annotated point clouds from four representative rooms. Each color encodes one of the 12 MEP classes. Click any scene to view it full-screen.
-    </p>
-
-    <div class="showcase-grid">
-      <div class="showcase-item" data-zoom="video"
-           data-caption="Area 2 — Service Gallery (train). 79.6M points, the largest and densest scene.">
-        <span class="showcase-split train">TRAIN</span>
-        <img class="showcase-poster" src="assets/posters/Area_2_service_gallery_gt.webp" alt="" loading="lazy">
-        <video data-lazy muted loop playsinline preload="none"
-               poster="assets/posters/Area_2_service_gallery_gt.webp">
-          <source data-src="../videos/Area_2_service_gallery_gt.mp4" type="video/mp4">
-        </video>
-        <div class="showcase-overlay">
-          <span class="showcase-name">Service Gallery</span>
-          <span class="showcase-sub">Area 2 · 79.6M pts</span>
-        </div>
-        <span class="zoom-hint">⤢ Enlarge</span>
-      </div>
-
-      <div class="showcase-item" data-zoom="video"
-           data-caption="Area 12 — SPH Pump Room (test). Primary held-out test scene with dense pump and valve arrays.">
-        <span class="showcase-split test">TEST</span>
-        <img class="showcase-poster" src="assets/posters/Area_12_SPHRoom_1_gt.webp" alt="" loading="lazy">
-        <video data-lazy muted loop playsinline preload="none"
-               poster="assets/posters/Area_12_SPHRoom_1_gt.webp">
-          <source data-src="../videos/Area_12_SPHRoom_1_gt.mp4" type="video/mp4">
-        </video>
-        <div class="showcase-overlay">
-          <span class="showcase-name">SPH Pump Room</span>
-          <span class="showcase-sub">Area 12 · test set</span>
-        </div>
-        <span class="zoom-hint">⤢ Enlarge</span>
-      </div>
-
-      <div class="showcase-item" data-zoom="video"
-           data-caption="Area 6-1 — 93m PSU Room (test). Large pump sets and parallel pipe runs.">
-        <span class="showcase-split test">TEST</span>
-        <img class="showcase-poster" src="assets/posters/Area_6_OGB_93m_Psu_Rm_gt.webp" alt="" loading="lazy">
-        <video data-lazy muted loop playsinline preload="none"
-               poster="assets/posters/Area_6_OGB_93m_Psu_Rm_gt.webp">
-          <source data-src="../videos/Area_6_OGB_93m_Psu_Rm_gt.mp4" type="video/mp4">
-        </video>
-        <div class="showcase-overlay">
-          <span class="showcase-name">93m PSU Room</span>
-          <span class="showcase-sub">Area 6 · test set</span>
-        </div>
-        <span class="zoom-hint">⤢ Enlarge</span>
-      </div>
-
-      <div class="showcase-item" data-zoom="video"
-           data-caption="Area 3 — 93m Tank Area (train). Facility-scale tanks, pipe bundles, and structural steelwork.">
-        <span class="showcase-split train">TRAIN</span>
-        <img class="showcase-poster" src="assets/posters/Area_3_OGB_93m_Tank_Area_1_gt.webp" alt="" loading="lazy">
-        <video data-lazy muted loop playsinline preload="none"
-               poster="assets/posters/Area_3_OGB_93m_Tank_Area_1_gt.webp">
-          <source data-src="../videos/Area_3_OGB_93m_Tank_Area_1_gt.mp4" type="video/mp4">
-        </video>
-        <div class="showcase-overlay">
-          <span class="showcase-name">93m Tank Area</span>
-          <span class="showcase-sub">Area 3 · facility scale</span>
-        </div>
-        <span class="zoom-hint">⤢ Enlarge</span>
+<!-- ── Scene explorer ──────────────────────────────────────── -->
+<section class="section reveal" id="data-move" aria-labelledby="explorer-title">
+  <div class="container explorer">
+    <div class="explorer-heading">
+      <span class="section-label">Training set</span>
+      <h2 class="section-title" id="explorer-title">Scene explorer</h2>
+      <div class="scene-choices" role="group" aria-label="Training scene" hidden>
+        <button type="button" data-scene="gallery" aria-pressed="true">Service gallery <small>Area 2 · 79.6M points</small></button>
+        <button type="button" data-scene="tank" aria-pressed="false">Tank area <small>Area 3 · 61.9M points</small></button>
       </div>
     </div>
 
-    <div style="margin-top:1.25rem">
-      <a href="dataset.html#scenes" class="btn btn-outline btn-sm">Explore all scenes &amp; classes →</a>
+    <div class="scene-player">
+      <div class="scene-orbit">
+        <img src="assets/scenes/gallery-preview.webp" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="Labeled ducts, pipes and rectangular beams in the Area 2 service gallery.">
+      </div>
+      <div class="scene-rotation" hidden>
+        <button type="button" aria-label="Rotate left" value="-1">←</button>
+        <span role="status">Drag to rotate</span>
+        <button type="button" aria-label="Rotate right" value="1">→</button>
+      </div>
+    </div>
+
+    <div class="explorer-options">
+      <div class="scene-modes" role="group" aria-label="Point cloud colors" hidden>
+        <button type="button" data-mode="rgb" aria-pressed="false">RGB scan</button>
+        <button type="button" data-mode="gt" aria-pressed="true">Class labels</button>
+      </div>
+      <ul class="scene-key" aria-label="Main component classes">
+        <li><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
+        <li hidden><span class="tank" role="img" aria-label="Gold"></span>Tanks</li>
+        <li><span class="beam" role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
+        <li><span class="pipe" role="img" aria-label="Green"></span>Pipes</li>
+      </ul>
+      <a href="dataset.html#scenes">View all four scene previews →</a>
     </div>
   </div>
 </section>

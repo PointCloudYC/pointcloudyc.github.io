@@ -9,7 +9,7 @@
   <title>Chao YIN (尹超) — 3D Point-Cloud Perception &amp; Intelligent Construction</title>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/fraunces-normal-300-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/public-sans-normal-400-700.woff2" crossorigin>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=9">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=10">
   <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
   <link rel="canonical" href="https://pointcloudyc.github.io/">
   <meta name="description" content="Chao YIN — Research Associate in the BIM Lab at HKUST, working on 3D point-cloud processing, change detection, label-efficient learning, and agentic 3D perception.">
@@ -137,7 +137,7 @@
   }
   </script>
   <script src="static/js/site-enhance.js?v=3" defer></script>
-  <script src="static/js/homepage.js?v=3" defer></script>
+  <script src="static/js/homepage.js?v=4" defer></script>
   <script src="static/js/pcip-effects.js?v=3" defer></script>
   <script src="static/js/visitors.js?v=2" data-endpoint="https://pointcloudyc-visitors.ychaowhu.workers.dev/visitors" defer></script>
 </head>
@@ -168,9 +168,8 @@
       <h1 class="name">Chao YIN <span class="name-zh">(尹超)</span></h1>
 
       <div class="hero-bio">
-        <p>I am a <strong>Research Associate in the BIM Lab at HKUST</strong>, working with <a href="https://facultyprofiles.hkust.edu.hk/profiles.php?profile=jack-chin-pang-cheng-cejcheng" target="_blank" rel="noopener noreferrer">Prof. Jack C. P. Cheng</a>. I received my Ph.D. from HKUST (2022) and M.Phil. from Wuhan University (2013).</p>
-        <p>My research spans <strong>3D point-cloud perception</strong>, <strong>change detection</strong>, <strong>label-efficient and long-tailed learning</strong>, and <strong>agentic 3D workflows</strong> for scan-to-BIM, construction monitoring, and heritage.</p>
-        <p class="hero-vision"><strong>Long-term vision:</strong> To make the built environment continuously computable&mdash;from geometry and semantics to physical change&mdash;via label-efficient, agentic 3D perception that keeps living digital twins synchronized with reality.</p>
+        <p>I’m a <strong>Research Associate in the BIM Lab at HKUST</strong>, working with <a href="https://facultyprofiles.hkust.edu.hk/profiles.php?profile=jack-chin-pang-cheng-cejcheng" target="_blank" rel="noopener noreferrer">Prof. Jack C. P. Cheng</a>. I earned my Ph.D. at HKUST (2022) and my M.Phil. at Wuhan University (2013).</p>
+        <p>I develop methods to identify building components in <strong>3D point clouds</strong> and detect changes between scans. My goal is to keep <strong>digital twins</strong> of buildings and infrastructure up to date.</p>
       </div>
 
       <div class="links-group">
@@ -979,11 +978,17 @@
 </div>
 
 <!-- ===== FIGURE LIGHTBOX ===== -->
-<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Paper figure preview">
+<dialog class="lightbox" id="lightbox" aria-label="Publication figures">
   <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</button>
-  <img id="lightbox-img" src="" alt="">
-  <p class="lightbox-caption" id="lightbox-caption"></p>
-</div>
+  <img id="lightbox-img" alt="">
+  <p class="lightbox-caption" id="lightbox-caption" aria-live="polite"></p>
+  <div class="lightbox-controls">
+    <button type="button" aria-label="Previous figure" id="lightbox-prev">&larr;</button>
+    <span id="lightbox-count"></span>
+    <button type="button" aria-label="Next figure" id="lightbox-next">&rarr;</button>
+    <a id="lightbox-paper" target="_blank" rel="noopener noreferrer">View paper &nearr;</a>
+  </div>
+</dialog>
 
 </body>
 </html>

@@ -9,9 +9,9 @@
   <title>Dataset — Industrial3D</title>
   <link rel="canonical" href="https://pointcloudyc.github.io/industrial3d/dataset.html">
   <meta name="description" content="Industrial3D dataset details: 12 semantic classes, 13 areas from 7 water treatment facilities, 612.7M labeled points, scene gallery, and download instructions.">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=2">
   <script src="js/nav.js" defer></script>
-  <script src="js/media.js" defer></script>
+  <script src="js/media.js?v=2" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
@@ -26,11 +26,11 @@
 
 <!-- ===== SECTION DOT-RAIL (desktop only) ===== -->
 <nav class="section-rail" id="section-rail" aria-label="Page sections">
-  <a href="#taxonomy" data-label="Taxonomy"></a>
-  <a href="#distribution" data-label="Distribution"></a>
-  <a href="#scenes" data-label="Scenes"></a>
-  <a href="#splits" data-label="Splits"></a>
-  <a href="#download" data-label="Download"></a>
+  <a href="#taxonomy" data-label="Taxonomy" aria-label="Taxonomy"></a>
+  <a href="#distribution" data-label="Distribution" aria-label="Distribution"></a>
+  <a href="#scenes" data-label="Scenes" aria-label="Scenes"></a>
+  <a href="#splits" data-label="Splits" aria-label="Splits"></a>
+  <a href="#download" data-label="Download" aria-label="Download"></a>
 </nav>
 
 <!-- ── Navigation ─────────────────────────────────────────── -->
@@ -205,11 +205,11 @@
          data-full="assets/overview.png"
          data-caption="All 12 semantic classes illustrated with representative point cloud examples at 6 mm TLS resolution.">
       <img
-        src="assets/overview.png"
+        src="assets/overview.webp"
         alt="All 12 semantic classes illustrated with point cloud examples"
         loading="lazy"
-        width="720"
-        height="537"
+        width="1600"
+        height="923"
       >
       <span class="zoom-hint">⤢ Click to enlarge</span>
       <p class="figure-caption">All 12 semantic classes illustrated with representative point cloud examples at 6 mm TLS resolution.</p>
@@ -294,40 +294,37 @@
   </div>
 </section>
 
-<!-- ── Scene Gallery & Videos ─────────────────────────────── -->
+<!-- ── Scene Gallery ─────────────────────────────── -->
 <section class="section reveal" style="padding-top:0" id="scenes">
   <div class="container">
     <span class="section-label">Scene Gallery</span>
     <h2 class="section-title">Representative Scenes</h2>
-    <p class="section-subtitle">20 unique rooms across 13 areas. 4 representative scenes shown with ground-truth annotations. Click any image or video to view it full-screen.</p>
+    <p class="section-subtitle">Industrial3D covers 20 rooms across 13 areas. Select an image to enlarge it or <a class="inline-link" href="index.html#data-move">rotate the two training scenes</a>.</p>
 
     <div class="figure-block" style="margin-bottom:1.5rem" data-zoom="image"
          data-full="assets/scene_gallery_v1.png"
-         data-caption="Scene gallery: 4 representative rooms showing annotated point clouds from training and test areas.">
+         data-caption="Five rooms shown in RGB (top) and with ground-truth class labels (bottom).">
       <picture>
         <source srcset="assets/scene_gallery_v1.webp" type="image/webp">
         <img
           src="assets/scene_gallery_v1.png"
-          alt="Scene gallery: 4 representative Industrial3D scenes"
+          alt="RGB and labeled scans of the service gallery, SPH pump room, 93m PSU room, 93m tank area and 99.2m ozone room"
           loading="lazy"
           width="2000"
           height="658"
         >
       </picture>
       <span class="zoom-hint">⤢ Click to enlarge</span>
-      <p class="figure-caption">Scene gallery: 4 representative rooms showing annotated point clouds from training and test areas.</p>
+      <p class="figure-caption">Five rooms shown in RGB (top) and with ground-truth class labels (bottom).</p>
     </div>
 
     <div class="video-grid">
 
       <div class="video-card">
-        <div class="video-wrapper" data-zoom="video"
+        <div class="video-wrapper" data-zoom="image"
              data-caption="Area 2 — Service Gallery (train). Largest scene at 79.6M points with the highest MEP density.">
           <span class="video-tag train">TRAIN</span>
-          <video data-lazy muted loop playsinline preload="none"
-                 poster="assets/posters/Area_2_service_gallery_gt.webp">
-            <source data-src="../videos/Area_2_service_gallery_gt.mp4" type="video/mp4">
-          </video>
+          <img src="assets/posters/Area_2_service_gallery_gt.webp" width="960" height="540" loading="lazy" alt="Service gallery with long runs of ducts and pipes">
           <span class="zoom-hint">⤢ Enlarge</span>
         </div>
         <div class="video-meta">
@@ -337,13 +334,10 @@
       </div>
 
       <div class="video-card">
-        <div class="video-wrapper" data-zoom="video"
+        <div class="video-wrapper" data-zoom="image"
              data-caption="Area 12 — SPH Pump Room (test). Compact equipment room with pump arrays, valves, and dense pipe connections.">
           <span class="video-tag test">TEST</span>
-          <video data-lazy muted loop playsinline preload="none"
-                 poster="assets/posters/Area_12_SPHRoom_1_gt.webp">
-            <source data-src="../videos/Area_12_SPHRoom_1_gt.mp4" type="video/mp4">
-          </video>
+          <img src="assets/posters/Area_12_SPHRoom_1_gt.webp" width="960" height="540" loading="lazy" alt="SPH pump room with valves and pipe connections">
           <span class="zoom-hint">⤢ Enlarge</span>
         </div>
         <div class="video-meta">
@@ -353,13 +347,10 @@
       </div>
 
       <div class="video-card">
-        <div class="video-wrapper" data-zoom="video"
+        <div class="video-wrapper" data-zoom="image"
              data-caption="Area 6-1 — 93m PSU Room (test). Large pump sets and parallel pipe runs.">
           <span class="video-tag test">TEST</span>
-          <video data-lazy muted loop playsinline preload="none"
-                 poster="assets/posters/Area_6_OGB_93m_Psu_Rm_gt.webp">
-            <source data-src="../videos/Area_6_OGB_93m_Psu_Rm_gt.mp4" type="video/mp4">
-          </video>
+          <img src="assets/posters/Area_6_OGB_93m_Psu_Rm_gt.webp" width="960" height="540" loading="lazy" alt="93m PSU room with parallel pipes and pump sets">
           <span class="zoom-hint">⤢ Enlarge</span>
         </div>
         <div class="video-meta">
@@ -369,13 +360,10 @@
       </div>
 
       <div class="video-card">
-        <div class="video-wrapper" data-zoom="video"
+        <div class="video-wrapper" data-zoom="image"
              data-caption="Area 3 — 93m Tank Area (train). Facility-scale tanks, pipe bundles, and structural steelwork.">
           <span class="video-tag train">TRAIN</span>
-          <video data-lazy muted loop playsinline preload="none"
-                 poster="assets/posters/Area_3_OGB_93m_Tank_Area_1_gt.webp">
-            <source data-src="../videos/Area_3_OGB_93m_Tank_Area_1_gt.mp4" type="video/mp4">
-          </video>
+          <img src="assets/posters/Area_3_OGB_93m_Tank_Area_1_gt.webp" width="960" height="540" loading="lazy" alt="93m tank area with pipe bundles and steelwork">
           <span class="zoom-hint">⤢ Enlarge</span>
         </div>
         <div class="video-meta">

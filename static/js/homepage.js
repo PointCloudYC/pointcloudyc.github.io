@@ -198,49 +198,53 @@
     var lb = document.getElementById('lightbox');
     var lbImg = document.getElementById('lightbox-img');
     var lbCap = document.getElementById('lightbox-caption');
-    var closeBtn = document.getElementById('lightbox-close');
+    var count = document.getElementById('lightbox-count');
+    var paper = document.getElementById('lightbox-paper');
+    var prev = document.getElementById('lightbox-prev');
+    var next = document.getElementById('lightbox-next');
     if (!lb || !lbImg) return;
 
-    var lastFocused = null;
+    var triggers = Array.from(document.querySelectorAll('.pub-card [data-lightbox]'));
+    var figures, index;
 
-    function openLightbox(trigger) {
-      var img = trigger.querySelector('img');
-      var fullSrc = trigger.getAttribute('data-full') || (img ? img.src : '');
-      if (!fullSrc) return;
-      lastFocused = document.activeElement;
-      lbImg.src = fullSrc;
-      lbImg.alt = img ? img.alt : 'Publication figure';
-      if (lbCap) {
-        var capText = trigger.getAttribute('data-caption') || (img ? img.alt : '');
-        lbCap.textContent = capText;
-      }
-      lb.classList.add('open');
-      lb.setAttribute('aria-hidden', 'false');
-      document.body.style.overflow = 'hidden';
-      if (closeBtn) closeBtn.focus();
+    function show(position) {
+      index = (position + figures.length) % figures.length;
+      var trigger = figures[index];
+      var link = trigger.closest('.pub-card').querySelector('.pub-links a');
+      lbImg.src = trigger.dataset.full;
+      lbImg.alt = trigger.querySelector('img').alt;
+      lbCap.textContent = trigger.dataset.caption || lbImg.alt;
+      count.textContent = (index + 1) + ' / ' + figures.length;
+      paper.hidden = !link;
+      if (link) paper.href = link.href;
     }
 
-    function closeLightbox() {
-      if (!lb.classList.contains('open')) return;
-      lb.classList.remove('open');
-      lb.setAttribute('aria-hidden', 'true');
-      document.body.style.overflow = '';
-      lbImg.removeAttribute('src');
-      if (lastFocused && typeof lastFocused.focus === 'function') {
-        lastFocused.focus();
-      }
-    }
-
-    document.querySelectorAll('[data-lightbox]').forEach(function (trigger) {
-      trigger.addEventListener('click', function () { openLightbox(trigger); });
+    triggers.forEach(function (trigger) {
+      trigger.addEventListener('click', function () {
+        if (!lb.showModal) {
+          window.location.href = trigger.dataset.full;
+          return;
+        }
+        figures = triggers.filter(function (item) { return !item.closest('[hidden]'); });
+        prev.hidden = next.hidden = count.hidden = figures.length < 2;
+        show(figures.indexOf(trigger));
+        lb.showModal();
+      });
     });
 
-    if (closeBtn) closeBtn.addEventListener('click', closeLightbox);
+    prev.addEventListener('click', function () { show(index - 1); });
+    next.addEventListener('click', function () { show(index + 1); });
+    document.getElementById('lightbox-close').addEventListener('click', function () { lb.close(); });
     lb.addEventListener('click', function (e) {
-      if (e.target === lb) closeLightbox();
+      if (e.target === lb) lb.close();
     });
-    document.addEventListener('keydown', function (e) {
-      if (e.key === 'Escape') closeLightbox();
+    lb.addEventListener('keydown', function (e) {
+      if (e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') next.click();
+      if (e.key === 'ArrowLeft') prev.click();
+    });
+    lb.addEventListener('close', function () {
+      if (!lb.open) lbImg.removeAttribute('src');
     });
   }
 
