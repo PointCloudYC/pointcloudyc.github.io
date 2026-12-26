@@ -9,7 +9,8 @@
   <title>Chao YIN (尹超) — 3D Point-Cloud Perception &amp; Intelligent Construction</title>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/fraunces-normal-300-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/public-sans-normal-400-700.woff2" crossorigin>
-  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=10">
+  <link rel="stylesheet" type="text/css" href="stylesheet.css?v=11">
+  <link rel="stylesheet" href="industrial3d/css/scenes.css">
   <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
   <link rel="canonical" href="https://pointcloudyc.github.io/">
   <meta name="description" content="Chao YIN — Research Associate in the BIM Lab at HKUST, working on 3D point-cloud processing, change detection, label-efficient learning, and agentic 3D perception.">
@@ -139,7 +140,8 @@
   }
   </script>
   <script src="static/js/site-enhance.js?v=3" defer></script>
-  <script src="static/js/homepage.js?v=4" defer></script>
+  <script src="static/js/homepage.js?v=5" defer></script>
+  <script src="industrial3d/js/scenes.js?v=2" defer></script>
   <script src="static/js/pcip-effects.js?v=3" defer></script>
   <script src="static/js/visitors.js?v=2" data-endpoint="https://pointcloudyc-visitors.ychaowhu.workers.dev/visitors" defer></script>
 </head>
@@ -226,25 +228,42 @@
         </article>
       </div>
 
-      <figure id="industrial3d-scene">
-        <div class="scene-view">
-          <img src="static/img/industrial3d-scan.webp" alt="An overhead LiDAR view of the service gallery with parallel beams and long duct runs." width="960" height="512" loading="lazy" decoding="async" fetchpriority="low">
-          <img class="scene-labels" src="static/img/industrial3d-labels.webp" alt="Ground-truth labels distinguish ducts, beams and pipes in the service gallery by color." aria-hidden="true" width="960" height="512" loading="lazy" decoding="async" fetchpriority="low">
-          <input type="range" min="0" max="100" value="50" aria-label="Share of the scene shown in RGB" hidden>
-          <span class="scene-divider" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
-          </span>
+      <figure class="explorer" id="industrial3d-scene" data-view="split" aria-label="Industrial3D scene explorer">
+        <div class="scene-player">
+          <div class="scene-view">
+            <div class="scene-orbit">
+              <div class="scene-rgb">
+                <img src="static/img/industrial3d-scan.webp?v=2" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="RGB scan of the Area 2 service gallery.">
+              </div>
+              <div class="scene-labels">
+                <img src="static/img/industrial3d-labels.webp?v=2" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="Ducts, rectangular beams and pipes labeled in the same view.">
+              </div>
+            </div>
+            <input class="scene-split" type="range" min="0" max="100" value="50" aria-label="RGB share of comparison" hidden>
+            <span class="scene-divider" aria-hidden="true" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+            </span>
+          </div>
+          <div class="scene-rotation" hidden>
+            <button type="button" aria-label="Rotate left" value="-1">←</button>
+            <span role="status">Drag scene to rotate</span>
+            <button type="button" aria-label="Rotate right" value="1">→</button>
+          </div>
         </div>
         <figcaption>
-          <a href="industrial3d/">Industrial3D <span aria-hidden="true">↗</span></a>
-          <p>Area 2 · Service gallery · 79.6M points</p>
-          <div class="scene-controls" role="group" aria-label="Industrial3D view">
-            <button type="button" value="100">RGB scan</button>
-            <button type="button" value="50">Split</button>
-            <button type="button" value="0">Class labels</button>
+          <a href="industrial3d/#data-move">Industrial3D <span aria-hidden="true">↗</span></a>
+          <div class="scene-choices" role="group" aria-label="Training scene" hidden>
+            <button type="button" data-scene="gallery" aria-pressed="true">Service gallery<small>Area 2 · 79.6M points</small></button>
+            <button type="button" data-scene="tank" aria-pressed="false">Tank area<small>Area 3 · 61.9M points</small></button>
           </div>
-          <ul class="scene-legend" aria-label="Main component classes">
-            <li><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
+          <div class="scene-modes" role="group" aria-label="Point cloud colors" hidden>
+            <button type="button" data-mode="rgb" aria-pressed="false">RGB scan</button>
+            <button type="button" data-mode="split" aria-pressed="true">Split</button>
+            <button type="button" data-mode="gt" aria-pressed="false">Class labels</button>
+          </div>
+          <ul class="scene-key" aria-label="Main component classes">
+            <li data-for="gallery"><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
+            <li data-for="tank" hidden><span class="tank" role="img" aria-label="Gold"></span>Tanks</li>
             <li><span class="beam" role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
             <li><span class="pipe" role="img" aria-label="Green"></span>Pipes</li>
           </ul>

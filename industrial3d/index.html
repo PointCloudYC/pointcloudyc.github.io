@@ -63,10 +63,11 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/scenes.css">
   <script src="js/nav.js" defer></script>
   <script src="js/media.js?v=2" defer></script>
-  <script src="js/scenes.js" defer></script>
+  <script src="js/scenes.js?v=2" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
@@ -205,23 +206,34 @@
 
 <!-- ── Scene explorer ──────────────────────────────────────── -->
 <section class="section reveal" id="data-move" aria-labelledby="explorer-title">
-  <div class="container explorer">
+  <div class="container explorer" data-view="split">
     <div class="explorer-heading">
       <span class="section-label">Training set</span>
       <h2 class="section-title" id="explorer-title">Scene explorer</h2>
       <div class="scene-choices" role="group" aria-label="Training scene" hidden>
-        <button type="button" data-scene="gallery" aria-pressed="true">Service gallery <small>Area 2 · 79.6M points</small></button>
-        <button type="button" data-scene="tank" aria-pressed="false">Tank area <small>Area 3 · 61.9M points</small></button>
+        <button type="button" data-scene="gallery" aria-pressed="true">Service gallery<small>Area 2 · 79.6M points</small></button>
+        <button type="button" data-scene="tank" aria-pressed="false">Tank area<small>Area 3 · 61.9M points</small></button>
       </div>
     </div>
 
     <div class="scene-player">
-      <div class="scene-orbit">
-        <img src="assets/scenes/gallery-preview.webp" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="Labeled ducts, pipes and rectangular beams in the Area 2 service gallery.">
+      <div class="scene-view">
+        <div class="scene-orbit">
+          <div class="scene-rgb">
+            <img src="../static/img/industrial3d-scan.webp?v=2" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="RGB scan of the Area 2 service gallery.">
+          </div>
+          <div class="scene-labels">
+            <img src="assets/scenes/gallery-preview.webp" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="Ducts, rectangular beams and pipes labeled in the same view.">
+          </div>
+        </div>
+        <input class="scene-split" type="range" min="0" max="100" value="50" aria-label="RGB share of comparison" hidden>
+        <span class="scene-divider" aria-hidden="true" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+        </span>
       </div>
       <div class="scene-rotation" hidden>
         <button type="button" aria-label="Rotate left" value="-1">←</button>
-        <span role="status">Drag to rotate</span>
+        <span role="status">Drag scene to rotate</span>
         <button type="button" aria-label="Rotate right" value="1">→</button>
       </div>
     </div>
@@ -229,11 +241,12 @@
     <div class="explorer-options">
       <div class="scene-modes" role="group" aria-label="Point cloud colors" hidden>
         <button type="button" data-mode="rgb" aria-pressed="false">RGB scan</button>
-        <button type="button" data-mode="gt" aria-pressed="true">Class labels</button>
+        <button type="button" data-mode="split" aria-pressed="true">Split</button>
+        <button type="button" data-mode="gt" aria-pressed="false">Class labels</button>
       </div>
       <ul class="scene-key" aria-label="Main component classes">
-        <li><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
-        <li hidden><span class="tank" role="img" aria-label="Gold"></span>Tanks</li>
+        <li data-for="gallery"><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
+        <li data-for="tank" hidden><span class="tank" role="img" aria-label="Gold"></span>Tanks</li>
         <li><span class="beam" role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
         <li><span class="pipe" role="img" aria-label="Green"></span>Pipes</li>
       </ul>

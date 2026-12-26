@@ -1,0 +1,103 @@
+/* Shared geometry for the compact and full Industrial3D explorers. */
+.explorer[hidden], .explorer [hidden] { display: none; }
+.explorer[data-loading] :is(.scene-choices, .scene-modes, .scene-rotation) { visibility: hidden; }
+.scene-view {
+  --grip-x: clamp(22px, var(--split, 50%), 100% - 22px);
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e9ebe9;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.scene-orbit, .scene-rgb, .scene-labels {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.scene-orbit[role="slider"] { cursor: grab; touch-action: pan-y pinch-zoom; }
+.scene-orbit[role="slider"]:active { cursor: grabbing; }
+.explorer .scene-orbit:focus-visible { outline: 3px solid var(--handle); outline-offset: -4px; }
+.scene-orbit img { display: block; width: 100%; height: auto; pointer-events: none; }
+.scene-orbit .scene-sheet {
+  width: 500%;
+  max-width: none;
+  transform: var(--camera);
+}
+
+[data-view="rgb"] .scene-labels, [data-view="gt"] .scene-rgb { display: none; }
+[data-view="rgb"] .scene-key, [data-view="split"][data-all-rgb] .scene-key { visibility: hidden; }
+[data-view="split"] .scene-labels { clip-path: inset(0 0 0 var(--split, 50%)); }
+
+/* Only the 44px strip around the native range receives comparison gestures. */
+.scene-split {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  appearance: none;
+  -webkit-appearance: none;
+  touch-action: pan-y pinch-zoom;
+  cursor: ew-resize;
+  clip-path: inset(0 calc(100% - var(--grip-x) - 22px) 0 calc(var(--grip-x) - 22px));
+}
+.scene-split::-webkit-slider-thumb { -webkit-appearance: none; width: 2px; height: 100%; }
+.scene-split::-moz-range-thumb { width: 2px; height: 100%; border: none; }
+.scene-divider {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.scene-divider::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 var(--split);
+  width: 2px;
+  background: var(--handle);
+  box-shadow: 0 0 0 1px white;
+  transform: translateX(-50%);
+}
+.scene-divider svg {
+  position: absolute;
+  left: var(--grip-x);
+  top: 77%;
+  transform: translate(-50%, -50%);
+  width: 32px;
+  padding: 4px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--handle);
+  color: white;
+}
+.scene-split:focus-visible + .scene-divider svg {
+  outline: 3px solid #0d3440;
+  outline-offset: 2px;
+}
+
+.scene-rotation {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+.explorer .scene-rotation button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+.explorer .scene-rotation button:focus-visible { outline-offset: -3px; }
+.scene-choices, .scene-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.scene-choices small { display: block; font-weight: 400; }
+.scene-modes { grid-template-columns: 1fr 0.7fr 1.15fr; }
+.scene-key { display: flex; flex-wrap: wrap; padding: 0; list-style: none; }
+.scene-key li { display: flex; align-items: center; gap: 5px; }
+.scene-key span { width: 0.7rem; height: 0.7rem; border: 1px solid rgba(0, 0, 0, 0.2); }
+.scene-key .tank { background: #f5bb00; }
+.scene-key .duct { background: #0000f1; }
+.scene-key .beam { background: #d6ec11; }
+.scene-key .pipe { background: #74ef09; }
