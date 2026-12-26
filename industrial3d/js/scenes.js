@@ -77,7 +77,7 @@
   }
 
   // Fractions of the viewport keep the same crop on resize and prevent empty edges.
-  function pan(x, y) {
+  function positionView(x, y) {
     const limit = (zoom - 1) / 2;
     panX = Math.max(-limit, Math.min(limit, x));
     panY = Math.max(-limit, Math.min(limit, y));
@@ -85,14 +85,31 @@
       'translate(' + panX * 100 + '%, ' + panY * 100 + '%) scale(' + zoom + ')');
   }
 
+  function pan(x, y) {
+    // A late highlight must not move a crop the reader has positioned.
+    if (highlight) highlight.focusOnLoad = false;
+    positionView(x, y);
+  }
+
+  function focusLoadedHighlight() {
+    if (!highlight?.focusOnLoad || !highlight.image.isConnected || drag) return;
+    highlight.focusOnLoad = false;
+    if (zoom === 1) return;
+    anchor = zoomAnchor();
+    positionView(anchor.x * (1 - zoom), anchor.y * (1 - zoom));
+  }
+
   function setZoom(value) {
     const focused = root.querySelector('.scene-zoom button:focus-visible');
     const next = Math.max(1, Math.min(maxZoom, value));
     const factor = next / zoom;
-    if (zoom === 1 && next > 1) anchor = zoomAnchor();
+    if (zoom === 1 && next > 1) {
+      anchor = zoomAnchor();
+      if (highlight && !highlight.image.isConnected) highlight.focusOnLoad = true;
+    }
     zoom = next;
     drag = null;
-    pan(panX * factor + anchor.x * (1 - factor), panY * factor + anchor.y * (1 - factor));
+    positionView(panX * factor + anchor.x * (1 - factor), panY * factor + anchor.y * (1 - factor));
     orbit.toggleAttribute('data-zoomed', zoom > 1);
     zoomOut.disabled = resetZoom.disabled = zoom === 1;
     zoomIn.disabled = zoom === maxZoom;
@@ -126,12 +143,15 @@
     image.src = new URL('highlights/' + displayed.scene + '/' + kind + '.webp', base);
     try {
       await image.decode();
-      if (highlight?.image === image) overlay.append(image);
     } catch {
       if (highlight?.image !== image) return;
       clearHighlight();
       if (!pending) hint.textContent = 'Highlight unavailable. Try again.';
+      return;
     }
+    if (highlight?.image !== image) return;
+    overlay.append(image);
+    focusLoadedHighlight();
   }
 
   function enableLegend() {
@@ -294,7 +314,10 @@
       rotate(drag.start + Math.round(dx * count));
     }
   });
-  orbit.addEventListener('lostpointercapture', function () { drag = null; });
+  orbit.addEventListener('lostpointercapture', function () {
+    drag = null;
+    focusLoadedHighlight();
+  });
 
   function start() {
     if (!root.hasAttribute('data-loading') || !posters.rgb.complete || !posters.gt.complete) return;
