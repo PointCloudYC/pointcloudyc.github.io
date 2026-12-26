@@ -1,6 +1,6 @@
 /* Shared geometry for the compact and full Industrial3D explorers. */
 .explorer[hidden], .explorer [hidden] { display: none; }
-.explorer[data-loading] :is(.scene-choices, .scene-modes, .scene-rotation) { visibility: hidden; }
+.explorer[data-loading] :is(.scene-choices, .scene-modes, .scene-controls) { visibility: hidden; }
 .scene-view {
   --grip-x: clamp(22px, var(--split, 50%), 100% - 22px);
   position: relative;
@@ -10,14 +10,17 @@
   user-select: none;
   -webkit-user-select: none;
 }
-.scene-orbit, .scene-rgb, .scene-labels {
+.scene-orbit, .scene-mask, .scene-rgb, .scene-labels {
   position: absolute;
   inset: 0;
   overflow: hidden;
 }
 .scene-orbit[role="slider"] { cursor: grab; touch-action: pan-y pinch-zoom; }
+.scene-orbit[data-zoomed] { touch-action: pinch-zoom; }
 .scene-orbit[role="slider"]:active { cursor: grabbing; }
 .explorer .scene-orbit:focus-visible { outline: 3px solid var(--handle); outline-offset: -4px; }
+/* Zoom the clipped frames together, leaving the comparison divider in place. */
+.scene-rgb, .scene-labels { transform: var(--magnify, none); }
 .scene-orbit img { display: block; width: 100%; height: auto; pointer-events: none; }
 .scene-orbit .scene-sheet {
   width: 500%;
@@ -27,7 +30,7 @@
 
 [data-view="rgb"] .scene-labels, [data-view="gt"] .scene-rgb { display: none; }
 [data-view="rgb"] .scene-key, [data-view="split"][data-all-rgb] .scene-key { visibility: hidden; }
-[data-view="split"] .scene-labels { clip-path: inset(0 0 0 var(--split, 50%)); }
+[data-view="split"] .scene-mask { clip-path: inset(0 0 0 var(--split, 50%)); }
 .scene-labels:has(.scene-highlight) > :first-child {
   filter: grayscale(1) contrast(0.45) brightness(1.25);
 }
@@ -85,21 +88,42 @@
   outline-offset: 2px;
 }
 
-.scene-rotation {
+.scene-controls, .scene-rotation, .scene-zoom {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 0.75rem;
   text-align: center;
 }
-.explorer .scene-rotation button {
-  min-width: 44px;
+.scene-controls { container-type: inline-size; }
+.scene-rotation { flex: 0 1 14rem; min-width: 0; }
+.scene-rotation span { flex: 1; }
+.scene-zoom::before {
+  content: '';
+  width: 1px;
+  height: 1rem;
+  background: var(--line-strong, var(--border-bright));
+  margin: 0 clamp(0px, 4cqi - 12px, 12px);
+}
+.explorer .scene-controls button {
+  min-width: clamp(34px, 11cqi, 44px);
   min-height: 44px;
   padding: 0;
   font-size: 1.25rem;
   line-height: 1;
+  touch-action: manipulation;
 }
-.explorer .scene-rotation button:focus-visible { outline-offset: -3px; }
+.explorer .scene-zoom .scene-reset {
+  min-width: 42px;
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+}
+.explorer .scene-zoom .scene-reset:enabled {
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+.explorer .scene-zoom button:disabled { cursor: default; background: transparent; }
+.explorer .scene-zoom button:disabled:not(.scene-reset) { opacity: 0.4; }
+.explorer .scene-controls button:focus-visible { outline-offset: -3px; }
 .scene-choices, .scene-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .scene-choices small { display: block; font-weight: 400; }
 .scene-modes { grid-template-columns: 1fr 0.7fr 1.15fr; }

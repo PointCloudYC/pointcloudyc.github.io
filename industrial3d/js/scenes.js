@@ -9,7 +9,11 @@
   const split = root.querySelector('.scene-split');
   const divider = root.querySelector('.scene-divider');
   const hint = root.querySelector('[role="status"]');
-  const instruction = hint.textContent;
+  const rotateHint = hint.textContent;
+  const [zoomOut, resetZoom, zoomIn] = root.querySelectorAll('.scene-zoom button');
+  const zoomLabel = resetZoom.querySelector('span');
+  const maxZoom = 3;
+  const zoomStep = 0.5;
   const scenes = root.querySelectorAll('[data-scene]');
   const modes = root.querySelectorAll('[data-mode]');
   const layers = { rgb: orbit.querySelector('.scene-rgb'), gt: orbit.querySelector('.scene-labels') };
@@ -24,6 +28,80 @@
   let displayed = { scene, mode, frame: initialFrame };
   let pending = null;
   let highlight = null;
+  let drag = null;
+  let instruction = rotateHint;
+  let zoom = 1;
+  let anchor = { x: 0, y: 0 };
+  let panX = 0;
+  let panY = 0;
+
+  // Sample the visible highlight once, from a small thumbnail of this frame.
+  function zoomAnchor() {
+    const fallback = { x: 0, y: displayed.scene === 'gallery' ? -0.1 : 0.1 };
+    const image = highlight?.image;
+    if (!image?.isConnected || displayed.mode === 'rgb') return fallback;
+    const canvas = document.createElement('canvas');
+    const w = canvas.width = 64;
+    const h = canvas.height = 36;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return fallback;
+    const fw = image.naturalWidth / 5;
+    const fh = image.naturalHeight / 5;
+    ctx.drawImage(image, displayed.frame % 5 * fw, Math.floor(displayed.frame / 5) * fh, fw, fh, 0, 0, w, h);
+    let pixels;
+    try {
+      pixels = ctx.getImageData(0, 0, w, h).data;
+    } catch {
+      return fallback;
+    }
+    const edge = displayed.mode === 'split' ? split.valueAsNumber / 100 : 0;
+    // Favor a cluster of components over the empty space between two clusters.
+    const cells = Array.from({ length: 12 }, () => ({ x: 0, y: 0, weight: 0 }));
+    for (let i = 0; i < w * h; i++) {
+      const u = (i % w + 0.5) / w;
+      if (u < edge) continue;
+      const v = (Math.floor(i / w) + 0.5) / h;
+      const cell = cells[Math.floor(v * 3) * 4 + Math.floor(u * 4)];
+      const alpha = pixels[i * 4 + 3];
+      cell.x += alpha * u;
+      cell.y += alpha * v;
+      cell.weight += alpha;
+    }
+    const { x, y, weight } = cells.reduce((a, b) => a.weight >= b.weight ? a : b);
+    if (!weight) return fallback;
+    // At maximum zoom, center the selection in the labeled part of the view.
+    return {
+      x: (maxZoom * (x / weight - 0.5) - edge / 2) / (maxZoom - 1),
+      y: maxZoom * (y / weight - 0.5) / (maxZoom - 1)
+    };
+  }
+
+  // Fractions of the viewport keep the same crop on resize and prevent empty edges.
+  function pan(x, y) {
+    const limit = (zoom - 1) / 2;
+    panX = Math.max(-limit, Math.min(limit, x));
+    panY = Math.max(-limit, Math.min(limit, y));
+    orbit.style.setProperty('--magnify', zoom === 1 ? 'none' :
+      'translate(' + panX * 100 + '%, ' + panY * 100 + '%) scale(' + zoom + ')');
+  }
+
+  function setZoom(value) {
+    const focused = root.querySelector('.scene-zoom button:focus-visible');
+    const next = Math.max(1, Math.min(maxZoom, value));
+    const factor = next / zoom;
+    if (zoom === 1 && next > 1) anchor = zoomAnchor();
+    zoom = next;
+    drag = null;
+    pan(panX * factor + anchor.x * (1 - factor), panY * factor + anchor.y * (1 - factor));
+    orbit.toggleAttribute('data-zoomed', zoom > 1);
+    zoomOut.disabled = resetZoom.disabled = zoom === 1;
+    zoomIn.disabled = zoom === maxZoom;
+    zoomLabel.textContent = zoom + '×';
+    resetZoom.setAttribute('aria-label', 'Reset zoom, currently ' + zoomLabel.textContent);
+    instruction = zoom === 1 ? rotateHint : 'Drag to pan';
+    if (!pending) hint.textContent = instruction;
+    if (focused?.disabled) orbit.focus({ preventScroll: true });
+  }
 
   function clearHighlight() {
     if (!highlight) return;
@@ -147,8 +225,11 @@
         if (current !== images[i]) current.replaceWith(images[i]);
       });
     }
+    if (scene !== displayed.scene) {
+      clearHighlight();
+      setZoom(1);
+    }
     if (hint.textContent !== instruction) hint.textContent = instruction;
-    if (scene !== displayed.scene) clearHighlight();
     if (scene !== displayed.scene || mode !== displayed.mode) showControls();
     draw();
   }
@@ -172,9 +253,25 @@
   root.querySelectorAll('.scene-rotation button').forEach(btn => {
     btn.addEventListener('click', () => rotate(frames[scene] + Number(btn.value)));
   });
+  zoomOut.addEventListener('click', () => setZoom(zoom - zoomStep));
+  zoomIn.addEventListener('click', () => setZoom(zoom + zoomStep));
+  resetZoom.addEventListener('click', () => setZoom(1));
 
   orbit.addEventListener('keydown', function (event) {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const levels = { '+': zoom + zoomStep, '=': zoom + zoomStep, '-': zoom - zoomStep, '0': 1 };
+    if (event.key in levels) {
+      event.preventDefault();
+      setZoom(levels[event.key]);
+      return;
+    }
+    if (zoom > 1 && event.shiftKey && event.key.startsWith('Arrow')) {
+      event.preventDefault();
+      const dx = { ArrowLeft: 0.1, ArrowRight: -0.1 };
+      const dy = { ArrowUp: 0.1, ArrowDown: -0.1 };
+      pan(panX + (dx[event.key] || 0), panY + (dy[event.key] || 0));
+      return;
+    }
     const frame = frames[scene];
     const keys = { ArrowLeft: frame - 1, ArrowDown: frame - 1, ArrowRight: frame + 1,
       ArrowUp: frame + 1, Home: 0, End: count - 1 };
@@ -183,16 +280,19 @@
     rotate(keys[event.key]);
   });
 
-  let drag = null;
   orbit.addEventListener('pointerdown', function (event) {
     if (!event.isPrimary || event.button !== 0 || root.hasAttribute('data-loading')) return;
     orbit.setPointerCapture(event.pointerId);
-    drag = { id: event.pointerId, x: event.clientX, start: frames[scene] };
+    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, start: frames[scene], panX, panY };
   });
   orbit.addEventListener('pointermove', function (event) {
     if (!drag || drag.id !== event.pointerId) return;
-    const steps = Math.round((event.clientX - drag.x) * count / orbit.clientWidth);
-    rotate(drag.start + steps);
+    const dx = (event.clientX - drag.x) / orbit.clientWidth;
+    if (zoom > 1) {
+      pan(drag.panX + dx, drag.panY + (event.clientY - drag.y) / orbit.clientHeight);
+    } else {
+      rotate(drag.start + Math.round(dx * count));
+    }
   });
   orbit.addEventListener('lostpointercapture', function () { drag = null; });
 
@@ -209,14 +309,16 @@
     orbit.setAttribute('role', 'slider');
     orbit.setAttribute('aria-valuemin', '1');
     orbit.setAttribute('aria-valuemax', count);
+    orbit.setAttribute('aria-description', 'Arrow keys rotate. Use + and − to zoom, Shift and the arrow keys to pan, and 0 to reset zoom.');
     orbit.tabIndex = 0;
+    setZoom(1);
     enableLegend();
     compare();
     draw();
     showControls();
   }
   root.setAttribute('data-loading', '');
-  root.querySelectorAll('.scene-choices, .scene-rotation, .scene-modes').forEach(el => { el.hidden = false; });
+  root.querySelectorAll('.scene-choices, .scene-controls, .scene-modes').forEach(el => { el.hidden = false; });
   Object.values(posters).forEach(img => {
     img.addEventListener('load', start, { once: true });
     img.addEventListener('error', start, { once: true });
