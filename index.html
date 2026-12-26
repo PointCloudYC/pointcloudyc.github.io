@@ -10,7 +10,7 @@
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/fraunces-normal-300-600.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="static/fonts/public-sans-normal-400-700.woff2" crossorigin>
   <link rel="stylesheet" type="text/css" href="stylesheet.css?v=11">
-  <link rel="stylesheet" href="industrial3d/css/scenes.css">
+  <link rel="stylesheet" href="industrial3d/css/scenes.css?v=2">
   <link rel="icon" type="image/svg+xml" href="static/img/favicon.svg">
   <link rel="canonical" href="https://pointcloudyc.github.io/">
   <meta name="description" content="Chao YIN — Research Associate in the BIM Lab at HKUST, working on 3D point-cloud processing, change detection, label-efficient learning, and agentic 3D perception.">
@@ -141,7 +141,7 @@
   </script>
   <script src="static/js/site-enhance.js?v=3" defer></script>
   <script src="static/js/homepage.js?v=5" defer></script>
-  <script src="industrial3d/js/scenes.js?v=2" defer></script>
+  <script src="industrial3d/js/scenes.js?v=3" defer></script>
   <script src="static/js/pcip-effects.js?v=3" defer></script>
   <script src="static/js/visitors.js?v=2" data-endpoint="https://pointcloudyc-visitors.ychaowhu.workers.dev/visitors" defer></script>
 </head>
@@ -262,10 +262,10 @@
             <button type="button" data-mode="gt" aria-pressed="false">Class labels</button>
           </div>
           <ul class="scene-key" aria-label="Main component classes">
-            <li data-for="gallery"><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
-            <li data-for="tank" hidden><span class="tank" role="img" aria-label="Gold"></span>Tanks</li>
-            <li><span class="beam" role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
-            <li><span class="pipe" role="img" aria-label="Green"></span>Pipes</li>
+            <li data-for="gallery" data-class="duct"><span role="img" aria-label="Blue"></span>Ducts</li>
+            <li data-for="tank" hidden data-class="tank"><span role="img" aria-label="Gold"></span>Tanks</li>
+            <li data-class="beam"><span role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
+            <li data-class="pipe"><span role="img" aria-label="Green"></span>Pipes</li>
           </ul>
         </figcaption>
       </figure>

@@ -64,10 +64,10 @@
   }
   </script>
   <link rel="stylesheet" href="css/style.css?v=3">
-  <link rel="stylesheet" href="css/scenes.css">
+  <link rel="stylesheet" href="css/scenes.css?v=2">
   <script src="js/nav.js" defer></script>
   <script src="js/media.js?v=2" defer></script>
-  <script src="js/scenes.js?v=2" defer></script>
+  <script src="js/scenes.js?v=3" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
@@ -245,10 +245,10 @@
         <button type="button" data-mode="gt" aria-pressed="false">Class labels</button>
       </div>
       <ul class="scene-key" aria-label="Main component classes">
-        <li data-for="gallery"><span class="duct" role="img" aria-label="Blue"></span>Ducts</li>
-        <li data-for="tank" hidden><span class="tank" role="img" aria-label="Gold"></span>Tanks</li>
-        <li><span class="beam" role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
-        <li><span class="pipe" role="img" aria-label="Green"></span>Pipes</li>
+        <li data-for="gallery" data-class="duct"><span role="img" aria-label="Blue"></span>Ducts</li>
+        <li data-for="tank" hidden data-class="tank"><span role="img" aria-label="Gold"></span>Tanks</li>
+        <li data-class="beam"><span role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
+        <li data-class="pipe"><span role="img" aria-label="Green"></span>Pipes</li>
       </ul>
       <a href="dataset.html#scenes">View all four scene previews →</a>
     </div>

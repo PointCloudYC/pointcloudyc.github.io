@@ -28,6 +28,15 @@
 [data-view="rgb"] .scene-labels, [data-view="gt"] .scene-rgb { display: none; }
 [data-view="rgb"] .scene-key, [data-view="split"][data-all-rgb] .scene-key { visibility: hidden; }
 [data-view="split"] .scene-labels { clip-path: inset(0 0 0 var(--split, 50%)); }
+.scene-labels:has(.scene-highlight) > :first-child {
+  filter: grayscale(1) contrast(0.45) brightness(1.25);
+}
+.scene-overlay:not(:empty) {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  filter: drop-shadow(0 0 1px #112c32);
+}
 
 /* Only the 44px strip around the native range receives comparison gestures. */
 .scene-split {
@@ -95,9 +104,29 @@
 .scene-choices small { display: block; font-weight: 400; }
 .scene-modes { grid-template-columns: 1fr 0.7fr 1.15fr; }
 .scene-key { display: flex; flex-wrap: wrap; padding: 0; list-style: none; }
-.scene-key li { display: flex; align-items: center; gap: 5px; }
+.scene-key li, .explorer .scene-key button { display: flex; align-items: center; gap: 5px; min-height: 34px; }
+.explorer .scene-key button {
+  margin: 0 -4px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 4px;
+  color: inherit;
+  font: inherit;
+  white-space: nowrap;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+  text-underline-offset: 3px;
+}
+.explorer .scene-key button:is(:hover, [aria-pressed="true"]) {
+  color: var(--accent-bright, var(--accent));
+  background: var(--accent-soft, var(--accent-dim));
+}
+.explorer .scene-key button[aria-pressed="true"] {
+  text-decoration: underline;
+}
+.explorer .scene-key button:focus-visible { outline: 2px solid var(--accent); outline-offset: 0; }
 .scene-key span { width: 0.7rem; height: 0.7rem; border: 1px solid rgba(0, 0, 0, 0.2); }
-.scene-key .tank { background: #f5bb00; }
-.scene-key .duct { background: #0000f1; }
-.scene-key .beam { background: #d6ec11; }
-.scene-key .pipe { background: #74ef09; }
+.scene-key [data-class="tank"] span { background: #f5bb00; }
+.scene-key [data-class="duct"] span { background: #0000f1; }
+.scene-key [data-class="beam"] span { background: #d6ec11; }
+.scene-key [data-class="pipe"] span { background: #74ef09; }

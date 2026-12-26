@@ -13,6 +13,7 @@
   const scenes = root.querySelectorAll('[data-scene]');
   const modes = root.querySelectorAll('[data-mode]');
   const layers = { rgb: orbit.querySelector('.scene-rgb'), gt: orbit.querySelector('.scene-labels') };
+  const overlay = document.createElement('div');
   const posters = { rgb: layers.rgb.firstElementChild, gt: layers.gt.firstElementChild };
   const frames = { gallery: 17, tank: 6 };
   const count = 25;
@@ -22,6 +23,55 @@
   let mode = root.dataset.view;
   let displayed = { scene, mode, frame: initialFrame };
   let pending = null;
+  let highlight = null;
+
+  function clearHighlight() {
+    if (!highlight) return;
+    highlight.image.remove();
+    highlight.button.setAttribute('aria-pressed', 'false');
+    highlight = null;
+  }
+
+  async function toggleHighlight(button, kind) {
+    const selected = highlight?.button === button;
+    clearHighlight();
+    if (selected) return;
+
+    // Each transparent sheet follows the same 25 views, including the opening poster.
+    const image = new Image();
+    image.alt = '';
+    image.draggable = false;
+    image.className = 'scene-sheet scene-highlight';
+    highlight = { button, image };
+    button.setAttribute('aria-pressed', 'true');
+    if (!pending) hint.textContent = instruction;
+    image.src = new URL('highlights/' + displayed.scene + '/' + kind + '.webp', base);
+    try {
+      await image.decode();
+      if (highlight?.image === image) overlay.append(image);
+    } catch {
+      if (highlight?.image !== image) return;
+      clearHighlight();
+      if (!pending) hint.textContent = 'Highlight unavailable. Try again.';
+    }
+  }
+
+  function enableLegend() {
+    overlay.className = 'scene-overlay';
+    layers.gt.append(overlay);
+    root.querySelectorAll('.scene-key [data-class]').forEach(item => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.title = 'Highlight ' + item.textContent.toLowerCase();
+      button.setAttribute('aria-pressed', 'false');
+      button.append(...item.childNodes);
+      item.append(button);
+      button.addEventListener('click', () => toggleHighlight(button, item.dataset.class));
+    });
+    root.addEventListener('keydown', event => {
+      if (event.key === 'Escape') clearHighlight();
+    });
+  }
 
   function compare() {
     const value = split.valueAsNumber;
@@ -32,7 +82,7 @@
 
   function draw() {
     const frame = frames[scene];
-    // Translate both sheets together, inside the stationary split mask.
+    // Translate all sheets together, inside the stationary split mask.
     const x = -20 * (frame % 5);
     const y = -20 * Math.floor(frame / 5);
     orbit.style.setProperty('--camera', 'translate(' + x + '%, ' + y + '%)');
@@ -92,9 +142,13 @@
       }
       if (pending !== job) return;
       pending = null;
-      kinds.forEach((kind, i) => layers[kind].replaceChildren(images[i]));
+      kinds.forEach((kind, i) => {
+        const current = layers[kind].firstElementChild;
+        if (current !== images[i]) current.replaceWith(images[i]);
+      });
     }
     if (hint.textContent !== instruction) hint.textContent = instruction;
+    if (scene !== displayed.scene) clearHighlight();
     if (scene !== displayed.scene || mode !== displayed.mode) showControls();
     draw();
   }
@@ -156,6 +210,7 @@
     orbit.setAttribute('aria-valuemin', '1');
     orbit.setAttribute('aria-valuemax', count);
     orbit.tabIndex = 0;
+    enableLegend();
     compare();
     draw();
     showControls();
