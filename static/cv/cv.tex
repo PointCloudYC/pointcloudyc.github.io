@@ -3,18 +3,46 @@
 % Compile from repo root with `make cv`, or here with: latexmk -pdf -interaction=nonstopmode -halt-on-error cv.tex
 \documentclass[letterpaper,10pt]{article}
 \newcommand{\cvlabel}{Curriculum Vitae}
-\newcommand{\cvupdated}{December 8, 2026}
+\newcommand{\cvupdated}{December 27, 2026}
 \input{cv-common}
+
+% Balanced 3-page public CV density (keeps cv-common.tex untouched for cv_internal.tex).
+\geometry{left=0.54in,right=0.54in,top=0.48in,bottom=0.54in}
+\setlength{\parskip}{2pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.4pt,topsep=1.6pt,parsep=0pt}
+\renewcommand{\cvsection}[1]{%
+  \Needspace{4.5\baselineskip}%
+  \par\vspace{5.8pt}%
+  \begingroup
+  \setlength{\fboxsep}{3pt}%
+  \noindent\colorbox{sectionbg}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+      \strut\textbf{\large\color{navy} #1}%
+    }%
+  }%
+  \endgroup
+  \par\nointerlineskip
+  {\color{navy}\hrule height 0.6pt}%
+  \nopagebreak[4]%
+  \par\vspace{3pt}%
+}
+\renewcommand{\cvsub}[1]{%
+  \Needspace{4\baselineskip}%
+  \par\vspace{3.4pt}%
+  {\textbf{\color{navy} #1}}%
+  \nopagebreak[4]%
+  \par\vspace{1.2pt}%
+}
+\newcommand{\doilink}[1]{{\small\mbox{\href{https://doi.org/#1}{doi:#1}}}}
 
 \begin{document}
 \thispagestyle{firstpage}
 
 \begin{center}
-  {\LARGE\bfseries\color{navy} Dr. Chao YIN}\\[4pt]
-  {\small Research Associate, The Hong Kong University of Science and Technology (HKUST) \textperiodcentered\ Hong Kong}\\[4pt]
+  {\LARGE\bfseries\color{navy} Dr. Chao YIN}\\[3.5pt]
+  {\small Research Associate, The Hong Kong University of Science and Technology (HKUST) \textperiodcentered\ Hong Kong}\\[3.5pt]
   {\small
-    {\color{navy}\faEnvelope}\ \href{mailto:cyinac@connect.ust.hk}{cyinac@connect.ust.hk} \textperiodcentered\
-    \href{mailto:chaoyin@ust.hk}{chaoyin@ust.hk}\\[2.5pt]
+    {\color{navy}\faEnvelope}\ \href{mailto:cyinac@connect.ust.hk}{cyinac@connect.ust.hk} \ \textperiodcentered\
     {\color{navy}\faGlobe}\ \href{https://pointcloudyc.github.io/}{pointcloudyc.github.io} \ \textperiodcentered\
     {\color{navy}\faGithub}\ \href{https://github.com/PointCloudYC}{GitHub} \ \textperiodcentered\
     {\color{navy}\faGraduationCap}\ \href{https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en}{Google Scholar} \ \textperiodcentered\
@@ -41,17 +69,17 @@
 \cvsection{Research Experience}
 \appointment{Hong Kong University of Science and Technology (HKUST)}{Hong Kong}{Research Associate, BIM Lab}{2026--Present}
 \begin{itemize}
-\item Conduct research with Prof. Jack C. P. Cheng on point-cloud change detection, agentic 3D perception, and BIM-based construction monitoring; mentor doctoral and master's students on research design and publications.
+\item Lead research with Prof. Jack C. P. Cheng on point-cloud change detection, agentic 3D perception, and BIM-based construction monitoring; mentor doctoral and master's students on research design and publications.
 \end{itemize}
 
 \appointment{Guangzhou Institute of Geography, Guangdong Academy of Sciences}{Guangzhou, China}{Research Scientist (Associate Researcher)}{2022--2026}
 \begin{itemize}
-\item Led research on weakly supervised 3D segmentation, long-tailed learning, multimodal perception, and remote sensing; built the \textit{Industrial3D} benchmark (612.7M labeled points).
+\item Led PI-funded research on weakly supervised 3D segmentation, long-tailed learning, and multimodal perception; created the \textit{Industrial3D} benchmark (612.7M labeled points across 7 operational water treatment facilities).
 \end{itemize}
 
 \appointment{Hong Kong University of Science and Technology (HKUST)}{Hong Kong}{Research Assistant, BIM Lab}{2018--2022}
 \begin{itemize}
-\item Developed deep learning methods for industrial point-cloud segmentation and scan-to-BIM reconstruction (ICCBEI 2019 Best Paper Award).
+\item Developed deep learning models for industrial point-cloud segmentation and scan-to-BIM (ICCBEI 2019 Best Paper).
 \end{itemize}
 
 \appointment{Hong Kong Polytechnic University (PolyU)}{Hong Kong}{Visiting Fellow, Lab of Smart City}{2017--2018}
@@ -60,95 +88,88 @@
 \end{itemize}
 
 \appointment{Hengyang Normal University}{Hengyang, China}{University Lecturer, Geographic Information Systems (GIS)}{2013--2018}
-\begin{itemize}
-\item Five years as primary instructor for undergraduate GIS engineering courses and software development labs.
-\end{itemize}
 
 \cvsection{Publications}
-\textit{Bold denotes my name; an asterisk (*) denotes corresponding author. Full list and citation metrics on \href{https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en}{Google Scholar}.}
+\textit{15 refereed journal articles (13 in Automation in Construction and Advanced Engineering Informatics; 8 first/corresponding), 1 preprint, 4 selected conference papers, and 1 book chapter (* corresponding; metrics on \href{https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en}{Google Scholar}).}
 
 \cvsub{Highlighted Preprint (1)}
-\begin{enumerate}[label={[P1]},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
-\item \me, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, and J. C. P. Cheng, ``Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure,'' \href{https://arxiv.org/abs/2603.28660}{arXiv:2603.28660}, 2026. \textit{Preprint.} (\href{https://github.com/PointCloudYC/Industrial3D}{Code \& Dataset})
+\begin{enumerate}[label={[P1]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=1.3pt,topsep=1.3pt,parsep=0pt]
+\item \me, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, and J. C. P. Cheng, ``Industrial3D: A terrestrial LiDAR point cloud dataset and cross-paradigm benchmark for industrial infrastructure,'' \href{https://arxiv.org/abs/2603.28660}{arXiv:2603.28660}, 2026. \textit{Preprint.} (\href{https://github.com/PointCloudYC/Industrial3D}{Code \& Dataset})
 \end{enumerate}
 
 \cvsub{Refereed Journal Articles (15)}
-\begin{enumerate}[label={\revlabel{J}{16}},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2.2pt,topsep=2pt,parsep=0pt]
-\item F. Lin et al. (\me* and J. C. P. Cheng*, co-corresponding authors), ``Multi-Robot Inspection Planning for Built Infrastructure: Integrating Visual Quality Constraints and Reinforcement Learning,'' \textit{Automation in Construction}, 2026. \textit{Accepted.}
-\item H. Yue, \me, Y. Su, L. Li, Q. Wang*, and G. Huang, ``Overcoming data scarcity in the AEC industry: State-of-the-art review on synthetic point clouds and sim-to-real transfer,'' \textit{Advanced Engineering Informatics}, vol. 78, article 105572, 2027 (published online in 2026). \href{https://doi.org/10.1016/j.aei.2026.105572}{DOI: 10.1016/j.aei.2026.105572}.
-\item \me, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, and W. Yao*, ``Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial MEP Point Cloud Segmentation via Spatial Context Constraints,'' \textit{Advanced Engineering Informatics}, vol. 77, article 105394, 2027 (published online in 2026). \href{https://doi.org/10.1016/j.aei.2026.105394}{DOI: 10.1016/j.aei.2026.105394}.
-\item H. Yue, Q. Wang, \me, D. Hu, J. Yang, and Z. Guo, ``Deep learning framework for point cloud instance segmentation in construction sites,'' \textit{Automation in Construction}, vol. 191, article 107159, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107159}{DOI: 10.1016/j.autcon.2026.107159}.
-\item S. Jing and \me*, ``From geometric labels to semantic understanding of indoor building components using multimodal large language models,'' \textit{Automation in Construction}, vol. 190, article 107117, 2026. \href{https://doi.org/10.1016/j.autcon.2026.107117}{DOI: 10.1016/j.autcon.2026.107117}.
-\item Q. Han, Z. Wang, \me*, Z. Hou, and T. Yao, ``Semi-Supervised AI for Architectural Heritage Classification and Style Lineage Discovery in Chinese Traditional Settlements,'' \textit{ISPRS International Journal of Geo-Information}, vol. 15, no. 5, article 221, 2026. \href{https://doi.org/10.3390/ijgi15050221}{DOI: 10.3390/ijgi15050221}.
-\item B. Wang, Z. Chen, M. Li, Q. Wang, \me, and J. C. P. Cheng, ``Omni-Scan2BIM: A ready-to-use Scan2BIM approach based on vision foundation models for MEP scenes,'' \textit{Automation in Construction}, vol. 162, article 105384, 2024. \href{https://doi.org/10.1016/j.autcon.2024.105384}{DOI: 10.1016/j.autcon.2024.105384}.
-\item D. Hu, V. J. L. Gan, and \me, ``Robot-assisted mobile scanning for automated 3D reconstruction and point cloud semantic segmentation of building interiors,'' \textit{Automation in Construction}, vol. 152, article 104949, 2023. \href{https://doi.org/10.1016/j.autcon.2023.104949}{DOI: 10.1016/j.autcon.2023.104949}.
-\item \me, B. Yang, J. C. P. Cheng*, V. J. L. Gan*, B. Wang, and J. Yang, ``Label-efficient semantic segmentation of large-scale industrial point clouds using weakly supervised learning,'' \textit{Automation in Construction}, vol. 148, article 104757, 2023. \href{https://doi.org/10.1016/j.autcon.2023.104757}{DOI: 10.1016/j.autcon.2023.104757}.
-\item Q. Han, \me*, Y. Deng, and P. Liu, ``Towards Classification of Architectural Styles of Chinese Traditional Settlements Using Deep Learning: A Dataset, a New Framework, and Its Interpretability,'' \textit{Remote Sensing}, vol. 14, no. 20, article 5250, 2022. \href{https://doi.org/10.3390/rs14205250}{DOI: 10.3390/rs14205250}.
-\item B. Wang, Q. Wang*, J. C. P. Cheng*, and \me, ``Object verification based on deep learning point feature comparison for scan-to-BIM,'' \textit{Automation in Construction}, vol. 142, article 104515, 2022. \href{https://doi.org/10.1016/j.autcon.2022.104515}{DOI: 10.1016/j.autcon.2022.104515}.
-\item \me, J. C. P. Cheng*, B. Wang, and V. J. L. Gan*, ``Automated classification of piping components from 3D LiDAR point clouds using SE-PseudoGrid,'' \textit{Automation in Construction}, vol. 139, article 104300, 2022. \href{https://doi.org/10.1016/j.autcon.2022.104300}{DOI: 10.1016/j.autcon.2022.104300}.
-\item B. Wang, Q. Wang, J. C. P. Cheng, C. Song, and \me, ``Vision-assisted BIM reconstruction from 3D LiDAR point clouds for MEP scenes,'' \textit{Automation in Construction}, vol. 133, article 103997, 2022. \href{https://doi.org/10.1016/j.autcon.2021.103997}{DOI: 10.1016/j.autcon.2021.103997}.
-\item \me, B. Wang, V. J. L. Gan, M. Wang, and J. C. P. Cheng*, ``Automated semantic segmentation of industrial point clouds using ResPointNet++,'' \textit{Automation in Construction}, vol. 130, article 103874, 2021. \href{https://doi.org/10.1016/j.autcon.2021.103874}{DOI: 10.1016/j.autcon.2021.103874}.
-\item B. Wang, \me, H. Luo, J. C. P. Cheng, and Q. Wang, ``Fully automated generation of parametric BIM for MEP scenes based on terrestrial laser scanning data,'' \textit{Automation in Construction}, vol. 125, article 103615, 2021. \href{https://doi.org/10.1016/j.autcon.2021.103615}{DOI: 10.1016/j.autcon.2021.103615}.
+\begin{enumerate}[label={\revlabel{J}{16}},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=1.4pt,topsep=1.3pt,parsep=0pt]
+\item F. Lin et al. (\me* and J. C. P. Cheng*, co-corresponding authors), ``Multi-robot inspection planning for built infrastructure: Integrating visual quality constraints and reinforcement learning,'' \textit{Automation in Construction}, 2026. \textit{Accepted.}
+\item H. Yue, \me, Y. Su, L. Li, Q. Wang*, and G. Huang, ``Overcoming data scarcity in the AEC industry: State-of-the-art review on synthetic point clouds and sim-to-real transfer,'' \textit{Advanced Engineering Informatics} 78, 105572 (2027; online 2026). \doilink{10.1016/j.aei.2026.105572}.
+\item \me, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, and W. Yao*, ``Resolving primitive-sharing ambiguity in long-tailed TLS-based industrial MEP point cloud segmentation via spatial context constraints,'' \textit{Advanced Engineering Informatics} 77, 105394 (2027; online 2026). \doilink{10.1016/j.aei.2026.105394}.
+\item H. Yue, Q. Wang, \me, D. Hu, J. Yang, and Z. Guo, ``Deep learning framework for point cloud instance segmentation in construction sites,'' \textit{Automation in Construction} 191, 107159 (2026). \doilink{10.1016/j.autcon.2026.107159}.
+\item S. Jing and \me*, ``From geometric labels to semantic understanding of indoor building components using multimodal large language models,'' \textit{Automation in Construction} 190, 107117 (2026). \doilink{10.1016/j.autcon.2026.107117}.
+\item Q. Han, Z. Wang, \me*, Z. Hou, and T. Yao, ``Semi-supervised AI for architectural heritage classification and style lineage discovery in Chinese traditional settlements,'' \textit{ISPRS International Journal of Geo-Information} 15(5), 221 (2026). \doilink{10.3390/ijgi15050221}.
+\item B. Wang, Z. Chen, M. Li, Q. Wang, \me, and J. C. P. Cheng, ``Omni-Scan2BIM: A ready-to-use Scan2BIM approach based on vision foundation models for MEP scenes,'' \textit{Automation in Construction} 162, 105384 (2024). \doilink{10.1016/j.autcon.2024.105384}.
+\item D. Hu, V. J. L. Gan, and \me, ``Robot-assisted mobile scanning for automated 3D reconstruction and point cloud semantic segmentation of building interiors,'' \textit{Automation in Construction} 152, 104949 (2023). \doilink{10.1016/j.autcon.2023.104949}.
+\item \me, B. Yang, J. C. P. Cheng*, V. J. L. Gan*, B. Wang, and J. Yang, ``Label-efficient semantic segmentation of large-scale industrial point clouds using weakly supervised learning,'' \textit{Automation in Construction} 148, 104757 (2023). \doilink{10.1016/j.autcon.2023.104757}.
+\item Q. Han, \me*, Y. Deng, and P. Liu, ``Towards classification of architectural styles of Chinese traditional settlements using deep learning: A dataset, a new framework, and its interpretability,'' \textit{Remote Sensing} 14(20), 5250 (2022). \doilink{10.3390/rs14205250}.
+\item B. Wang, Q. Wang*, J. C. P. Cheng*, and \me, ``Object verification based on deep learning point feature comparison for scan-to-BIM,'' \textit{Automation in Construction} 142, 104515 (2022). \doilink{10.1016/j.autcon.2022.104515}.
+\item \me, J. C. P. Cheng*, B. Wang, and V. J. L. Gan*, ``Automated classification of piping components from 3D LiDAR point clouds using SE-PseudoGrid,'' \textit{Automation in Construction} 139, 104300 (2022). \doilink{10.1016/j.autcon.2022.104300}.
+\item B. Wang, Q. Wang, J. C. P. Cheng, C. Song, and \me, ``Vision-assisted BIM reconstruction from 3D LiDAR point clouds for MEP scenes,'' \textit{Automation in Construction} 133, 103997 (2022). \doilink{10.1016/j.autcon.2021.103997}.
+\item \me, B. Wang, V. J. L. Gan, M. Wang, and J. C. P. Cheng*, ``Automated semantic segmentation of industrial point clouds using ResPointNet++,'' \textit{Automation in Construction} 130, 103874 (2021). \doilink{10.1016/j.autcon.2021.103874}.
+\item B. Wang, \me, H. Luo, J. C. P. Cheng, and Q. Wang, ``Fully automated generation of parametric BIM for MEP scenes based on terrestrial laser scanning data,'' \textit{Automation in Construction} 125, 103615 (2021). \doilink{10.1016/j.autcon.2021.103615}.
 \end{enumerate}
 
-\cvsub{Peer-Reviewed Conference Papers (5)}
-\begin{enumerate}[label={\revlabel{C}{6}},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2.2pt,topsep=2pt,parsep=0pt]
-\item \me, B. Sun, D. Hu, B. Wang, M. Li, and J. C. P. Cheng, ``Industrial3D: A Large-Scale Industrial MEP Point Cloud Dataset and Benchmark for Complex Industrial Scene Understanding,'' \textit{Proceedings of the 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp. 1563--1569, 2026. \href{https://doi.org/10.22260/ISARC2026/0200}{DOI: 10.22260/ISARC2026/0200}.
-\item V. Gan, M. Li, J. Li, \me, and B. Wang, ``NUS3D: A BIM-Synthetic, Mobile-Scan and TLS Point Cloud Dataset for Robotic 3D Scene Understanding in Built Environment,'' \textit{Proceedings of the 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp. 1522--1529, 2026. \href{https://doi.org/10.22260/ISARC2026/0195}{DOI: 10.22260/ISARC2026/0195}.
-\item B. Sun, B. Wang, \me, B. Garc\'{i}a de Soto, and J. C. P. Cheng, ``Automatic Geometry Extraction from Design Drawings and Design Compliance Checking for Steel Scaffolds,'' \textit{Proceedings of the 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp. 1920--1927, 2026. \href{https://doi.org/10.22260/ISARC2026/0245}{DOI: 10.22260/ISARC2026/0245}.
-\item \me, J. C. P. Cheng*, B. Wang, and V. J. L. Gan, ``Automated Classification of Piping Components from 3D LiDAR Point Clouds using Deep Learning and Squeeze-Excite Mechanism,'' \textit{International Postgraduate Conference (IPC)}, 2022.
+\cvsub{Selected Peer-Reviewed Conference Papers (4)}
+\begin{enumerate}[label={\revlabel{C}{5}},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=1.3pt,topsep=1.3pt,parsep=0pt]
+\item \me, B. Sun, D. Hu, B. Wang, M. Li, and J. C. P. Cheng, ``Industrial3D: A large-scale industrial MEP point cloud dataset and benchmark for complex industrial scene understanding,'' \textit{Proc.\ 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp.~1563--1569 (2026). \doilink{10.22260/ISARC2026/0200}.
+\item V. Gan, M. Li, J. Li, \me, and B. Wang, ``NUS3D: A BIM-synthetic, mobile-scan and TLS point cloud dataset for robotic 3D scene understanding in built environment,'' \textit{Proc.\ 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp.~1522--1529 (2026). \doilink{10.22260/ISARC2026/0195}.
+\item B. Sun, B. Wang, \me, B. Garc\'{i}a de Soto, and J. C. P. Cheng, ``Automatic geometry extraction from design drawings and design compliance checking for steel scaffolds,'' \textit{Proc.\ 43rd International Symposium on Automation and Robotics in Construction (ISARC)}, pp.~1920--1927 (2026). \doilink{10.22260/ISARC2026/0245}.
 \item \me, B. Wang, and J. C. P. Cheng, ``Deep learning-based scan-to-BIM framework for complex MEP scene using laser scanning data,'' \textit{International Conference on Civil and Building Engineering Informatics (ICCBEI)}, 2019. \textbf{Best Paper Award.}
 \end{enumerate}
 
 \cvsub{Book Chapter (1)}
-\begin{enumerate}[label={[B1]},leftmargin=2.6em,labelwidth=2.2em,labelsep=0.4em,align=left,itemsep=2pt,topsep=2pt,parsep=0pt]
-\item \me, B. Wang, K. Chen, H. Liu, C. Huang, J. C. P. Cheng*, and L. Chen, ``Digital modelling layer: two digital modelling methods,'' in \textit{Digital Twins in the Built Environment: Fundamentals, Principles and Applications}, ICE Publishing, 2022, pp. 101--159. \href{https://doi.org/10.1680/dtbe.65802.101}{DOI: 10.1680/dtbe.65802.101}.
+\begin{enumerate}[label={[B1]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=1.3pt,topsep=1.3pt,parsep=0pt]
+\item \me, B. Wang, K. Chen, H. Liu, C. Huang, J. C. P. Cheng*, and L. Chen, ``Digital modelling layer: two digital modelling methods,'' in \textit{Digital Twins in the Built Environment: Fundamentals, Principles and Applications}, ICE Publishing, pp.~101--159 (2022). \doilink{10.1680/dtbe.65802.101}.
 \end{enumerate}
 
 \cvsection{Open-Source Datasets \& Research Software}
 \begin{itemize}
 \item \href{https://github.com/PointCloudYC/Industrial3D}{\textbf{Industrial3D}}: Terrestrial LiDAR MEP benchmark (612.7M labeled points across 13 areas from 7 operational water treatment facilities) and cross-paradigm evaluation suite (\href{https://pointcloudyc.github.io/industrial3d/}{Project Page}).
 \item \href{https://github.com/PointCloudYC/LongTail3D}{\textbf{LongTail3D}}: Boundary-CB and Density-CB modules for long-tailed industrial MEP segmentation (\textit{AEI}, 2027).
-\item \href{https://github.com/PointCloudYC/ResPointNet2}{\textbf{ResPointNet++}} \& \href{https://github.com/PointCloudYC/SE-PseudoGrid}{\textbf{SE-PseudoGrid}}: Deep residual and squeeze-excite point-cloud models (\textit{Automation in Construction}, 2021, 2022).
+\item \href{https://github.com/PointCloudYC/ResPointNet2}{\textbf{ResPointNet++}} \& \href{https://github.com/PointCloudYC/SE-PseudoGrid}{\textbf{SE-PseudoGrid}}: Residual and squeeze-excite 3D models (\textit{Automation in Construction}, 2021, 2022).
 \item \href{https://github.com/PointCloudYC/SQN_tensorflow}{\textbf{SQN-TensorFlow}} / \href{https://github.com/PointCloudYC/SQN-pytorch}{\textbf{SQN-PyTorch}} \& \href{https://github.com/PointCloudYC/Deep-Learning-On-Point-Clouds}{\textbf{Deep-Learning-On-Point-Clouds}}: Reproducible weakly supervised implementations and point-cloud deep learning tutorials.
 \end{itemize}
 
 \cvsection{Research Grants \& Funded Projects}
 \begin{itemize}
 \item \textbf{Guangdong Province Overseas Postdoctoral Talent Support Program} (PI, 2023--2025): Weakly supervised semantic segmentation for complex indoor 3D perception using point clouds.
-\item \textbf{China Postdoctoral Science Foundation} (PI, 2023--2024): Weakly supervised 3D point-cloud segmentation using deep long-tailed learning.
+\item \textbf{China Postdoctoral Science Foundation} (PI, 2023--2024): Long-tailed weakly supervised 3D segmentation.
 \item \textbf{National Natural Science Foundation of China (NSFC)} (Co-PI, 2021--2023): Automated identification of landscape genes in Chinese traditional settlements from 3D semantic models.
 \item \textbf{Hong Kong Innovation and Technology Fund (ITF)} (Key Participant, 2018--2021): Automated BIM generation using UAV and indoor 3D laser scanning technologies (PI: Prof. Jack C. P. Cheng, HKUST).
 \item \textbf{Hong Kong Innovation and Technology Fund (ITF)} (Key Participant, 2017--2018): 3D Geodatabase Framework for Hong Kong and Lightweight 3D Seamless Spatial Data Acquisition System (PI: Prof. Wenzhong Shi, PolyU).
 \end{itemize}
 
-\Needspace{12\baselineskip}
 \cvsection{Honors \& Awards}
 \begin{itemize}
-\item \textbf{Gold Medal with Congratulations of the Jury}, 6th Asia Exhibition of Innovations and Inventions Hong Kong (AEII 2026), Nov 2026. Project Manager, \textit{OmniBuilt--Delta: Hybrid-based AI Construction Progress Management System}, HKUST with CEDD and TYFRON.
-\item \textbf{Gold Award, AI for Construction and Monitoring}, CIC AI Award 2026, Construction Industry Council, Aug 2026. Project Manager, \textit{Leveraging AI Application in Driving Project Excellence in Development of the Loop}. \href{https://mp.weixin.qq.com/s/Aysy0R5kVk_lZQdxHHn_6w}{Announcement}.
+\item \textbf{Gold Medal with Congratulations of the Jury}, AEII 2026 (6th Asia Exhibition of Innovations and Inventions Hong Kong), Nov 2026. Project Manager, \textit{OmniBuilt--Delta} AI progress system (HKUST, CEDD \& TYFRON).
+\item \textbf{Gold Award, AI for Construction and Monitoring}, CIC AI Award 2026, Construction Industry Council, Aug 2026. Project Manager, \textit{AI Application in Development of the Loop} (\href{https://www.cic.hk/content/dam/cic-data/common/event-highlights/media/2026/06/cic-ai-award-2026-awardee-list.pdf}{CIC Awardee List}).
 \item \textbf{Best Paper Award}, International Conference on Civil and Building Engineering Informatics (ICCBEI), 2019.
 \end{itemize}
 
 \cvsection{Teaching \& Mentoring}
 \begin{itemize}
-\item \textbf{University Lecturer (GIS), Hengyang Normal University (2013--2018):} Five years as primary undergraduate instructor for C\#/.NET Programming, ArcGIS Engine, Web GIS, and GIS Software Design \& Development.
+\item \textbf{Research Mentoring (HKUST \& GDAS):} Mentor Ph.D.\ and M.Phil.\ students on 3D perception; guided S.\ Jing (published) and F.\ Lin (accepted) in \textit{Automation in Construction} (2026, corresponding / co-corresponding).
 \item \textbf{Teaching Assistant \& Guest Lecturer, HKUST (2020--2021):} Assisted in \textit{BIM and Smart Construction} and \textit{Infrastructure Systems Engineering}; delivered English-medium guest lectures.
-\item \textbf{Research Mentoring (HKUST \& GIG):} Mentor Ph.D., master's, and undergraduate students on 3D perception, change detection, and writing; guided Shuju Jing (published) and Fangzhou Lin (accepted) to \textit{Automation in Construction} (2026, corresponding / co-corresponding author).
+\item \textbf{University Lecturer, Hengyang Normal University (2013--2018):} Primary instructor for undergraduate spatial information engineering and software development courses over five academic years.
 \end{itemize}
 
 \cvsection{Professional \& Academic Service}
 \begin{itemize}
-\item \textbf{Peer Reviewer:} \textit{Automation in Construction}; \textit{ISPRS Journal of Photogrammetry and Remote Sensing}; \href{https://link.springer.com/journal/10462}{\textit{Artificial Intelligence Review}}; \textit{Science of Remote Sensing}; \textit{Geo-spatial Information Science}; \textit{Results in Engineering}; \textit{Remote Sensing}.
+\item \textbf{Peer Reviewer:} \textit{Automation in Construction}, \textit{ISPRS J.\ Photogramm.\ Remote Sens.}, \href{https://link.springer.com/journal/10462}{\textit{Artificial Intelligence Review}}, \textit{Science of Remote Sensing}, \textit{Geo-spatial Information Science}, \textit{Results in Engineering}, \textit{Remote Sensing}.
 \item \textbf{Committee Membership:} Member, LiDAR Professional Committee, China National Committee for the International Society for Digital Earth (CNISDE).
 \end{itemize}
 
 \cvsection{Technical Skills}
 \begin{itemize}
-\item \textbf{Point-Cloud \& 4D Perception:} PointNet++, KPConv, PTv3, ResPointNet++; semantic/instance segmentation; sparse-label and long-tailed learning; bi-temporal and multi-class 3D change detection.
-\item \textbf{Agentic AI \& Multimodal Vision:} LLM/VLM tool orchestration and planner--verifier workflows; SAM, DINO, CLIP, LLaVA, LISA; LLaMA with LoRA/QLoRA; 2D/3D foundation models.
-\item \textbf{Programming \& Systems:} Python, PyTorch, TensorFlow, Hugging Face, Pointcept, Docker, Git; Linux, CUDA, HPC/Slurm, shell scripting, and LaTeX.
-\item \textbf{Geospatial \& BIM Platforms:} ArcGIS, QGIS, GDAL, CloudCompare, PCL, FME, and Revit.
+\item \textbf{Agentic AI \& 3D Deep Learning:} AI-agent engineering (Claude Code, Codex, LLM/VLM tool orchestration, planner--verifier workflows); PyTorch, Pointcept, KPConv, PTv3, foundation models (SAM, DINO, CLIP, LLaVA, LoRA).
+\item \textbf{Linux, HPC \& Scientific Authoring:} Linux, multi-GPU HPC/Slurm clusters, CUDA, LaTeX, Python, Zsh/Bash scripting, Git, and Docker; 3D point-cloud \& BIM toolchains (CloudCompare, PCL, GDAL, Revit).
 \end{itemize}
 
 \end{document}

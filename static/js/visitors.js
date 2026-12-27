@@ -4,7 +4,8 @@
 
   const section = document.getElementById('visitors');
   const preview = ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname);
-  const endpoint = preview ? 'scripts/visitors/preview.json' : document.currentScript.dataset.endpoint;
+  const rawEndpoint = section?.dataset.endpoint || document.currentScript?.dataset.endpoint;
+  const endpoint = preview ? 'scripts/visitors/preview.json' : rawEndpoint;
   if (!section || !endpoint || (!preview && location.origin !== 'https://pointcloudyc.github.io')) return;
 
   const total = section.querySelector('.visitor-total');
@@ -45,7 +46,7 @@
       data = result;
       render();
     } catch {
-      total.textContent = 'Visitor count unavailable';
+      if (!data) section.hidden = true;
     } finally {
       clearTimeout(timeout);
     }

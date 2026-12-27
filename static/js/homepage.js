@@ -7,16 +7,16 @@
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
         function () { if (onDone) onDone(); },
-        function () { fallbackCopy(text); if (onDone) onDone(); }
+        function () { if (fallbackCopy(text) && onDone) onDone(); }
       );
       return;
     }
-    fallbackCopy(text);
-    if (onDone) onDone();
+    if (fallbackCopy(text) && onDone) onDone();
   }
 
   function fallbackCopy(text) {
     var ta = document.createElement('textarea');
+    var copied = false;
     ta.value = text;
     ta.setAttribute('readonly', '');
     ta.style.position = 'fixed';
@@ -24,11 +24,12 @@
     document.body.appendChild(ta);
     ta.select();
     try {
-      document.execCommand('copy');
+      copied = Boolean(document.execCommand('copy'));
     } catch (e) {
-      // Ignore if clipboard is blocked
+      copied = false;
     }
     document.body.removeChild(ta);
+    return copied;
   }
 
   // ---- Anti-scraper contact reveal & copy ------------------------------------
@@ -76,10 +77,11 @@
 
         var note = document.createElement('span');
         note.className = 'contact-copied';
+        note.hidden = true;
         note.textContent = ' (copied)';
 
         showPanel('email', [document.createTextNode('Email: '), link, note]);
-        copyText(addr);
+        copyText(addr, function () { note.hidden = false; });
       });
     }
 
@@ -95,10 +97,11 @@
 
         var note = document.createElement('span');
         note.className = 'contact-copied';
+        note.hidden = true;
         note.textContent = ' (copied)';
 
         showPanel('wechat', [document.createTextNode('WeChat ID: '), code, note]);
-        copyText(wid);
+        copyText(wid, function () { note.hidden = false; });
       });
     }
   }
@@ -250,6 +253,7 @@
 
   // ---- Same-origin GitHub star counts ----------------------------------------
   function initStars() {
+    var MIN_STARS = 10;
     var badges = document.querySelectorAll('[data-gh-repo]');
     if (!badges.length) return;
     fetch('static/data/stars.json')
@@ -261,6 +265,7 @@
           var cnt = data.repos[repo];
           if (typeof cnt === 'number') {
             el.textContent = '\u2605 ' + cnt;
+            el.hidden = cnt < MIN_STARS;
           }
         });
       })
