@@ -1,6 +1,6 @@
 # Dr. Chao YIN (尹超)
 
-> Research Associate in the BIM Lab at HKUST, working with Prof. Jack C. P. Cheng. Research spans 3D point-cloud processing, point-cloud change detection (PCCD), label-efficient and long-tailed learning, multimodal foundation models, and agentic 3D perception for scan-to-BIM, construction monitoring, and heritage.
+> Research Associate in the BIM Lab at HKUST, working with Prof. Jack C. P. Cheng; previously Associate Researcher (Research Scientist) at the Guangdong Academy of Sciences (2022–2026, PI of national and provincial postdoctoral grants). Research spans 3D point-cloud processing, sparse-label point-cloud change detection (PCCD), label-efficient and long-tailed learning, multimodal foundation models, and agentic 3D perception for scan-to-BIM, construction monitoring, and heritage—including 15 refereed journal articles (13 in *Automation in Construction* and *Advanced Engineering Informatics*), the 612.7M-point *Industrial3D* benchmark, and AI construction-monitoring systems recognized by the AEII 2026 and CIC AI Award 2026 Gold Awards.
 > Long-term vision: To make the built environment continuously computable—from geometry and semantics to physical change—via label-efficient, agentic 3D perception that keeps living digital twins synchronized with reality.
 
 ## Key Resources
@@ -8,7 +8,7 @@
 - [Homepage](https://pointcloudyc.github.io/): Academic profile, research pillars, selected publications, open-source software, honors, and service.
 - [Short Bio (Plain Text)](https://pointcloudyc.github.io/bio.txt): Concise third-person speaker biography.
 - [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf): Academic CV.
-- [Full BibTeX Bibliography](https://pointcloudyc.github.io/publications.bib): Machine-readable BibTeX entries for all 21 published papers, conference proceedings, book chapter, and preprints.
+- [Full BibTeX Bibliography](https://pointcloudyc.github.io/publications.bib): Machine-readable BibTeX entries for all 21 DOI/arXiv-indexed journal papers, conference proceedings, book chapter, and preprints.
 - [Industrial3D Project & Benchmark](https://pointcloudyc.github.io/industrial3d/): Dataset overview, class taxonomy, and cross-paradigm leaderboard.
 - [Google Scholar](https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en): Full citation metrics and publication index.
 - [GitHub](https://github.com/PointCloudYC): Open-source point-cloud research code and benchmarks.
@@ -31,12 +31,13 @@
 - **SQN Implementations** ([TensorFlow](https://github.com/PointCloudYC/SQN_tensorflow), [PyTorch](https://github.com/PointCloudYC/SQN-pytorch)): Reproducible weakly supervised point-cloud segmentation (*Automation in Construction*, vol. 148, 2023).
 - **Deep-Learning-On-Point-Clouds** ([GitHub](https://github.com/PointCloudYC/Deep-Learning-On-Point-Clouds)): Curated survey and tutorials on deep learning for 3D point clouds.
 
-## Publications (21 Verified Entries)
+## Publications (22 Verified Entries: 15 Journal Articles, 1 Preprint, 5 Conference Papers, 1 Book Chapter)
 
 ### Preprint
 - **Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure** — C. Yin, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, J. C. P. Cheng. *arXiv:2603.28660*, 2026. https://arxiv.org/abs/2603.28660
 
 ### Refereed Journal Articles
+- **Multi-Robot Inspection Planning for Built Infrastructure: Integrating Visual Quality Constraints and Reinforcement Learning** — F. Lin et al. (C. Yin* and J. C. P. Cheng*, co-corresponding authors). *Automation in Construction*, 2026 (Accepted / In Press).
 - **Overcoming data scarcity in the AEC industry: State-of-the-art review on synthetic point clouds and sim-to-real transfer** (Review Article) — H. Yue, C. Yin, Y. Su, L. Li, Q. Wang*, G. Huang. *Advanced Engineering Informatics*, vol. 78, 105572, 2027 (online 2026). DOI: `10.1016/j.aei.2026.105572`
 - **Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial MEP Point Cloud Segmentation via Spatial Context Constraints** — C. Yin, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, W. Yao*. *Advanced Engineering Informatics*, vol. 77, 105394, 2027 (online 2026). DOI: `10.1016/j.aei.2026.105394`
 - **Deep learning framework for point cloud instance segmentation in construction sites** — H. Yue, Q. Wang, C. Yin, D. Hu, J. Yang, Z. Guo. *Automation in Construction*, vol. 191, 107159, 2026. DOI: `10.1016/j.autcon.2026.107159`
@@ -63,9 +64,9 @@
 ## Honors, Teaching & Service
 
 - **Grants & Funded Projects**: Listed in the [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf).
-- **Honors & Awards**: Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, Project Manager, *OmniBuilt–Delta* team with HKUST, CEDD, TYFRON); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, Project Manager); Best Paper Award, ICCBEI 2019.
-- **Teaching & Mentoring**: Five years as University Lecturer (Primary Instructor) in GIS, Hengyang Normal University (2013–2018); Teaching Assistant & English Guest Lecturer, HKUST (2020–2021); Research mentoring of Ph.D., M.Phil./M.Sc., and undergraduate students at HKUST and GIG (guided Shuju Jing [published] and Fangzhou Lin [accepted] to *Automation in Construction*, 2026, corresponding / co-corresponding author).
-- **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Artificial Intelligence Review* (`https://link.springer.com/journal/10462`), *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
+- **Honors & Awards**: Inventions Geneva Award (1st Award) & Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, Project Manager, *OmniBuilt–Delta* team with CEDD, HKUST, TYFRON; https://inventions-geneva.ch/en/hong-kong-en/); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, Project Manager); Best Paper Award, ICCBEI 2019.
+- **Teaching & Mentoring**: Five years as University Lecturer (Primary Instructor) in GIS, Hengyang Normal University (2013–2018); Teaching Assistant & English Guest Lecturer, HKUST (2020–2021).
+- **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
 
 ## Licensing & Text and Data Mining (TDM) Policy
 

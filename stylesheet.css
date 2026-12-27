@@ -63,8 +63,8 @@
   --accent-soft: #dfeae9;
   --ember: #b5541f;
   --ember-soft: #f7e6da;
-  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, serif;
-  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Fraunces', 'Iowan Old Style', Georgia, 'Songti SC', 'Noto Serif CJK SC', serif;
+  --font-body: 'Public Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
   --font-mono: 'IBM Plex Mono', 'Courier New', monospace;
 }
 
@@ -1424,6 +1424,9 @@ body:has(.lightbox[open]) {
 
   #progress-bar,
   #visitors,
+  #industrial3d-scene .scene-controls,
+  #industrial3d-scene .scene-choices,
+  #industrial3d-scene .scene-modes,
   .skip-link,
   .pcip-portrait-canvas,
   .back-to-top,
