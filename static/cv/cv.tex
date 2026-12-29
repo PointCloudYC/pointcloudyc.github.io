@@ -7,12 +7,12 @@
 \input{cv-common}
 
 % Balanced 3-page public CV density (keeps cv-common.tex untouched for cv_internal.tex).
-\geometry{left=0.54in,right=0.54in,top=0.48in,bottom=0.54in}
-\setlength{\parskip}{2pt}
-\setlist[itemize]{leftmargin=1.35em,itemsep=1.4pt,topsep=1.6pt,parsep=0pt}
+\geometry{left=0.54in,right=0.54in,top=0.46in,bottom=0.50in}
+\setlength{\parskip}{1.6pt}
+\setlist[itemize]{leftmargin=1.35em,itemsep=1.2pt,topsep=1.4pt,parsep=0pt}
 \renewcommand{\cvsection}[1]{%
   \Needspace{4.5\baselineskip}%
-  \par\vspace{5.8pt}%
+  \par\vspace{4.8pt}%
   \begingroup
   \setlength{\fboxsep}{3pt}%
   \noindent\colorbox{sectionbg}{%
@@ -55,8 +55,8 @@
 \textbf{Long-term vision:} Making the built environment continuously computable---from geometry and semantics to physical change---through \textbf{label-efficient, agentic 3D perception} that keeps living digital twins synchronized with reality.
 \begin{itemize}
 \item \textbf{Label-efficient \& long-tailed 3D segmentation:} Accurate semantic parsing of complex industrial LiDAR scans under sparse supervision and severe class imbalance (\textit{Industrial3D}, \textit{LongTail3D}, \textit{SQN}, \textit{ResPointNet++}).
-\item \textbf{Sparse-label 3D change detection:} Multi-class bi-temporal point-cloud change detection leveraging cross-epoch geometric cues and budget-aware evaluation across training, calibration, and assessment splits.
-\item \textbf{Agentic 3D perception \& living digital twins:} Tool-orchestrated 3D workflows, multimodal LLM component semantics, and field-deployed construction progress systems (\textit{OmniBuilt--Delta}, AEII 2026 \& CIC AI Award 2026 Gold).
+\item \textbf{Sparse-label 3D change detection:} Ongoing work on multi-class bi-temporal point-cloud change detection with sparse labels, cross-epoch geometric cues, and budget-aware evaluation for construction progress monitoring.
+\item \textbf{Agentic 3D perception \& living digital twins:} Multimodal LLM component semantics and field-deployed construction progress systems (\textit{OmniBuilt--Delta}, AEII 2026 \& CIC AI Award 2026 Gold).
 \end{itemize}
 
 \cvsection{Education}
@@ -90,11 +90,11 @@
 \appointment{Hengyang Normal University}{Hengyang, China}{University Lecturer, Geographic Information Systems (GIS)}{2013--2018}
 
 \cvsection{Publications}
-\textit{15 refereed journal articles (13 in Automation in Construction and Advanced Engineering Informatics; 8 first/corresponding), 1 preprint, 4 selected conference papers, and 1 book chapter (* corresponding; metrics on \href{https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en}{Google Scholar}).}
+\textit{15 refereed journal articles (13 in Automation in Construction and Advanced Engineering Informatics; 8 first/corresponding), 1 preprint, 4 selected peer-reviewed conference papers, and 1 book chapter (* corresponding; metrics on \href{https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en}{Google Scholar}).}
 
 \cvsub{Highlighted Preprint (1)}
 \begin{enumerate}[label={[P1]},leftmargin=2.5em,labelwidth=2.1em,labelsep=0.4em,align=left,itemsep=1.3pt,topsep=1.3pt,parsep=0pt]
-\item \me, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, and J. C. P. Cheng, ``Industrial3D: A terrestrial LiDAR point cloud dataset and cross-paradigm benchmark for industrial infrastructure,'' \href{https://arxiv.org/abs/2603.28660}{arXiv:2603.28660}, 2026. \textit{Preprint.} (\href{https://github.com/PointCloudYC/Industrial3D}{Code \& Dataset})
+\item \me, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, and J. C. P. Cheng, ``Industrial3D: A water-treatment TLS point cloud dataset and cross-paradigm benchmark for MEP scene understanding,'' \href{https://arxiv.org/abs/2603.28660}{arXiv:2603.28660}, 2026. \textit{Preprint.} (\href{https://github.com/PointCloudYC/Industrial3D}{Preview})
 \end{enumerate}
 
 \cvsub{Refereed Journal Articles (15)}
@@ -131,7 +131,7 @@
 
 \cvsection{Open-Source Datasets \& Research Software}
 \begin{itemize}
-\item \href{https://github.com/PointCloudYC/Industrial3D}{\textbf{Industrial3D}}: Terrestrial LiDAR MEP benchmark (612.7M labeled points across 13 areas from 7 operational water treatment facilities) and cross-paradigm evaluation suite (\href{https://pointcloudyc.github.io/industrial3d/}{Project Page}).
+\item \href{https://github.com/PointCloudYC/Industrial3D}{\textbf{Industrial3D}}: Water-treatment TLS benchmark (612.7M labeled points across 13 areas from 7 operational water treatment facilities) and cross-paradigm evaluation suite; preview materials public, full release upon acceptance (\href{https://pointcloudyc.github.io/industrial3d/}{Project Page}).
 \item \href{https://github.com/PointCloudYC/LongTail3D}{\textbf{LongTail3D}}: Boundary-CB and Density-CB modules for long-tailed industrial MEP segmentation (\textit{AEI}, 2027).
 \item \href{https://github.com/PointCloudYC/ResPointNet2}{\textbf{ResPointNet++}} \& \href{https://github.com/PointCloudYC/SE-PseudoGrid}{\textbf{SE-PseudoGrid}}: Residual and squeeze-excite 3D models (\textit{Automation in Construction}, 2021, 2022).
 \item \href{https://github.com/PointCloudYC/SQN_tensorflow}{\textbf{SQN-TensorFlow}} / \href{https://github.com/PointCloudYC/SQN-pytorch}{\textbf{SQN-PyTorch}} \& \href{https://github.com/PointCloudYC/Deep-Learning-On-Point-Clouds}{\textbf{Deep-Learning-On-Point-Clouds}}: Reproducible weakly supervised implementations and point-cloud deep learning tutorials.
@@ -167,7 +167,7 @@
 
 \cvsection{Technical Skills}
 \begin{itemize}
-\item \textbf{Agentic AI \& 3D Deep Learning:} AI-agent engineering (Claude Code, Codex, LLM/VLM tool orchestration, planner--verifier workflows); PyTorch, TensorFlow, Pointcept, KPConv, foundation models (SAM, DINO, CLIP).
+\item \textbf{Agentic AI \& 3D Deep Learning:} LLM/VLM tool orchestration, planner--verifier workflows; PyTorch, TensorFlow, Pointcept, KPConv, foundation models (SAM, DINO, CLIP).
 \item \textbf{Linux, HPC \& Scientific Authoring:} Linux, multi-GPU HPC/Slurm clusters, CUDA, LaTeX, Python, Zsh/Bash scripting, Git, and Docker; 3D point-cloud, BIM \& GIS toolchains (CloudCompare, PCL, Revit, FME, ArcGIS, GDAL).
 \end{itemize}
 

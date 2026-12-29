@@ -19,12 +19,12 @@
 ## Research Pillars
 
 1. **Label-Efficient & Long-Tailed 3D Perception**: Resolving geometric ambiguity and severe class imbalance in large-scale terrestrial laser scanning (TLS) point clouds of industrial MEP facilities through spatial context constraints (`LongTail3D`), weakly supervised point querying (`SQN`), and deep residual architectures (`ResPointNet++`, `SE-PseudoGrid`), supported by the `Industrial3D` benchmark.
-2. **Point-Cloud Change Detection (PCCD)**: Bi-temporal and multi-class 3D point-cloud change detection under sparse point labels, leveraging cross-epoch geometric cues and explicit separation of training, calibration, and assessment label budgets.
-3. **Agentic 3D Perception & Scan-to-BIM**: Adaptive preprocessing, planner–verifier tool orchestration for registration and change assessment, multimodal LLM semantic understanding of building components (`Building-MLLM`), and construction progress management (`OmniBuilt–Delta`).
+2. **Point-Cloud Change Detection (PCCD)**: Ongoing work on bi-temporal and multi-class 3D point-cloud change detection under sparse point labels, leveraging cross-epoch geometric cues and explicit separation of training, calibration, and assessment label budgets.
+3. **Agentic 3D Perception & Scan-to-BIM**: Multimodal LLM semantic understanding of building components (`Building-MLLM`) and field-deployed construction progress management (`OmniBuilt–Delta`).
 
 ## Flagship Dataset & Open-Source Software
 
-- **Industrial3D** ([Project Page](https://pointcloudyc.github.io/industrial3d/), [arXiv:2603.28660](https://arxiv.org/abs/2603.28660), [GitHub](https://github.com/PointCloudYC/Industrial3D)): Terrestrial LiDAR point-cloud dataset and cross-paradigm benchmark with 612.7M expert-labeled points at 6 mm resolution across 12 classes, 20 room scenes, and 13 areas from 7 operational water treatment facilities in Hong Kong (6.6x larger than comparable MEP datasets; evaluates 9 methods across supervised, weakly supervised, unsupervised, and foundation-model settings).
+- **Industrial3D** ([Project Page](https://pointcloudyc.github.io/industrial3d/), [arXiv:2603.28660](https://arxiv.org/abs/2603.28660), [GitHub](https://github.com/PointCloudYC/Industrial3D)): Water-treatment TLS point-cloud dataset and cross-paradigm benchmark with 612.7M expert-labeled points at 6 mm resolution across 12 classes, 20 room scenes, and 13 areas from 7 operational water treatment facilities in Hong Kong (6.6x larger than comparable MEP datasets; evaluates 9 methods across supervised, weakly supervised, unsupervised, and foundation-model settings). Preview materials are public; the full dataset and benchmark code remain gated until journal acceptance.
 - **LongTail3D** ([GitHub](https://github.com/PointCloudYC/LongTail3D), [arXiv:2601.19128](https://arxiv.org/abs/2601.19128)): Boundary-CB and Density-CB spatial context loss modules for long-tailed industrial MEP point-cloud segmentation (*Advanced Engineering Informatics*, vol. 77, 2027).
 - **ResPointNet++** ([GitHub](https://github.com/PointCloudYC/ResPointNet2)): Deep residual point network for automated semantic segmentation of industrial point clouds (*Automation in Construction*, vol. 130, 2021).
 - **SE-PseudoGrid** ([GitHub](https://github.com/PointCloudYC/SE-PseudoGrid)): Squeeze-and-excitation pseudo-grid network for piping component classification (*Automation in Construction*, vol. 139, 2022).
@@ -34,7 +34,7 @@
 ## Publications (22 Verified Entries: 15 Journal Articles, 1 Preprint, 5 Conference Papers, 1 Book Chapter)
 
 ### Preprint
-- **Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure** — C. Yin, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, J. C. P. Cheng. *arXiv:2603.28660*, 2026. https://arxiv.org/abs/2603.28660
+- **Industrial3D: A Water-Treatment TLS Point Cloud Dataset and Cross-Paradigm Benchmark for MEP Scene Understanding** — C. Yin, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, J. C. P. Cheng. *arXiv:2603.28660*, 2026 (under review). https://arxiv.org/abs/2603.28660
 
 ### Refereed Journal Articles
 - **Multi-Robot Inspection Planning for Built Infrastructure: Integrating Visual Quality Constraints and Reinforcement Learning** — F. Lin et al. (C. Yin* and J. C. P. Cheng*, co-corresponding authors). *Automation in Construction*, 2026 (Accepted / In Press).

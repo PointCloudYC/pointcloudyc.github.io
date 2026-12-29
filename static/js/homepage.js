@@ -253,7 +253,6 @@
 
   // ---- Same-origin GitHub star counts ----------------------------------------
   function initStars() {
-    var MIN_STARS = 10;
     var badges = document.querySelectorAll('[data-gh-repo]');
     if (!badges.length) return;
     fetch('static/data/stars.json')
@@ -265,7 +264,7 @@
           var cnt = data.repos[repo];
           if (typeof cnt === 'number') {
             el.textContent = '\u2605 ' + cnt;
-            el.hidden = cnt < MIN_STARS;
+            el.hidden = false;
           }
         });
       })

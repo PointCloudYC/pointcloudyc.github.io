@@ -84,7 +84,7 @@
         "@type": "Dataset",
         "@id": "https://pointcloudyc.github.io/industrial3d/#dataset",
         "name": "Industrial3D",
-        "description": "Terrestrial LiDAR dataset and cross-paradigm benchmark with 612.7M labeled points across 12 semantic classes, 20 room scenes, and 13 areas from 7 operational water treatment facilities.",
+        "description": "Water-treatment TLS dataset and cross-paradigm benchmark with 612.7M labeled points across 12 semantic classes, 20 room scenes, and 13 areas from 7 operational water treatment facilities. Preview materials are public; the full dataset remains gated until journal acceptance.",
         "url": "https://pointcloudyc.github.io/industrial3d/",
         "sameAs": "https://arxiv.org/abs/2603.28660",
         "creator": { "@id": "https://pointcloudyc.github.io/#person" }
@@ -140,7 +140,7 @@
   }
   </script>
   <script src="static/js/site-enhance.js?v=3" defer></script>
-  <script src="static/js/homepage.js?v=6" defer></script>
+  <script src="static/js/homepage.js?v=7" defer></script>
   <script src="industrial3d/js/scenes.js?v=5" defer></script>
   <script src="static/js/pcip-effects.js?v=3" defer></script>
   <script src="static/js/visitors.js?v=3" data-endpoint="https://pointcloudyc-visitors.ychaowhu.workers.dev/visitors" defer></script>
@@ -174,7 +174,7 @@
 
       <div class="hero-bio">
         <p>I am a <strong>Research Associate in the BIM Lab at HKUST</strong>, working with <a href="https://facultyprofiles.hkust.edu.hk/profiles.php?profile=jack-chin-pang-cheng-cejcheng" target="_blank" rel="noopener noreferrer">Prof. Jack C. P. Cheng</a>. Previously, I served as an <strong>Associate Researcher (Research Scientist) at the Guangdong Academy of Sciences</strong> (2022&ndash;2026), leading national and provincial postdoctoral grants as PI. I received my Ph.D. from HKUST (2022) and M.Phil. from Wuhan University (2013).</p>
-        <p>My research makes the built environment continuously computable through <strong>label-efficient 3D point-cloud perception</strong>, <strong>sparse-label 4D change detection</strong>, and <strong>agentic 3D workflows</strong> for living digital twins&mdash;spanning 15 refereed journal articles (13 in <em>Automation in Construction</em> and <em>Advanced Engineering Informatics</em>), the 612.7M-point <a href="industrial3d/"><em>Industrial3D</em></a> benchmark, and field-deployed AI monitoring systems recognized by <a href="#honors">AEII 2026 and CIC AI Award 2026 Gold</a>.</p>
+        <p>My research is 3D perception for industrial LiDAR, scan-to-BIM, and construction progress monitoring, through <strong>label-efficient point-cloud segmentation</strong>, <strong>sparse-label 3D change detection</strong>, and <strong>agentic 3D workflows</strong>. The long-term aim is living digital twins that stay synchronized with the built environment.</p>
       </div>
 
       <div class="links-group">
@@ -218,14 +218,14 @@
           <p>Accurate semantic parsing of complex industrial LiDAR scenes under sparse labels and severe class imbalance (<a href="industrial3d/"><em>Industrial3D</em></a>, <a href="#pub-longtail3d"><em>LongTail3D</em></a>, <a href="#pub-sqn"><em>SQN</em></a>, <a href="#pub-respointnet2"><em>ResPointNet++</em></a>).</p>
         </article>
         <article class="pillar-card">
-          <span class="pillar-tag">02 &middot; 4D Change</span>
+          <span class="pillar-tag">02 &middot; 3D Change</span>
           <h3>Sparse-Label 3D Change Detection</h3>
-          <p>Multi-class bi-temporal point-cloud change detection using cross-epoch geometric cues, calibrated label budgets, and mega-project progress monitoring (<a href="#honors"><em>Development of the Loop</em></a>).</p>
+          <p>Ongoing work on multi-class bi-temporal point-cloud change detection with sparse labels, cross-epoch geometric cues, and calibrated label budgets, applied to mega-project progress monitoring (<a href="#honors"><em>Development of the Loop</em></a>).</p>
         </article>
         <article class="pillar-card">
           <span class="pillar-tag">03 &middot; Agentic AI &amp; BIM</span>
           <h3>Agentic 3D Perception &amp; Living Digital Twins</h3>
-          <p>Tool-orchestrated 3D workflows, <a href="#pub-mllm">multimodal LLM component semantics</a>, and field-deployed construction monitoring (<a href="#honors"><em>OmniBuilt&ndash;Delta</em></a>).</p>
+          <p><a href="#pub-mllm">Multimodal LLM semantic understanding of building components</a>, and field-deployed construction monitoring recognized by AEII 2026 and CIC AI Award 2026 (<a href="#honors"><em>OmniBuilt&ndash;Delta</em></a>).</p>
         </article>
       </div>
 
@@ -300,12 +300,27 @@
           </div>
         </li>
         <li class="timeline-item">
+          <span class="news-date">Nov 2026</span>
+          <div class="timeline-body">
+            Our paper on <strong>construction-site instance segmentation</strong> was published in <em>Automation in Construction</em>.
+            <a href="https://doi.org/10.1016/j.autcon.2026.107159" target="_blank" rel="noopener noreferrer">[DOI]</a>
+          </div>
+        </li>
+        <li class="timeline-item">
           <span class="news-date">Oct 2026</span>
           <div class="timeline-body">
             Our paper on <strong>long-tailed industrial MEP point cloud segmentation</strong> (LongTail3D) was published online in <em>Advanced Engineering Informatics</em> (vol. 77, 2027, article 105394).
             <a href="https://doi.org/10.1016/j.aei.2026.105394" target="_blank" rel="noopener noreferrer">[DOI]</a>
             <a href="https://arxiv.org/abs/2601.19128" target="_blank" rel="noopener noreferrer">[arXiv]</a>
+            <a href="https://arxiv.org/pdf/2601.19128" target="_blank" rel="noopener noreferrer">[PDF]</a>
             <a href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer">[Code]</a>
+          </div>
+        </li>
+        <li class="timeline-item">
+          <span class="news-date">Oct 2026</span>
+          <div class="timeline-body">
+            Our paper on <strong>multimodal LLMs for indoor building components</strong> (corresponding author) was published in <em>Automation in Construction</em>.
+            <a href="https://doi.org/10.1016/j.autcon.2026.107117" target="_blank" rel="noopener noreferrer">[DOI]</a>
           </div>
         </li>
         <li class="timeline-item">
@@ -316,26 +331,19 @@
           </div>
         </li>
         <li class="timeline-item">
-          <span class="news-date">2026</span>
+          <span class="news-date">Jun 2026</span>
           <div class="timeline-body">
             Three papers accepted at <strong>ISARC 2026</strong>, including first-author work on the <em>Industrial3D</em> dataset and co-authored work on <em>NUS3D</em> and steel scaffold compliance checking.
           </div>
         </li>
         <li class="timeline-item">
-          <span class="news-date">2026</span>
+          <span class="news-date">Mar 2026</span>
           <div class="timeline-body">
-            New papers in <em>Automation in Construction</em> on <strong>multimodal LLMs for indoor building components</strong> (corresponding author) and <strong>construction-site instance segmentation</strong>.
-            <a href="https://doi.org/10.1016/j.autcon.2026.107117" target="_blank" rel="noopener noreferrer">[MLLM DOI]</a>
-            <a href="https://doi.org/10.1016/j.autcon.2026.107159" target="_blank" rel="noopener noreferrer">[Instance Seg DOI]</a>
-          </div>
-        </li>
-        <li class="timeline-item">
-          <span class="news-date">2026</span>
-          <div class="timeline-body">
-            Introduced <strong>Industrial3D</strong>, a terrestrial LiDAR dataset and cross-paradigm benchmark with 612.7M labeled points across 13 areas from 7 operational water treatment facilities.
+            Released the <strong>Industrial3D</strong> preprint: a water-treatment TLS dataset and cross-paradigm benchmark with 612.7M labeled points across 13 areas from 7 operational water treatment facilities. Preview materials are public; the full dataset remains gated until journal acceptance.
             <a href="industrial3d/">[Project Page]</a>
             <a href="https://arxiv.org/abs/2603.28660" target="_blank" rel="noopener noreferrer">[arXiv]</a>
-            <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer">[Code]</a>
+            <a href="https://arxiv.org/pdf/2603.28660" target="_blank" rel="noopener noreferrer">[PDF]</a>
+            <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer">[Preview]</a>
           </div>
         </li>
       </ul>
@@ -345,7 +353,7 @@
     <section id="publications" aria-labelledby="heading-publications">
       <h2 id="heading-publications"><svg class="h2-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5.5c2-1 5-1 8 .5v13c-3-1.5-6-1.5-8-.5z"/><path d="M20 5.5c-2-1-5-1-8 .5v13c3-1.5 6-1.5 8-.5z"/></svg>Publications</h2>
       <p class="pub-note">
-        <span>Showing selected works by default (* corresponding author; <span class="pub-highlight">accented</span> = flagship works). Listed below are 15 DOI/arXiv-linked works (1 preprint and 14 journal articles; 1 additional accepted <em>Automation in Construction</em> article in press, conference papers, and book chapter appear in my <a href="static/cv/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>, <a href="https://scholar.google.com/citations?user=MD3X7kwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>, and <a href="publications.bib">full BibTeX</a>).</span>
+        <span>Selected works by default (* corresponding author; <span class="pub-highlight">accented</span> = flagship works). This page lists 15 DOI/arXiv-linked works. The in-press <em>Automation in Construction</em> article, selected conference papers, book chapter, grants, and teaching are in the <a href="static/cv/cv.pdf" target="_blank" rel="noopener noreferrer">CV</a>. Full paper list: <a href="https://scholar.google.com/citations?user=MD3X7kwAAAAJ&amp;hl=en" target="_blank" rel="noopener noreferrer">Google Scholar</a>. Full BibTeX: <a href="publications.bib">publications.bib</a>.</span>
       </p>
 
       <div class="filter-bar" role="group" aria-label="Filter publications">
@@ -363,31 +371,32 @@
 
         <article id="pub-industrial3d" class="pub-card pub-featured has-thumb" data-tags="featured lead pointcloud">
           <div class="pub-media">
-            <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/industrial3d.webp" data-caption="Industrial3D: Terrestrial LiDAR point-cloud dataset and cross-paradigm benchmark.">
+            <button type="button" class="thumb-btn" data-lightbox data-full="static/img/papers/industrial3d.webp" data-caption="Industrial3D: Water-treatment TLS point-cloud dataset and cross-paradigm benchmark.">
               <img class="paper-thumb" loading="lazy" decoding="async" src="static/img/papers/thumbs/industrial3d.webp" width="480" height="366" alt="Industrial3D dataset benchmark overview">
               <span class="thumb-hint" aria-hidden="true">&#10530;</span>
             </button>
           </div>
           <div class="pub-body">
-            <h4 class="papertitle">Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure</h4>
+            <h4 class="papertitle">Industrial3D: A Water-Treatment TLS Point Cloud Dataset and Cross-Paradigm Benchmark for MEP Scene Understanding</h4>
             <p class="pub-authors"><b>Chao YIN</b>, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, J. C. P. Cheng</p>
             <p class="pub-venue">
-              <span class="pub-venue-text">arXiv:2603.28660, 2026</span>
+              <span class="pub-venue-text">arXiv:2603.28660, 2026 · under review</span>
               <span class="metric-chip">First Author</span>
               <span class="metric-chip">612.7M pts</span>
               <span class="metric-chip">13 areas / 7 facilities</span>
             </p>
             <p class="pub-links">
               <a href="https://arxiv.org/abs/2603.28660" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/arxiv.svg?v=2" alt="">arXiv</a>
-              <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Code &amp; Dataset</a>
-              <span class="stars" data-gh-repo="PointCloudYC/Industrial3D">&#9733; 28</span>
+              <a href="https://arxiv.org/pdf/2603.28660" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/arxiv.svg?v=2" alt="">PDF</a>
+              <a href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Preview</a>
+              <span class="stars" data-gh-repo="PointCloudYC/Industrial3D">&#9733; 29</span>
               <a href="industrial3d/"><img class="ico" src="static/img/icons/blog.svg?v=2" alt="">Project Page</a>
               <button type="button" data-bib-toggle="bib_pp1" aria-expanded="false" aria-controls="bib_pp1"><img class="ico" src="static/img/icons/bibtex.svg?v=2" alt="">BibTeX</button>
             </p>
             <div class="bibtex-box" id="bib_pp1" hidden>
               <button type="button" class="bib-copy" data-bib-copy="bib_pp1">Copy</button>
               <pre>@article{yin2026industrial3d,
-  title   = {Industrial3D: A Terrestrial LiDAR Point Cloud Dataset and Cross-Paradigm Benchmark for Industrial Infrastructure},
+  title   = {Industrial3D: A Water-Treatment TLS Point Cloud Dataset and Cross-Paradigm Benchmark for MEP Scene Understanding},
   author  = {Yin, Chao and Yue, H. and Han, Q. and Hu, D. and Liang, Z. and Lin, F. and Sun, B. and Wang, B. and Li, M. and Yao, W. and Cheng, Jack C. P.},
   journal = {arXiv preprint arXiv:2603.28660},
   year    = {2026},
@@ -450,8 +459,9 @@
             <p class="pub-links">
               <a href="https://doi.org/10.1016/j.aei.2026.105394" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
               <a href="https://arxiv.org/abs/2601.19128" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/arxiv.svg?v=2" alt="">arXiv</a>
+              <a href="https://arxiv.org/pdf/2601.19128" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/arxiv.svg?v=2" alt="">PDF</a>
               <a href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Code</a>
-              <span class="stars" data-gh-repo="PointCloudYC/LongTail3D" hidden>&#9733; 3</span>
+              <span class="stars" data-gh-repo="PointCloudYC/LongTail3D">&#9733; 3</span>
               <button type="button" data-bib-toggle="bib_pp2" aria-expanded="false" aria-controls="bib_pp2"><img class="ico" src="static/img/icons/bibtex.svg?v=2" alt="">BibTeX</button>
             </p>
             <div class="bibtex-box" id="bib_pp2" hidden>
@@ -641,7 +651,7 @@
               <a href="https://github.com/PointCloudYC/SQN_tensorflow" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SQN-TensorFlow</a>
               <span class="stars" data-gh-repo="PointCloudYC/SQN_tensorflow">&#9733; 14</span>
               <a href="https://github.com/PointCloudYC/SQN-pytorch" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SQN-PyTorch</a>
-              <span class="stars" data-gh-repo="PointCloudYC/SQN-pytorch" hidden>&#9733; 1</span>
+              <span class="stars" data-gh-repo="PointCloudYC/SQN-pytorch">&#9733; 1</span>
               <button type="button" data-bib-toggle="bib_p02" aria-expanded="false" aria-controls="bib_p02"><img class="ico" src="static/img/icons/bibtex.svg?v=2" alt="">BibTeX</button>
             </p>
             <div class="bibtex-box" id="bib_p02" hidden>
@@ -676,6 +686,8 @@
             </p>
             <p class="pub-links">
               <a href="https://doi.org/10.3390/rs14205250" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/doi.svg?v=2" alt="">DOI</a>
+              <a href="https://github.com/PointCloudYC/CTS" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Code</a>
+              <span class="stars" data-gh-repo="PointCloudYC/CTS">&#9733; 11</span>
               <button type="button" data-bib-toggle="bib_p05" aria-expanded="false" aria-controls="bib_p05"><img class="ico" src="static/img/icons/bibtex.svg?v=2" alt="">BibTeX</button>
             </p>
             <div class="bibtex-box" id="bib_p05" hidden>
@@ -858,11 +870,11 @@
         <li class="entry-item">
           <div class="entry-head">
             <a class="repo-link" href="https://github.com/PointCloudYC/Industrial3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">Industrial3D</a>
-            <span class="stars" data-gh-repo="PointCloudYC/Industrial3D">&#9733; 28</span>
+            <span class="stars" data-gh-repo="PointCloudYC/Industrial3D">&#9733; 29</span>
             <a class="repo-meta-link" href="industrial3d/"><img class="ico" src="static/img/icons/blog.svg?v=2" alt="">Website</a>
             <span class="badge-new">New</span>
           </div>
-          <p class="entry-desc">Terrestrial LiDAR MEP dataset and cross-paradigm benchmark with <strong>612.7 million labeled points</strong> across 13 areas from 7 water treatment facilities.</p>
+          <p class="entry-desc">Water-treatment TLS dataset and cross-paradigm benchmark with <strong>612.7 million labeled points</strong> across 13 areas from 7 facilities. Preview materials are public; the full dataset remains gated until journal acceptance.</p>
         </li>
         <li class="entry-item">
           <div class="entry-head">
@@ -881,7 +893,7 @@
         <li class="entry-item">
           <div class="entry-head">
             <a class="repo-link" href="https://github.com/PointCloudYC/LongTail3D" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">LongTail3D</a>
-            <span class="stars" data-gh-repo="PointCloudYC/LongTail3D" hidden>&#9733; 3</span>
+            <span class="stars" data-gh-repo="PointCloudYC/LongTail3D">&#9733; 3</span>
           </div>
           <p class="entry-desc">Boundary-CB and Density-CB loss modules for resolving primitive-sharing ambiguity in long-tailed industrial point-cloud segmentation (<em>AEI</em>, 2027).</p>
         </li>
@@ -898,7 +910,7 @@
             <a class="repo-meta-link" href="https://github.com/PointCloudYC/SQN_tensorflow" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SQN-TensorFlow</a>
             <span class="stars" data-gh-repo="PointCloudYC/SQN_tensorflow">&#9733; 14</span>
             <a class="repo-meta-link" href="https://github.com/PointCloudYC/SQN-pytorch" target="_blank" rel="noopener noreferrer"><img class="ico" src="static/img/icons/github.svg?v=2" alt="">SQN-PyTorch</a>
-            <span class="stars" data-gh-repo="PointCloudYC/SQN-pytorch" hidden>&#9733; 1</span>
+            <span class="stars" data-gh-repo="PointCloudYC/SQN-pytorch">&#9733; 1</span>
           </div>
           <p class="entry-desc">Two open-source implementations for weakly supervised industrial point-cloud segmentation (<em>Automation in Construction</em>, 2023).</p>
         </li>

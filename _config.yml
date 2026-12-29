@@ -8,3 +8,4 @@ exclude:
   - .claude
   - .github
   - .gitignore
+  - blog

@@ -2,29 +2,35 @@
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 # Permit human-initiated on-demand lookups (e.g., faculty committees/reviewers),
 # consistent with MITNC-1.1 Section 2(d) ephemeral session inference
 User-agent: Claude-User
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 User-agent: PerplexityBot
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 # LLM knowledge bots
 User-agent: GPTBot
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 User-agent: Google-Extended
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 # Disallow Anthropic automated training, search indexing, and capture bots
 User-agent: ClaudeBot
@@ -43,14 +49,17 @@ Disallow: /
 User-agent: Googlebot
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 User-agent: Bingbot
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 User-agent: Applebot
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 # Disallow bulk SEO & junk scrapers
 User-agent: Bytespider
@@ -78,5 +87,6 @@ Disallow: /
 User-agent: *
 Allow: /
 Disallow: /omnibuilt-delta/
+Disallow: /blog/
 
 Sitemap: https://pointcloudyc.github.io/sitemap.xml

@@ -1,12 +1,13 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-29",
   "repos": {
-    "PointCloudYC/Industrial3D": 28,
+    "PointCloudYC/Industrial3D": 29,
     "PointCloudYC/ResPointNet2": 51,
     "PointCloudYC/Deep-Learning-On-Point-Clouds": 63,
     "PointCloudYC/LongTail3D": 3,
     "PointCloudYC/SE-PseudoGrid": 10,
     "PointCloudYC/SQN_tensorflow": 14,
-    "PointCloudYC/SQN-pytorch": 1
+    "PointCloudYC/SQN-pytorch": 1,
+    "PointCloudYC/CTS": 11
   }
 }

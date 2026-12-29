@@ -108,8 +108,8 @@ def check_pub_filter_counts(_tracked: list[str]) -> list[str]:
 
 
 def check_stars_sync(_tracked: list[str]) -> list[str]:
-    """Verify static/data/stars.json keys and fail-closed >=10 star badge visibility in index.html."""
-    min_stars = 10
+    """Verify static/data/stars.json keys and that every star badge in index.html is visible."""
+    min_stars = 0
     stars = json.loads((ROOT / "static/data/stars.json").read_text(encoding="utf-8"))
     repos_map: dict[str, int] = stars.get("repos", {})
     json_repos = set(repos_map.keys())
@@ -257,6 +257,7 @@ def check_sitemap_and_jekyll_config(_tracked: list[str]) -> list[str]:
         ".claude",
         ".github",
         ".gitignore",
+        "blog",
     )
     for item in required_excludes:
         if not re.search(rf"(?m)^\s*-\s+{re.escape(item)}\s*$", cfg):
