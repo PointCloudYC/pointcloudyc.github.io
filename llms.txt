@@ -8,7 +8,7 @@
 - [Homepage](https://pointcloudyc.github.io/): Academic profile, research pillars, selected publications, open-source software, honors, and service.
 - [Short Bio (Plain Text)](https://pointcloudyc.github.io/bio.txt): Concise third-person speaker biography.
 - [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf): Academic CV.
-- [Full BibTeX Bibliography](https://pointcloudyc.github.io/publications.bib): Machine-readable BibTeX entries for all 21 DOI/arXiv-indexed journal papers, conference proceedings, book chapter, and preprints.
+- [Full BibTeX Bibliography](https://pointcloudyc.github.io/publications.bib): Machine-readable BibTeX entries for all 22 publication entries (journal articles, conference proceedings, book chapter, and preprint).
 - [Industrial3D Project & Benchmark](https://pointcloudyc.github.io/industrial3d/): Dataset overview, class taxonomy, and cross-paradigm leaderboard.
 - [Google Scholar](https://scholar.google.com/citations?user=MD3X7kwAAAAJ&hl=en): Full citation metrics and publication index.
 - [GitHub](https://github.com/PointCloudYC): Open-source point-cloud research code and benchmarks.
@@ -37,7 +37,7 @@
 - **Industrial3D: A Water-Treatment TLS Point Cloud Dataset and Cross-Paradigm Benchmark for MEP Scene Understanding** — C. Yin, H. Yue, Q. Han, D. Hu, Z. Liang, F. Lin, B. Sun, B. Wang, M. Li, W. Yao, J. C. P. Cheng. *arXiv:2603.28660*, 2026 (under review). https://arxiv.org/abs/2603.28660
 
 ### Refereed Journal Articles
-- **Multi-Robot Inspection Planning for Built Infrastructure: Integrating Visual Quality Constraints and Reinforcement Learning** — F. Lin et al. (C. Yin* and J. C. P. Cheng*, co-corresponding authors). *Automation in Construction*, 2026 (Accepted / In Press).
+- **Multi-robot inspection planning for built infrastructure: Integrating visual quality constraints and reinforcement learning** — F. Lin, C. Yin*, Z. Chen, M. Li, B. Wang, X. Zhang, J. C. P. Cheng*. *Automation in Construction*, vol. 194, 107421, 2027 (online 2026). DOI: `10.1016/j.autcon.2026.107421`
 - **Overcoming data scarcity in the AEC industry: State-of-the-art review on synthetic point clouds and sim-to-real transfer** (Review Article) — H. Yue, C. Yin, Y. Su, L. Li, Q. Wang*, G. Huang. *Advanced Engineering Informatics*, vol. 78, 105572, 2027 (online 2026). DOI: `10.1016/j.aei.2026.105572`
 - **Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial MEP Point Cloud Segmentation via Spatial Context Constraints** — C. Yin, Q. Han, Z. Hou, Y. Liu, A. Dai, H. Hu, J. Yang*, W. Yao*. *Advanced Engineering Informatics*, vol. 77, 105394, 2027 (online 2026). DOI: `10.1016/j.aei.2026.105394`
 - **Deep learning framework for point cloud instance segmentation in construction sites** — H. Yue, Q. Wang, C. Yin, D. Hu, J. Yang, Z. Guo. *Automation in Construction*, vol. 191, 107159, 2026. DOI: `10.1016/j.autcon.2026.107159`
