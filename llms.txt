@@ -66,7 +66,7 @@
 - **Grants & Funded Projects**: Listed in the [Curriculum Vitae (PDF)](https://pointcloudyc.github.io/static/cv/cv.pdf).
 - **Honors & Awards**: Inventions Geneva Award (1st Award) & Gold Medal with Congratulations of the Jury, AEII 2026 (Nov 2026, Project Manager, *OmniBuilt–Delta* team with CEDD, HKUST, TYFRON; https://inventions-geneva.ch/en/hong-kong-en/); Gold Award in AI for Construction and Monitoring, CIC AI Award 2026 (Aug 2026, Project Manager); Best Paper Award, ICCBEI 2019.
 - **Teaching & Mentoring**: Five years as University Lecturer (Primary Instructor) in GIS, Hengyang Normal University (2013–2018); Teaching Assistant & English Guest Lecturer, HKUST (2020–2021).
-- **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
+- **Academic Service**: Peer Reviewer for *Automation in Construction*, *ISPRS Journal of Photogrammetry and Remote Sensing*, *Engineering Structures*, *Journal of Computing in Civil Engineering*, *Science of Remote Sensing*, *Geo-spatial Information Science*, *Results in Engineering*, *Remote Sensing*; Member, LiDAR Professional Committee, CNISDE.
 
 ## Licensing & Text and Data Mining (TDM) Policy
 
