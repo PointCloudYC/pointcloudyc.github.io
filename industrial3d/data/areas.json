@@ -1,0 +1,396 @@
+{
+  "source": "arXiv:2603.28660v2 Table 6",
+  "classes": [
+    {
+      "key": "RBeam",
+      "abbr": "Rbm",
+      "name": "Rectangular Beam",
+      "tier": "head",
+      "swatch": "swatch-rbeam",
+      "hex": "#9bff00"
+    },
+    {
+      "key": "Pipe",
+      "abbr": "Pipe",
+      "name": "Pipe",
+      "tier": "head",
+      "swatch": "swatch-pipe",
+      "hex": "#07ff00"
+    },
+    {
+      "key": "Duct",
+      "abbr": "Dct",
+      "name": "Duct",
+      "tier": "head",
+      "swatch": "swatch-duct",
+      "hex": "#0000ff"
+    },
+    {
+      "key": "Tank",
+      "abbr": "Tank",
+      "name": "Tank",
+      "tier": "common",
+      "swatch": "swatch-tank",
+      "hex": "#ff8300"
+    },
+    {
+      "key": "IBeam",
+      "abbr": "Ibm",
+      "name": "I-Beam",
+      "tier": "common",
+      "swatch": "swatch-ibeam",
+      "hex": "#00ce1f"
+    },
+    {
+      "key": "Flange",
+      "abbr": "Flg",
+      "name": "Flange",
+      "tier": "tail",
+      "swatch": "swatch-flange",
+      "hex": "#00836a"
+    },
+    {
+      "key": "Valve",
+      "abbr": "Val",
+      "name": "Valve",
+      "tier": "tail",
+      "swatch": "swatch-valve",
+      "hex": "#ff0000"
+    },
+    {
+      "key": "Elbow",
+      "abbr": "Elb",
+      "name": "Elbow",
+      "tier": "tail",
+      "swatch": "swatch-elbow",
+      "hex": "#0039b4"
+    },
+    {
+      "key": "Tee",
+      "abbr": "Tee",
+      "name": "Tee",
+      "tier": "tail",
+      "swatch": "swatch-tee",
+      "hex": "#ff3900"
+    },
+    {
+      "key": "Pump",
+      "abbr": "Pmp",
+      "name": "Pump",
+      "tier": "tail",
+      "swatch": "swatch-pump",
+      "hex": "#52ff00"
+    },
+    {
+      "key": "Reducer",
+      "abbr": "Rdr",
+      "name": "Reducer",
+      "tier": "tail",
+      "swatch": "swatch-reducer",
+      "hex": "#e6ff00"
+    },
+    {
+      "key": "Strainer",
+      "abbr": "Str",
+      "name": "Strainer",
+      "tier": "tail",
+      "swatch": "swatch-strainer",
+      "hex": "#ffce00"
+    }
+  ],
+  "tiers": {
+    "head": [
+      "RBeam",
+      "Pipe",
+      "Duct"
+    ],
+    "common": [
+      "Tank",
+      "IBeam"
+    ],
+    "tail": [
+      "Flange",
+      "Valve",
+      "Elbow",
+      "Tee",
+      "Pump",
+      "Reducer",
+      "Strainer"
+    ]
+  },
+  "areas": [
+    {
+      "area": 1,
+      "name": "Chiller",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 5821,
+        "Pipe": 22800,
+        "Duct": 5311,
+        "Tank": 0,
+        "IBeam": 360,
+        "Flange": 5150,
+        "Valve": 1389,
+        "Elbow": 2770,
+        "Tee": 1252,
+        "Pump": 1478,
+        "Reducer": 29,
+        "Strainer": 595
+      }
+    },
+    {
+      "area": 2,
+      "name": "Service Gallery",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 25016,
+        "Pipe": 18740,
+        "Duct": 29443,
+        "Tank": 0,
+        "IBeam": 185,
+        "Flange": 142,
+        "Valve": 1743,
+        "Elbow": 1432,
+        "Tee": 2011,
+        "Pump": 878,
+        "Reducer": 3,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 3,
+      "name": "Tank Area",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 13340,
+        "Pipe": 9738,
+        "Duct": 0,
+        "Tank": 37392,
+        "IBeam": 0,
+        "Flange": 558,
+        "Valve": 148,
+        "Elbow": 592,
+        "Tee": 130,
+        "Pump": 0,
+        "Reducer": 27,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 4,
+      "name": "Corridor",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 22232,
+        "Pipe": 5668,
+        "Duct": 24007,
+        "Tank": 240,
+        "IBeam": 368,
+        "Flange": 74,
+        "Valve": 0,
+        "Elbow": 145,
+        "Tee": 47,
+        "Pump": 0,
+        "Reducer": 0,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 5,
+      "name": "Ozone Gen.",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 17204,
+        "Pipe": 11609,
+        "Duct": 17920,
+        "Tank": 0,
+        "IBeam": 0,
+        "Flange": 774,
+        "Valve": 300,
+        "Elbow": 541,
+        "Tee": 286,
+        "Pump": 0,
+        "Reducer": 176,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 6,
+      "name": "PSU / VSPA-1",
+      "split": "test",
+      "isVal": false,
+      "rooms": 2,
+      "countsK": {
+        "RBeam": 25809,
+        "Pipe": 6122,
+        "Duct": 12819,
+        "Tank": 0,
+        "IBeam": 1907,
+        "Flange": 131,
+        "Valve": 1,
+        "Elbow": 441,
+        "Tee": 163,
+        "Pump": 0,
+        "Reducer": 0,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 7,
+      "name": "O2 Comp.",
+      "split": "train",
+      "isVal": false,
+      "rooms": 2,
+      "countsK": {
+        "RBeam": 9836,
+        "Pipe": 10764,
+        "Duct": 6775,
+        "Tank": 0,
+        "IBeam": 2325,
+        "Flange": 385,
+        "Valve": 217,
+        "Elbow": 372,
+        "Tee": 97,
+        "Pump": 0,
+        "Reducer": 0,
+        "Strainer": 53
+      }
+    },
+    {
+      "area": 8,
+      "name": "Instr. & VSPA 2-6",
+      "split": "train",
+      "isVal": false,
+      "rooms": 6,
+      "countsK": {
+        "RBeam": 26961,
+        "Pipe": 10957,
+        "Duct": 16824,
+        "Tank": 3550,
+        "IBeam": 8443,
+        "Flange": 689,
+        "Valve": 260,
+        "Elbow": 1313,
+        "Tee": 274,
+        "Pump": 159,
+        "Reducer": 6,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 9,
+      "name": "OSCG (Val)",
+      "split": "train",
+      "isVal": true,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 2488,
+        "Pipe": 5713,
+        "Duct": 0,
+        "Tank": 5456,
+        "IBeam": 468,
+        "Flange": 0,
+        "Valve": 206,
+        "Elbow": 348,
+        "Tee": 123,
+        "Pump": 280,
+        "Reducer": 0,
+        "Strainer": 41
+      }
+    },
+    {
+      "area": 10,
+      "name": "PBF-1",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 4038,
+        "Pipe": 26863,
+        "Duct": 0,
+        "Tank": 0,
+        "IBeam": 11811,
+        "Flange": 3369,
+        "Valve": 3182,
+        "Elbow": 868,
+        "Tee": 1629,
+        "Pump": 0,
+        "Reducer": 338,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 11,
+      "name": "PBF-2",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 30862,
+        "Pipe": 7843,
+        "Duct": 3459,
+        "Tank": 0,
+        "IBeam": 5167,
+        "Flange": 1029,
+        "Valve": 160,
+        "Elbow": 677,
+        "Tee": 1017,
+        "Pump": 0,
+        "Reducer": 0,
+        "Strainer": 0
+      }
+    },
+    {
+      "area": 12,
+      "name": "SPH",
+      "split": "test",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 9056,
+        "Pipe": 8409,
+        "Duct": 7943,
+        "Tank": 1523,
+        "IBeam": 3023,
+        "Flange": 1824,
+        "Valve": 2027,
+        "Elbow": 405,
+        "Tee": 363,
+        "Pump": 2455,
+        "Reducer": 240,
+        "Strainer": 244
+      }
+    },
+    {
+      "area": 13,
+      "name": "WRT2",
+      "split": "train",
+      "isVal": false,
+      "rooms": 1,
+      "countsK": {
+        "RBeam": 7041,
+        "Pipe": 3053,
+        "Duct": 4785,
+        "Tank": 0,
+        "IBeam": 656,
+        "Flange": 1365,
+        "Valve": 1332,
+        "Elbow": 139,
+        "Tee": 536,
+        "Pump": 837,
+        "Reducer": 257,
+        "Strainer": 0
+      }
+    }
+  ]
+}

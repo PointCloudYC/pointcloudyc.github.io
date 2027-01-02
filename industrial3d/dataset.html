@@ -1,524 +1,821 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#07091a">
+  <meta name="theme-color" content="#f7f9fc">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Dataset — Industrial3D</title>
   <link rel="canonical" href="https://pointcloudyc.github.io/industrial3d/dataset.html">
-  <meta name="description" content="Industrial3D dataset details: 12 semantic classes, 13 areas from 7 water treatment facilities, 612.7M labeled points, scene gallery, and download instructions.">
+  <meta name="description" content="Industrial3D dataset specifications: 12 MEP semantic classes, true class distribution across 612.7M points, comparison with prior datasets, 13-area splits, and preview access.">
   <meta name="tdm-reservation" content="1">
   <meta name="tdm-policy" content="https://pointcloudyc.github.io/LICENSE">
-  <link rel="stylesheet" href="css/style.css?v=2">
-  <script src="js/nav.js" defer></script>
-  <script src="js/media.js?v=2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/nav.js?v=2" defer></script>
+  <script src="js/media.js?v=3" defer></script>
+  <script src="js/dataset-explorer.js?v=2" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
 
-<!-- ===== READING PROGRESS BAR ===== -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
 
-<!-- ===== BACK TO TOP ===== -->
-<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<!-- ===== SECTION DOT-RAIL (desktop only) ===== -->
 <nav class="section-rail" id="section-rail" aria-label="Page sections">
   <a href="#taxonomy" data-label="Taxonomy" aria-label="Taxonomy"></a>
-  <a href="#distribution" data-label="Distribution" aria-label="Distribution"></a>
-  <a href="#scenes" data-label="Scenes" aria-label="Scenes"></a>
-  <a href="#splits" data-label="Splits" aria-label="Splits"></a>
-  <a href="#download" data-label="Download" aria-label="Download"></a>
+  <a href="#distribution" data-label="Distribution &amp; Specs" aria-label="Distribution and Specifications"></a>
+  <a href="#heterogeneity" data-label="Area x Class Map" aria-label="Area by Class Heatmap"></a>
+  <a href="#comparison" data-label="Comparison" aria-label="Dataset Comparison"></a>
+  <a href="#scenes" data-label="Scenes" aria-label="Scene Gallery"></a>
+  <a href="#splits" data-label="Splits" aria-label="Data Splits"></a>
+  <a href="#download" data-label="Access &amp; Formats" aria-label="Access and Data Formats"></a>
 </nav>
 
-<!-- ── Navigation ─────────────────────────────────────────── -->
 <header class="site-header">
-  <nav class="nav-container">
+  <nav class="nav-container" aria-label="Primary">
     <div class="nav-brand">
       <a href="index.html" class="brand-link">
-        <span class="brand-icon">⬡</span>
-        <span class="brand-name">Industrial3D</span>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+          <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+          <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+          <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+          <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+          <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+          <circle cx="16" cy="29" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
       </a>
     </div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html"      class="nav-link" data-page="index.html">Home</a></li>
-      <li><a href="dataset.html"    class="nav-link" data-page="dataset.html">Dataset</a></li>
-      <li><a href="benchmark.html"  class="nav-link" data-page="benchmark.html">Benchmark</a></li>
-      <li><a href="submit.html"     class="nav-link" data-page="submit.html">Submit</a></li>
+      <li><a href="index.html"     class="nav-link" data-page="index.html">Home</a></li>
+      <li><a href="dataset.html"   class="nav-link" data-page="dataset.html">Dataset</a></li>
+      <li><a href="benchmark.html" class="nav-link" data-page="benchmark.html">Benchmark</a></li>
+      <li><a href="submit.html"    class="nav-link" data-page="submit.html">Submit &amp; Cite</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="../index.html" class="btn-github" aria-label="Author Homepage">
+      <a href="../index.html" class="btn-github" aria-label="Chao Yin's Academic Homepage" title="Chao Yin's Academic Homepage">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/></svg>
-        <span>Author Homepage</span>
+        <span>Chao Yin</span>
       </a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon-dark">☽</span>
-        <span class="theme-icon-light">☀</span>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
-      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
         <span>GitHub</span>
       </a>
-      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 </header>
 
-<!-- ── Page Hero ────────────────────────────────────────────── -->
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <span class="section-label">Dataset</span>
-    <h1 class="page-title">Industrial3D Dataset</h1>
-    <p class="page-desc">
-      612.7 million expert-labeled points from 20 room scenes, 13 areas, and 7 operational water treatment facilities. Preview materials are available now; the full dataset will be released upon journal acceptance.
-    </p>
-  </div>
-</div>
+<main id="main-content">
 
-<!-- ── Class Taxonomy ────────────────────────────────────────── -->
-<section class="section reveal" id="taxonomy">
-  <div class="container">
-    <span class="section-label">Semantic Classes</span>
-    <h2 class="section-title">12-Class MEP Taxonomy</h2>
-    <p class="section-subtitle">Classes organized by frequency tier. Tier 1 dominates 77% of labeled points; Tier 3 spans 7 classes totaling only 3%.</p>
-
-    <!-- Tier 1 -->
-    <div class="tier-group tier-1">
-      <div class="tier-header">
-        <span class="tier-badge">Tier 1 — Head</span>
-        <span class="tier-pct">≈ 77% of all points</span>
-      </div>
-      <div class="classes-grid">
-        <div class="class-card">
-          <span class="class-dot" style="background:#4fc3f7"></span>
-          <div class="class-info">
-            <div class="class-name">Pipe <span class="class-abbr">/ Pip</span></div>
-            <div class="class-desc">Cylindrical conduits for fluid transport across all diameters.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#a5d6a7"></span>
-          <div class="class-info">
-            <div class="class-name">Rectangular Beam <span class="class-abbr">/ RBeam</span></div>
-            <div class="class-desc">Rectangular structural steel support members and cable trays.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#ef9a9a"></span>
-          <div class="class-info">
-            <div class="class-name">Duct <span class="class-abbr">/ Dct</span></div>
-            <div class="class-desc">Rectangular air-handling conduits for HVAC and ventilation.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tier 2 -->
-    <div class="tier-group tier-2">
-      <div class="tier-header">
-        <span class="tier-badge">Tier 2 — Common</span>
-        <span class="tier-pct">≈ 20% of all points</span>
-      </div>
-      <div class="classes-grid">
-        <div class="class-card">
-          <span class="class-dot" style="background:#fff59d"></span>
-          <div class="class-info">
-            <div class="class-name">I-Beam <span class="class-abbr">/ IBeam</span></div>
-            <div class="class-desc">I-shaped structural steel beams for primary structural support.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#ce93d8"></span>
-          <div class="class-info">
-            <div class="class-name">Tank <span class="class-abbr">/ Tnk</span></div>
-            <div class="class-desc">Large cylindrical or rectangular water/chemical storage vessels.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Tier 3 -->
-    <div class="tier-group tier-3">
-      <div class="tier-header">
-        <span class="tier-badge">Tier 3 — Tail</span>
-        <span class="tier-pct">≈ 3% of all points · 7 classes · 215:1 imbalance vs. RBeam</span>
-      </div>
-      <div class="classes-grid">
-        <div class="class-card">
-          <span class="class-dot" style="background:#ffcc80"></span>
-          <div class="class-info">
-            <div class="class-name">Flange <span class="class-abbr">/ Flg</span></div>
-            <div class="class-desc">Circular disc connectors joining pipe sections at bolted joints.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#80deea"></span>
-          <div class="class-info">
-            <div class="class-name">Valve <span class="class-abbr">/ Val</span></div>
-            <div class="class-desc">Flow-control devices (gate, ball, butterfly) on pipelines.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#f48fb1"></span>
-          <div class="class-info">
-            <div class="class-name">Pump <span class="class-abbr">/ Pmp</span></div>
-            <div class="class-desc">Mechanical devices for moving fluid through the system.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#b39ddb"></span>
-          <div class="class-info">
-            <div class="class-name">Strainer <span class="class-abbr">/ Str</span></div>
-            <div class="class-desc">In-line filtration devices preventing debris from entering equipment.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#90caf9"></span>
-          <div class="class-info">
-            <div class="class-name">Elbow <span class="class-abbr">/ Elb</span></div>
-            <div class="class-desc">45° and 90° curved pipe connectors for directional changes.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#a5d6a7"></span>
-          <div class="class-info">
-            <div class="class-name">Tee <span class="class-abbr">/ Tee</span></div>
-            <div class="class-desc">T-shaped junctions splitting or combining pipe flows.</div>
-          </div>
-        </div>
-        <div class="class-card">
-          <span class="class-dot" style="background:#ffab91"></span>
-          <div class="class-info">
-            <div class="class-name">Reducer <span class="class-abbr">/ Rdr</span></div>
-            <div class="class-desc">Concentric or eccentric fittings for pipe diameter transitions.</div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- Class example image -->
-    <div class="figure-block" style="margin-top:2rem" data-zoom="image"
-         data-full="assets/overview.png"
-         data-caption="All 12 semantic classes illustrated with representative point cloud examples at 6 mm TLS resolution.">
-      <img
-        src="assets/overview.webp"
-        alt="All 12 semantic classes illustrated with point cloud examples"
-        loading="lazy"
-        width="1600"
-        height="923"
-      >
-      <span class="zoom-hint">⤢ Click to enlarge</span>
-      <p class="figure-caption">All 12 semantic classes illustrated with representative point cloud examples at 6 mm TLS resolution.</p>
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Dataset Specification</span>
+      <h1 class="page-title">Industrial3D Dataset</h1>
+      <p class="page-desc">
+        612.7M expert-labeled terrestrial LiDAR points from 20 rooms, 13 areas, and 7 operational water treatment plants in Hong Kong (11,237 m² across seven measured scene types). Preview materials are available now; full data will be released upon journal acceptance.
+      </p>
     </div>
   </div>
-</section>
 
-<!-- ── Statistics ────────────────────────────────────────────── -->
-<section class="section reveal" id="distribution" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Statistics</span>
-    <h2 class="section-title">Distribution &amp; Scale</h2>
-    <p class="section-subtitle">Long-tail class distribution with a 215:1 head-to-tail ratio — 3.5× more severe than S3DIS.</p>
+  <!-- ── Class Taxonomy ─────────────────────────────────────── -->
+  <section class="section" id="taxonomy">
+    <div class="container">
+      <span class="section-label">Semantic Classes</span>
+      <h2 class="section-title">12-Class MEP Taxonomy</h2>
+      <p class="section-subtitle">
+        Swatches match the fixed Open3D class colormap used in the scene renders below. Three Head classes cover 77.9% of labeled points; seven Tail classes each sit under 3% (8.6% combined).
+      </p>
 
-    <div class="grid-2" style="align-items:start">
-      <div class="figure-block" data-zoom="image"
-           data-full="assets/class_distribution_tiers.png"
-           data-caption="Long-tail distribution of 612.7M labeled points across 3 tiers. The 215:1 head:tail ratio drives the dual crisis.">
-        <picture>
-          <source srcset="assets/class_distribution_tiers.webp" type="image/webp">
-          <img
-            src="assets/class_distribution_tiers.png"
-            alt="Class distribution across 3 tiers showing 215:1 imbalance"
-            loading="lazy"
-            width="1400"
-            height="938"
-          >
-        </picture>
-        <span class="zoom-hint">⤢ Click to enlarge</span>
-        <p class="figure-caption">Long-tail distribution of 612.7M labeled points across 3 tiers. The 215:1 head:tail ratio drives the dual crisis.</p>
+      <div class="tier-group tier-1">
+        <div class="tier-header">
+          <span class="tier-badge">Tier 1 — Head (3 classes)</span>
+          <span class="tier-pct">477.3 M pts · 77.9% of labeled points</span>
+        </div>
+        <div class="classes-grid">
+          <div class="class-card">
+            <span class="class-dot swatch-rbeam" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Rectangular Beam <span class="class-abbr">Rbm · ID 6</span></div>
+              <div class="class-meta">199.7 M pts · 32.6%</div>
+              <div class="class-desc">Rectangular steel structural support members and cable trays.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-pipe" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Pipe <span class="class-abbr">Pipe · ID 4</span></div>
+              <div class="class-meta">148.3 M pts · 24.2%</div>
+              <div class="class-desc">Cylindrical fluid conduits across all diameters.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-duct" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Duct <span class="class-abbr">Dct · ID 0</span></div>
+              <div class="class-meta">129.3 M pts · 21.1%</div>
+              <div class="class-desc">Rectangular air-handling conduits for HVAC and ventilation.</div>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:1rem">
-        <div class="card">
-          <div class="font-mono" style="font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem">Dataset At a Glance</div>
-          <table style="width:100%;font-size:0.875rem;border-collapse:collapse">
-            <tbody>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Total labeled points</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace;color:var(--accent)">612.7 M</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Raw scan points</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace">2.3+ B</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">TLS resolution</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace">6 mm @ 10 m</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Ranging accuracy</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace">4 mm @ 10 m</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Point attributes</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace">XYZ + RGB + I</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Annotation effort</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace">754 person-hours</td>
-              </tr>
-              <tr style="border-bottom:1px solid var(--border-faint)">
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Class imbalance ratio</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace;color:var(--danger)">215 : 1</td>
-              </tr>
+      <div class="tier-group tier-2">
+        <div class="tier-header">
+          <span class="tier-badge">Tier 2 — Common (2 classes)</span>
+          <span class="tier-pct">82.9 M pts · 13.5% of labeled points</span>
+        </div>
+        <div class="classes-grid">
+          <div class="class-card">
+            <span class="class-dot swatch-tank" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Tank <span class="class-abbr">Tank · ID 9</span></div>
+              <div class="class-meta">48.2 M pts · 7.9%</div>
+              <div class="class-desc">Large cylindrical or rectangular process and storage vessels.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-ibeam" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">I-Beam <span class="class-abbr">Ibm · ID 3</span></div>
+              <div class="class-meta">34.7 M pts · 5.7%</div>
+              <div class="class-desc">I-section primary structural steel framing members.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="tier-group tier-3">
+        <div class="tier-header">
+          <span class="tier-badge">Tier 3 — Tail (7 classes)</span>
+          <span class="tier-pct">52.5 M pts · 8.6% combined (&lt;3% each) · 215:1 imbalance</span>
+        </div>
+        <div class="classes-grid">
+          <div class="class-card">
+            <span class="class-dot swatch-flange" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Flange <span class="class-abbr">Flg · ID 2</span></div>
+              <div class="class-meta">15.5 M pts · 2.53%</div>
+              <div class="class-desc">Bolted circular discs joining adjacent pipe segments.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-valve" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Valve <span class="class-abbr">Val · ID 11</span></div>
+              <div class="class-meta">11.0 M pts · 1.79%</div>
+              <div class="class-desc">In-line flow-control assemblies (gate, ball, butterfly).</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-elbow" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Elbow <span class="class-abbr">Elb · ID 1</span></div>
+              <div class="class-meta">10.0 M pts · 1.64%</div>
+              <div class="class-desc">45° and 90° curved connectors redirecting pipe runs.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-tee" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Tee <span class="class-abbr">Tee · ID 10</span></div>
+              <div class="class-meta">7.9 M pts · 1.29%</div>
+              <div class="class-desc">Three-way T-junction fittings branching flow paths.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-pump" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Pump <span class="class-abbr">Pmp · ID 5</span></div>
+              <div class="class-meta">6.1 M pts · 0.99%</div>
+              <div class="class-desc">Motor-driven centrifugal and dosing fluid units.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-reducer" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Reducer <span class="class-abbr">Rdr · ID 7</span></div>
+              <div class="class-meta">1.1 M pts · 0.18%</div>
+              <div class="class-desc">Concentric or eccentric pipe diameter transition fittings.</div>
+            </div>
+          </div>
+          <div class="class-card">
+            <span class="class-dot swatch-strainer" aria-hidden="true"></span>
+            <div class="class-info">
+              <div class="class-name">Strainer <span class="class-abbr">Str · ID 8</span></div>
+              <div class="class-meta">0.9 M pts · 0.15%</div>
+              <div class="class-desc">In-line particulate filtration bodies protecting pumps and valves.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Distribution & Acquisition Specs ───────────────────── -->
+  <section class="section section--band" id="distribution">
+    <div class="container">
+      <span class="section-label">Statistics &amp; Acquisition</span>
+      <h2 class="section-title">Class Distribution &amp; Specifications</h2>
+      <p class="section-subtitle">
+        Exact per-class point totals (log scale) and actual area-split proportions from Paper Table 6 (Training: 86.1% across 11 areas; Test: 13.9% across Areas 6 + 12).
+      </p>
+
+      <div class="dist-controls-bar">
+        <div class="dist-controls-top">
+          <div class="dist-scope-btns" id="distScopeBtns" role="group" aria-label="Filter by split">
+            <button type="button" class="filter-btn active" data-scope="all" aria-pressed="true">All 13 Areas (612.7M)</button>
+            <button type="button" class="filter-btn" data-scope="train" aria-pressed="false">Train (527.8M)</button>
+            <button type="button" class="filter-btn" data-scope="test" aria-pressed="false">Test (84.9M)</button>
+            <button type="button" class="filter-btn" data-scope="area-9" aria-pressed="false">Area 9 Val (15.1M)</button>
+          </div>
+          <div class="dist-scale-toggle" id="distScaleToggle" role="group" aria-label="Bar chart scale">
+            <button type="button" class="filter-btn active" data-scale="log" aria-pressed="true">Log scale</button>
+            <button type="button" class="filter-btn" data-scale="linear" aria-pressed="false">Linear scale</button>
+          </div>
+        </div>
+        <div class="dist-area-pills" id="distAreaPills" role="group" aria-label="Filter by individual area"></div>
+      </div>
+
+      <div class="dist-layout">
+        <div class="dist-card" aria-label="Per-class point distribution and train-test split">
+          <div class="dist-kpis" aria-live="polite">
+            <div class="dist-kpi"><span class="dist-kpi-label">Scope Pts</span><span class="dist-kpi-val" id="distKpiTotal">612.7M</span></div>
+            <div class="dist-kpi"><span class="dist-kpi-label">Present</span><span class="dist-kpi-val" id="distKpiClasses">12 / 12</span></div>
+            <div class="dist-kpi"><span class="dist-kpi-label">Head (3)</span><span class="dist-kpi-val" id="distKpiHead">77.9%</span></div>
+            <div class="dist-kpi"><span class="dist-kpi-label">Tail (7)</span><span class="dist-kpi-val" id="distKpiTail">8.6%</span></div>
+            <div class="dist-kpi"><span class="dist-kpi-label">Max:Min</span><span class="dist-kpi-val" id="distKpiRatio">214:1</span></div>
+          </div>
+
+          <div class="dist-header">
+            <h3 id="distHeaderTitle">All 13 Areas (612.7M)</h3>
+            <div class="dist-legend" id="distLegend">
+              <span class="dist-legend-item"><span class="dist-legend-swatch train"></span>Train (11 areas)</span>
+              <span class="dist-legend-item"><span class="dist-legend-swatch test"></span>Test (Areas 6+12)</span>
+            </div>
+          </div>
+
+          <div class="dist-list" id="distList">
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-rbeam"></span><span>RBeam</span><span class="dist-tier-tag">Head</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-head" style="width:96.4%"></div></div>
+                <span class="dist-val">199.7M (32.6%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 164.8M / Test 34.9M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:82.5%"></span><span class="dist-split-test" style="width:17.5%"></span></div>
+                <div class="dist-split-nums"><span>82.5% Tr</span><span>17.5% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-pipe"></span><span>Pipe</span><span class="dist-tier-tag">Head</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-head" style="width:91.6%"></div></div>
+                <span class="dist-val">148.3M (24.2%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 133.8M / Test 14.5M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:90.2%"></span><span class="dist-split-test" style="width:9.8%"></span></div>
+                <div class="dist-split-nums"><span>90.2% Tr</span><span>9.8% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-duct"></span><span>Duct</span><span class="dist-tier-tag">Head</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-head" style="width:89.4%"></div></div>
+                <span class="dist-val">129.3M (21.1%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 108.5M / Test 20.8M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:83.9%"></span><span class="dist-split-test" style="width:16.1%"></span></div>
+                <div class="dist-split-nums"><span>83.9% Tr</span><span>16.1% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-tank"></span><span>Tank</span><span class="dist-tier-tag">Comm</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-common" style="width:73.5%"></div></div>
+                <span class="dist-val">48.2M (7.9%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 46.6M / Test 1.5M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:96.8%"></span><span class="dist-split-test" style="width:3.2%"></span></div>
+                <div class="dist-split-nums"><span>96.8% Tr</span><span>3.2% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-ibeam"></span><span>IBeam</span><span class="dist-tier-tag">Comm</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-common" style="width:68.2%"></div></div>
+                <span class="dist-val">34.7M (5.7%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 29.8M / Test 4.9M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:85.8%"></span><span class="dist-split-test" style="width:14.2%"></span></div>
+                <div class="dist-split-nums"><span>85.8% Tr</span><span>14.2% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-flange"></span><span>Flange</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:55.2%"></div></div>
+                <span class="dist-val">15.5M (2.5%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 13.5M / Test 2.0M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:87.4%"></span><span class="dist-split-test" style="width:12.6%"></span></div>
+                <div class="dist-split-nums"><span>87.4% Tr</span><span>12.6% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-valve"></span><span>Valve</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:49.7%"></div></div>
+                <span class="dist-val">11.0M (1.8%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 8.9M / Test 2.0M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:81.5%"></span><span class="dist-split-test" style="width:18.5%"></span></div>
+                <div class="dist-split-nums"><span>81.5% Tr</span><span>18.5% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-elbow"></span><span>Elbow</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:48.3%"></div></div>
+                <span class="dist-val">10.0M (1.6%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 9.2M / Test 0.85M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:91.6%"></span><span class="dist-split-test" style="width:8.4%"></span></div>
+                <div class="dist-split-nums"><span>91.6% Tr</span><span>8.4% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-tee"></span><span>Tee</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:44.5%"></div></div>
+                <span class="dist-val">7.9M (1.3%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 7.4M / Test 0.53M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:93.4%"></span><span class="dist-split-test" style="width:6.6%"></span></div>
+                <div class="dist-split-nums"><span>93.4% Tr</span><span>6.6% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-pump"></span><span>Pump</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:40.2%"></div></div>
+                <span class="dist-val">6.1M (1.0%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 3.63M / Test 2.46M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:59.7%"></span><span class="dist-split-test" style="width:40.3%"></span></div>
+                <div class="dist-split-nums"><span>59.7% Tr</span><span>40.3% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-reducer"></span><span>Reducer</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:12.4%"></div></div>
+                <span class="dist-val">1.1M (0.18%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 0.84M / Test 0.24M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:77.7%"></span><span class="dist-split-test" style="width:22.3%"></span></div>
+                <div class="dist-split-nums"><span>77.7% Tr</span><span>22.3% Te</span></div>
+              </div>
+            </div>
+
+            <div class="dist-row">
+              <div class="dist-label"><span class="class-dot swatch-strainer"></span><span>Strainer</span><span class="dist-tier-tag">Tail</span></div>
+              <div class="dist-total-wrap">
+                <div class="dist-track"><div class="dist-bar-total tier-tail" style="width:10.0%"></div></div>
+                <span class="dist-val">0.9M (0.15%)</span>
+              </div>
+              <div class="dist-split-wrap" title="Train 0.69M / Test 0.24M">
+                <div class="dist-split-track"><span class="dist-split-train" style="width:73.8%"></span><span class="dist-split-test" style="width:26.2%"></span></div>
+                <div class="dist-split-nums"><span>73.8% Tr</span><span>26.2% Te</span></div>
+              </div>
+            </div>
+          </div>
+
+          <p class="dist-footnote" id="distFootnote">
+            Bars on the left use a log scale (0.5M–250M). Right bars show each class's exact Training vs. Test proportion from Table 6.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:1.25rem">
+          <div class="card">
+            <div class="card-kicker">Dataset Specifications</div>
+            <table class="spec-table">
+              <tbody>
+                <tr><td>Labeled points</td><td class="spec-accent">612.7 M</td></tr>
+                <tr><td>Raw scan points</td><td>2.3+ B</td></tr>
+                <tr><td>Measured scene floor area</td><td>11,237 m² (7 types)</td></tr>
+                <tr><td>TLS point spacing</td><td>6 mm @ 10 m</td></tr>
+                <tr><td>Ranging accuracy</td><td>4 mm @ 10 m</td></tr>
+                <tr><td>Benchmark attributes</td><td>XYZ + RGB + Label</td></tr>
+                <tr><td>Annotation effort</td><td>754 person-hours (5 experts)</td></tr>
+                <tr><td>Head-to-tail ratio</td><td class="spec-danger">215 : 1</td></tr>
+                <tr><td>Scale vs. closest MEP set</td><td class="spec-accent">6.6×</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker">Acquisition &amp; Annotation Pipeline</div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.65">
+              Captured with a <strong>Leica BLK360</strong> terrestrial laser scanner (360k pts/s) across operational Hong Kong water plants. Multi-station clouds were registered via ICP, inspected, and exported in <strong>Autodesk ReCap</strong>. Domain experts annotated 1 GB tiles in <strong>CloudCompare</strong>, merged scene classes, and applied outlier removal plus cross-checked boundary refinement. Floors, walls, ceilings, and clutter are assigned to <em>unclassified</em> and excluded from metric evaluation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Spatial Heterogeneity Heatmap ──────────────────────── -->
+  <section class="section" id="heterogeneity">
+    <div class="container">
+      <span class="section-label">Spatial Heterogeneity</span>
+      <h2 class="section-title">13-Area × 12-Class Distribution Heatmap</h2>
+      <p class="section-subtitle">
+        Equipment-specific classes concentrate sharply in dedicated zones (for example, 77.6% of Tank points sit in Area 3 and 40.3% of Pump points in Area 12). Select or hover any cell to inspect shares; click an area to filter the distribution chart above.
+      </p>
+
+      <div class="heatmap-inspector" id="heatmapInspector" aria-live="polite">
+        Select or focus any cell below to inspect its area share and dataset-wide class share.
+      </div>
+
+      <div class="data-table-wrapper">
+        <table class="data-table heatmap-table" id="heatmapTable" aria-label="13 areas by 12 classes spatial distribution heatmap">
+          <thead id="heatmapThead"></thead>
+          <tbody id="heatmapTbody">
+            <tr><td style="padding:1.5rem;color:var(--text-muted)">Loading spatial heatmap…</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Dataset Comparison ─────────────────────────────────── -->
+  <section class="section section--band" id="comparison">
+    <div class="container">
+      <span class="section-label">Literature Context</span>
+      <h2 class="section-title">Comparison with Existing Benchmarks</h2>
+      <p class="section-subtitle">
+        Positioned against public indoor, outdoor, construction, and prior MEP datasets (Paper Table 1).
+      </p>
+
+      <div class="data-table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Dataset</th>
+              <th>Domain</th>
+              <th>Sensor</th>
+              <th class="num">Year</th>
+              <th class="num">Labeled Points</th>
+              <th class="num">Classes</th>
+              <th class="num">Imbalance</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>S3DIS (Armeni et al., 2016)</td><td>Indoor architectural</td><td>RGB-D</td><td class="num">2017</td><td class="num">273M</td><td class="num">13</td><td class="num">62:1</td></tr>
+            <tr><td>ScanNet (Dai et al., 2017)</td><td>Indoor architectural</td><td>RGB-D</td><td class="num">2017</td><td class="num">242M</td><td class="num">20</td><td class="num">~25:1</td></tr>
+            <tr><td>Semantic3D (Hackel et al., 2017)</td><td>Outdoor urban</td><td>TLS</td><td class="num">2017</td><td class="num">4B</td><td class="num">8</td><td class="num">75:1</td></tr>
+            <tr><td>SemanticKITTI (Behley et al., 2019)</td><td>Autonomous driving</td><td>MLS</td><td class="num">2019</td><td class="num">4.5B</td><td class="num">28</td><td class="num">~150:1</td></tr>
+            <tr><td>CLOI* (Agapaki et al., 2019)</td><td>Industrial objects</td><td>TLS</td><td class="num">2019</td><td class="num">140M</td><td class="num">10</td><td class="num">—</td></tr>
+            <tr><td><a href="https://github.com/PointCloudYC/ResPointNet2" class="inline-link" target="_blank" rel="noopener noreferrer">PSNet5</a> (Yin et al., 2021)</td><td>Industrial water plants</td><td>TLS</td><td class="num">2021</td><td class="num">80M</td><td class="num">5</td><td class="num">~50:1</td></tr>
+            <tr><td>Jing et al. (2024)</td><td>Common-bldg. MEP</td><td>TLS</td><td class="num">2024</td><td class="num">92.1M</td><td class="num">9</td><td class="num">—</td></tr>
+            <tr><td>Rohbau3D (Rauch &amp; Braml, 2025)</td><td>Construction shell</td><td>TLS</td><td class="num">2025</td><td class="num">504 scans</td><td class="num">—</td><td class="num">—</td></tr>
+            <tr class="row-highlight"><td>Industrial3D (Ours)</td><td>Industrial MEP plants</td><td>TLS</td><td class="num">2026</td><td class="num">612.7M</td><td class="num">12</td><td class="num">215:1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <aside class="lineage-banner" style="margin-top:1rem" aria-label="PSNet5 dataset lineage">
+        <div class="lineage-copy">
+          <span class="lineage-kicker">Dataset Lineage · PSNet5 (2021) → Industrial3D (2026)</span>
+          <p>
+            * CLOI is not publicly available. Industrial3D is the 7.7× extension of our earlier 5-class <strong>PSNet5</strong> dataset (ResPointNet++, <em>Automation in Construction</em> 2021, <strong>200+ citations</strong>; 80M pts, 3 plants), expanding to 12 semantic classes and 20 rooms across 7 facilities.
+          </p>
+        </div>
+        <a href="https://github.com/PointCloudYC/ResPointNet2" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">PSNet5 &amp; ResPointNet++ (GitHub)</a>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ── Scene Gallery ──────────────────────────────────────── -->
+  <section class="section" id="scenes">
+    <div class="container">
+      <span class="section-label">Visual Inspection</span>
+      <h2 class="section-title">Scene Gallery Across All 20 Rooms</h2>
+      <p class="section-subtitle">
+        Paired RGB and semantic point-cloud renders generated with identical Open3D viewpoints. Click any figure to enlarge and use ← / → to scan all figures, or inspect rooms in the <a class="inline-link" href="index.html#data-move">interactive 360° explorer</a> on Home.
+      </p>
+
+      <div class="figure-block" style="margin-bottom:1.5rem" data-zoom="image"
+           data-full="assets/scene_gallery_v1.png"
+           data-caption="Five representative scenes across training and test splits: RGB top, 12-class semantic ground truth bottom.">
+        <div class="figure-plate" style="position:relative">
+          <picture>
+            <source srcset="assets/scene_gallery_v1.webp" type="image/webp">
+            <img
+              src="assets/scene_gallery_v1.png"
+              alt="RGB and labeled scans of the service gallery, SPH pump room, 93m PSU room, 93m tank area and 99.2m ozone room"
+              loading="lazy"
+              width="2000"
+              height="658"
+            >
+          </picture>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+        <p class="figure-caption">
+          Representative scenes (top: RGB; bottom: ground-truth labels): Service Gallery (Area 2), SPH Pump Room (Area 12), 93m PSU (Area 6-1), 93m Tank (Area 3), and 99.2m Ozone Generation (Area 5).
+        </p>
+      </div>
+
+      <div class="scene-grid">
+        <div class="scene-card">
+          <div class="scene-thumb-wrap" data-zoom="image"
+               data-caption="Area 2 — Service Gallery (Train, 79.6M pts). Dense pipe racks, ducts, and rectangular support beams.">
+            <span class="scene-tag train">TRAIN</span>
+            <img src="assets/posters/Area_2_service_gallery_gt.webp" width="960" height="540" loading="lazy" alt="Labeled scan of Area 2 service gallery">
+            <span class="zoom-hint">Enlarge</span>
+          </div>
+          <div class="scene-meta">
+            <div class="scene-title">Area 2 — Service Gallery</div>
+            <div class="scene-desc">Largest single area (79.6M points) with long duct and pipe corridors.</div>
+            <div style="margin-top:0.45rem"><a href="index.html?scene=gallery#data-move" class="inline-link" style="font-size:0.8rem">Inspect in 360° Explorer</a></div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <div class="scene-thumb-wrap" data-zoom="image"
+               data-caption="Area 12 — SPH Pump Room (Test, 37.5M pts). Compact room rich in pumps, valves, strainers, and tees.">
+            <span class="scene-tag test">TEST</span>
+            <img src="assets/posters/Area_12_SPHRoom_1_gt.webp" width="960" height="540" loading="lazy" alt="Labeled scan of Area 12 SPH pump room">
+            <span class="zoom-hint">Enlarge</span>
+          </div>
+          <div class="scene-meta">
+            <div class="scene-title">Area 12 — SPH Pump Room</div>
+            <div class="scene-desc">Held-out test area (37.5M pts) containing high tail-class equipment density.</div>
+            <div style="margin-top:0.45rem"><a href="index.html?scene=sph#data-move" class="inline-link" style="font-size:0.8rem">Inspect in 360° Explorer</a></div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <div class="scene-thumb-wrap" data-zoom="image"
+               data-caption="Area 6 — 93m PSU Room (Test). Part of held-out Area 6 (47.4M pts combined with 99.2m VSPA-1).">
+            <span class="scene-tag test">TEST</span>
+            <img src="assets/posters/Area_6_OGB_93m_Psu_Rm_gt.webp" width="960" height="540" loading="lazy" alt="Labeled scan of Area 6 93m PSU room">
+            <span class="zoom-hint">Enlarge</span>
+          </div>
+          <div class="scene-meta">
+            <div class="scene-title">Area 6 — 93m PSU Room</div>
+            <div class="scene-desc">Part of held-out Area 6 (47.4M pts total) featuring parallel beams, ducts, and pump headers.</div>
+            <div style="margin-top:0.45rem"><a href="index.html?scene=psu#data-move" class="inline-link" style="font-size:0.8rem">Inspect in 360° Explorer</a></div>
+          </div>
+        </div>
+
+        <div class="scene-card">
+          <div class="scene-thumb-wrap" data-zoom="image"
+               data-caption="Area 3 — 93m Tank Area (Train, 61.9M pts). Large-scale vessels beside pipe bundles and steel frames.">
+            <span class="scene-tag train">TRAIN</span>
+            <img src="assets/posters/Area_3_OGB_93m_Tank_Area_1_gt.webp" width="960" height="540" loading="lazy" alt="Labeled scan of Area 3 93m tank area">
+            <span class="zoom-hint">Enlarge</span>
+          </div>
+          <div class="scene-meta">
+            <div class="scene-title">Area 3 — 93m Tank Area</div>
+            <div class="scene-desc">Contains 37.4M Tank points (61.9M area total), contrasting bulky vessels with thin pipe runs.</div>
+            <div style="margin-top:0.45rem"><a href="index.html?scene=tank#data-move" class="inline-link" style="font-size:0.8rem">Inspect in 360° Explorer</a></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-block" style="margin-top:1.5rem" data-zoom="image"
+           data-full="assets/scene_gallery_more_v1.png"
+           data-caption="Remaining 15 room scenes covering Chiller, Corridor, VSPA stations, O2 Compressor, Instrument, PBF2, WRT2, and OSCG.">
+        <div class="figure-plate" style="position:relative">
+          <picture>
+            <source srcset="assets/scene_gallery_more_v1.webp" type="image/webp">
+            <img
+              src="assets/scene_gallery_more_v1.png"
+              alt="Gallery of the remaining 15 rooms in Industrial3D in RGB and semantic labels"
+              loading="lazy"
+              width="1800"
+              height="1599"
+            >
+          </picture>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+        <p class="figure-caption">
+          Remaining 15 room scenes across Areas 1, 4, 6-2, 7, 8, 9, 10, 11, and 13 showing water-treatment subsystem diversity.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Splits & Per-Area Breakdown ────────────────────────── -->
+  <section class="section" id="splits">
+    <div class="container">
+      <span class="section-label">Protocol &amp; Inventory</span>
+      <h2 class="section-title">Train / Test Split &amp; 13-Area Breakdown</h2>
+      <p class="section-subtitle">
+        Area-level partitioning (following S3DIS) prevents multi-view leakage across connected rooms. Percentages sum strictly to 100.0% (612.7M points).
+      </p>
+
+      <div class="split-table-wrapper">
+        <table class="split-table">
+          <thead>
+            <tr>
+              <th>Split</th>
+              <th>Areas (13 total)</th>
+              <th class="num">Points</th>
+              <th class="num">Share</th>
+              <th>Protocol Role</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="split-label split-train">Train</span></td>
+              <td class="mono">1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 13 (11 areas)</td>
+              <td class="num">527.8 M</td>
+              <td class="num">86.1%</td>
+              <td>Full training split. Area 9 (OSCG, 15.1M / 2.5%) may be held out during tuning, leaving 512.7M train.</td>
+            </tr>
+            <tr>
+              <td><span class="split-label split-test">Test</span></td>
+              <td class="mono">6 (PSU / VSPA-1) + 12 (SPH) (2 areas)</td>
+              <td class="num">84.9 M</td>
+              <td class="num">13.9%</td>
+              <td>Held-out evaluation split (vote-based smooth testing, <code>test_smooth = 0.95</code>). Never tune on Test.</td>
+            </tr>
+            <tr class="row-total">
+              <td>Total</td>
+              <td class="mono">13 areas (20 room scenes, 7 plants)</td>
+              <td class="num">612.7 M</td>
+              <td class="num">100.0%</td>
+              <td>Complete semantic benchmark split.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <details class="data-disclosure">
+        <summary>Full 13-Area × 12-Class Point Count Inventory (Paper Table 6)</summary>
+        <div class="data-table-wrapper">
+          <table class="data-table" aria-label="Point counts per area and class in thousands, totals in millions">
+            <thead>
               <tr>
-                <td style="padding:0.5rem 0;color:var(--text-muted)">Scale vs. closest MEP</td>
-                <td style="padding:0.5rem 0;text-align:right;font-family:JetBrains Mono,monospace;color:var(--accent)">6.6× larger</td>
+                <th>Area (Type)</th>
+                <th>Split</th>
+                <th class="num">Dct</th>
+                <th class="num">Elb</th>
+                <th class="num">Flg</th>
+                <th class="num">Ibm</th>
+                <th class="num">Pipe</th>
+                <th class="num">Pmp</th>
+                <th class="num">Rbm</th>
+                <th class="num">Rdr</th>
+                <th class="num">Str</th>
+                <th class="num">Tank</th>
+                <th class="num">Tee</th>
+                <th class="num">Val</th>
+                <th class="num">Total</th>
               </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 (Chiller)</td><td><span class="split-label split-train">Train</span></td><td class="num">5,311</td><td class="num">2,770</td><td class="num">5,150</td><td class="num">360</td><td class="num">22,800</td><td class="num">1,478</td><td class="num">5,821</td><td class="num">29</td><td class="num">595</td><td class="num">0</td><td class="num">1,252</td><td class="num">1,389</td><td class="num">47.0 M</td></tr>
+              <tr><td>2 (Service Gallery)</td><td><span class="split-label split-train">Train</span></td><td class="num">29,443</td><td class="num">1,432</td><td class="num">142</td><td class="num">185</td><td class="num">18,740</td><td class="num">878</td><td class="num">25,016</td><td class="num">3</td><td class="num">0</td><td class="num">0</td><td class="num">2,011</td><td class="num">1,743</td><td class="num">79.6 M</td></tr>
+              <tr><td>3 (Tank Area)</td><td><span class="split-label split-train">Train</span></td><td class="num">0</td><td class="num">592</td><td class="num">558</td><td class="num">0</td><td class="num">9,738</td><td class="num">0</td><td class="num">13,340</td><td class="num">27</td><td class="num">0</td><td class="num">37,392</td><td class="num">130</td><td class="num">148</td><td class="num">61.9 M</td></tr>
+              <tr><td>4 (Corridor)</td><td><span class="split-label split-train">Train</span></td><td class="num">24,007</td><td class="num">145</td><td class="num">74</td><td class="num">368</td><td class="num">5,668</td><td class="num">0</td><td class="num">22,232</td><td class="num">0</td><td class="num">0</td><td class="num">240</td><td class="num">47</td><td class="num">0</td><td class="num">52.8 M</td></tr>
+              <tr><td>5 (Ozone Gen.)</td><td><span class="split-label split-train">Train</span></td><td class="num">17,920</td><td class="num">541</td><td class="num">774</td><td class="num">0</td><td class="num">11,609</td><td class="num">0</td><td class="num">17,204</td><td class="num">176</td><td class="num">0</td><td class="num">0</td><td class="num">286</td><td class="num">300</td><td class="num">48.8 M</td></tr>
+              <tr class="row-highlight"><td>6 (PSU / VSPA-1)</td><td><span class="split-label split-test">Test</span></td><td class="num">12,819</td><td class="num">441</td><td class="num">131</td><td class="num">1,907</td><td class="num">6,122</td><td class="num">0</td><td class="num">25,809</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">163</td><td class="num">1</td><td class="num">47.4 M</td></tr>
+              <tr><td>7 (O₂ Comp.)</td><td><span class="split-label split-train">Train</span></td><td class="num">6,775</td><td class="num">372</td><td class="num">385</td><td class="num">2,325</td><td class="num">10,764</td><td class="num">0</td><td class="num">9,836</td><td class="num">0</td><td class="num">53</td><td class="num">0</td><td class="num">97</td><td class="num">217</td><td class="num">30.8 M</td></tr>
+              <tr><td>8 (Instr. &amp; VSPA 2–6)</td><td><span class="split-label split-train">Train</span></td><td class="num">16,824</td><td class="num">1,313</td><td class="num">689</td><td class="num">8,443</td><td class="num">10,957</td><td class="num">159</td><td class="num">26,961</td><td class="num">6</td><td class="num">0</td><td class="num">3,550</td><td class="num">274</td><td class="num">260</td><td class="num">69.4 M</td></tr>
+              <tr><td>9 (OSCG)</td><td><span class="split-label split-val">Train / Val</span></td><td class="num">0</td><td class="num">348</td><td class="num">0</td><td class="num">468</td><td class="num">5,713</td><td class="num">280</td><td class="num">2,488</td><td class="num">0</td><td class="num">41</td><td class="num">5,456</td><td class="num">123</td><td class="num">206</td><td class="num">15.1 M</td></tr>
+              <tr><td>10 (PBF-1)</td><td><span class="split-label split-train">Train</span></td><td class="num">0</td><td class="num">868</td><td class="num">3,369</td><td class="num">11,811</td><td class="num">26,863</td><td class="num">0</td><td class="num">4,038</td><td class="num">338</td><td class="num">0</td><td class="num">0</td><td class="num">1,629</td><td class="num">3,182</td><td class="num">52.1 M</td></tr>
+              <tr><td>11 (PBF-2)</td><td><span class="split-label split-train">Train</span></td><td class="num">3,459</td><td class="num">677</td><td class="num">1,029</td><td class="num">5,167</td><td class="num">7,843</td><td class="num">0</td><td class="num">30,862</td><td class="num">0</td><td class="num">0</td><td class="num">0</td><td class="num">1,017</td><td class="num">160</td><td class="num">50.2 M</td></tr>
+              <tr class="row-highlight"><td>12 (SPH)</td><td><span class="split-label split-test">Test</span></td><td class="num">7,943</td><td class="num">405</td><td class="num">1,824</td><td class="num">3,023</td><td class="num">8,409</td><td class="num">2,455</td><td class="num">9,056</td><td class="num">240</td><td class="num">244</td><td class="num">1,523</td><td class="num">363</td><td class="num">2,027</td><td class="num">37.5 M</td></tr>
+              <tr><td>13 (WRT2)</td><td><span class="split-label split-train">Train</span></td><td class="num">4,785</td><td class="num">139</td><td class="num">1,365</td><td class="num">656</td><td class="num">3,053</td><td class="num">837</td><td class="num">7,041</td><td class="num">257</td><td class="num">0</td><td class="num">0</td><td class="num">536</td><td class="num">1,332</td><td class="num">20.0 M</td></tr>
+              <tr class="row-total"><td>Total (M)</td><td>All 13 areas</td><td class="num">129.3</td><td class="num">10.0</td><td class="num">15.5</td><td class="num">34.7</td><td class="num">148.3</td><td class="num">6.1</td><td class="num">199.7</td><td class="num">1.1</td><td class="num">0.9</td><td class="num">48.2</td><td class="num">7.9</td><td class="num">11.0</td><td class="num">612.7 M</td></tr>
             </tbody>
           </table>
         </div>
-
-        <div class="card">
-          <div class="font-mono" style="font-size:0.72rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--accent);margin-bottom:0.75rem">Acquisition</div>
-          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7">
-            Captured using a <strong style="color:var(--text-primary)">Leica BLK360</strong> terrestrial laser scanner in operational water treatment facilities in Hong Kong. Each room was scanned from multiple stations (2–8 per room) to minimise occlusion. Raw scans were registered using Leica Cyclone, then merged and manually annotated in CloudCompare.
-          </p>
-        </div>
-      </div>
+        <p style="padding:0.75rem 1.1rem;font-size:0.78rem;color:var(--text-muted);border-top:1px solid var(--border-faint)">
+          Inner class counts are reported in thousands (K); rightmost column and bottom row are in millions (M). Note: Paper Table 6 prints the rounded Elbow column total as 10.1M (exact column sum is 10,043K = 10.04M).
+        </p>
+      </details>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── Scene Gallery ─────────────────────────────── -->
-<section class="section reveal" style="padding-top:0" id="scenes">
-  <div class="container">
-    <span class="section-label">Scene Gallery</span>
-    <h2 class="section-title">Representative Scenes</h2>
-    <p class="section-subtitle">Industrial3D covers 20 rooms across 13 areas. Select an image to enlarge it or <a class="inline-link" href="index.html#data-move">rotate the two training scenes</a>.</p>
+  <!-- ── Access & Formats ───────────────────────────────────── -->
+  <section class="section section--band" id="download">
+    <div class="container">
+      <span class="section-label">Access &amp; Formats</span>
+      <h2 class="section-title">Dataset Access &amp; File Specification</h2>
 
-    <div class="figure-block" style="margin-bottom:1.5rem" data-zoom="image"
-         data-full="assets/scene_gallery_v1.png"
-         data-caption="Five rooms shown in RGB (top) and with ground-truth class labels (bottom).">
-      <picture>
-        <source srcset="assets/scene_gallery_v1.webp" type="image/webp">
-        <img
-          src="assets/scene_gallery_v1.png"
-          alt="RGB and labeled scans of the service gallery, SPH pump room, 93m PSU room, 93m tank area and 99.2m ozone room"
-          loading="lazy"
-          width="2000"
-          height="658"
-        >
-      </picture>
-      <span class="zoom-hint">⤢ Click to enlarge</span>
-      <p class="figure-caption">Five rooms shown in RGB (top) and with ground-truth class labels (bottom).</p>
-    </div>
-
-    <div class="video-grid">
-
-      <div class="video-card">
-        <div class="video-wrapper" data-zoom="image"
-             data-caption="Area 2 — Service Gallery (train). Largest scene at 79.6M points with the highest MEP density.">
-          <span class="video-tag train">TRAIN</span>
-          <img src="assets/posters/Area_2_service_gallery_gt.webp" width="960" height="540" loading="lazy" alt="Service gallery with long runs of ducts and pipes">
-          <span class="zoom-hint">⤢ Enlarge</span>
-        </div>
-        <div class="video-meta">
-          <div class="video-title">Area 2 — Service Gallery</div>
-          <div class="video-desc">Largest scene at 79.6M points. Highest MEP density with dense pipe networks, cable trays, and structural steelwork.</div>
-        </div>
+      <div class="status-banner" style="max-width:740px">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>
+          <strong>Under Review.</strong> Full 12-class annotated point clouds (<code>.txt</code> / <code>.ply</code>), split manifests, and benchmark code will be released upon journal acceptance. Preview renders are accessible today, and researchers can already access the public 5-class predecessor <strong>PSNet5</strong> via <a href="https://github.com/PointCloudYC/ResPointNet2" class="inline-link" target="_blank" rel="noopener noreferrer">PointCloudYC/ResPointNet2</a> (<em>AutoCon</em> 2021; 200+ citations).
+        </span>
       </div>
 
-      <div class="video-card">
-        <div class="video-wrapper" data-zoom="image"
-             data-caption="Area 12 — SPH Pump Room (test). Compact equipment room with pump arrays, valves, and dense pipe connections.">
-          <span class="video-tag test">TEST</span>
-          <img src="assets/posters/Area_12_SPHRoom_1_gt.webp" width="960" height="540" loading="lazy" alt="SPH pump room with valves and pipe connections">
-          <span class="zoom-hint">⤢ Enlarge</span>
+      <div class="download-grid">
+        <div class="download-card">
+          <span class="download-tag">Preprint</span>
+          <div class="download-title">Paper (arXiv:2603.28660)</div>
+          <div class="download-desc">Dataset collection, 754-hour annotation protocol, 9-method benchmark, and failure analysis.</div>
+          <a href="https://arxiv.org/abs/2603.28660" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">Read on arXiv</a>
         </div>
-        <div class="video-meta">
-          <div class="video-title">Area 12 — SPH Pump Room</div>
-          <div class="video-desc">Primary test scene. Compact equipment room with pump arrays, valves, and dense pipe connections — representative of test-set difficulty.</div>
+
+        <div class="download-card">
+          <span class="download-tag">Code &amp; Overview</span>
+          <div class="download-title">GitHub Repository</div>
+          <div class="download-desc">Preview materials and documentation now; PyTorch training configs and weights upon journal acceptance.</div>
+          <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">PointCloudYC/Industrial3D</a>
+        </div>
+
+        <div class="download-card">
+          <span class="download-tag">Media Preview</span>
+          <div class="download-title">Google Drive Preview</div>
+          <div class="download-desc">High-resolution RGB and labeled orbit videos plus room renders for four representative areas.</div>
+          <a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Open preview folder</a>
+        </div>
+
+        <div class="download-card">
+          <span class="download-tag">Full Release</span>
+          <div class="download-title">Complete Benchmark Data</div>
+          <div class="download-desc">612.7M points across all 20 room scenes in XYZRGB + integer semantic label format.</div>
+          <span class="download-status">Releases upon journal acceptance</span>
         </div>
       </div>
 
-      <div class="video-card">
-        <div class="video-wrapper" data-zoom="image"
-             data-caption="Area 6-1 — 93m PSU Room (test). Large pump sets and parallel pipe runs.">
-          <span class="video-tag test">TEST</span>
-          <img src="assets/posters/Area_6_OGB_93m_Psu_Rm_gt.webp" width="960" height="540" loading="lazy" alt="93m PSU room with parallel pipes and pump sets">
-          <span class="zoom-hint">⤢ Enlarge</span>
-        </div>
-        <div class="video-meta">
-          <div class="video-title">Area 6-1 — 93m Psu Room</div>
-          <div class="video-desc">Moderate complexity with large pump sets and parallel pipe runs. Test set area with both head and tail class instances.</div>
-        </div>
-      </div>
-
-      <div class="video-card">
-        <div class="video-wrapper" data-zoom="image"
-             data-caption="Area 3 — 93m Tank Area (train). Facility-scale tanks, pipe bundles, and structural steelwork.">
-          <span class="video-tag train">TRAIN</span>
-          <img src="assets/posters/Area_3_OGB_93m_Tank_Area_1_gt.webp" width="960" height="540" loading="lazy" alt="93m tank area with pipe bundles and steelwork">
-          <span class="zoom-hint">⤢ Enlarge</span>
-        </div>
-        <div class="video-meta">
-          <div class="video-title">Area 3 — 93m Tank Area</div>
-          <div class="video-desc">Large-scale tank structure showing geometric diversity between tanks, pipe bundles, and structural steelwork at facility scale.</div>
+      <div class="card" style="margin-top:1.75rem">
+        <div class="card-kicker">Planned File Formats &amp; Label IDs</div>
+        <div class="grid-2">
+          <div>
+            <p style="font-size:0.88rem;color:var(--text-secondary);line-height:1.65">
+              Each room scene will be distributed in both ASCII <code>.txt</code> and binary <code>.ply</code> formats using 6 input channels plus semantic label:
+            </p>
+            <ul style="margin-top:0.65rem;padding-left:1.25rem;list-style:disc;font-size:0.86rem;color:var(--text-secondary);line-height:1.8">
+              <li><code>.txt</code> — space-delimited rows: <code>X Y Z R G B label</code></li>
+              <li><code>.ply</code> — binary PLY vertices: <code>x y z red green blue label</code></li>
+            </ul>
+          </div>
+          <div>
+            <p style="font-size:0.86rem;color:var(--text-secondary);line-height:1.65">
+              <strong>Class ID mapping (0–11):</strong>
+              <code>0: Duct</code>, <code>1: Elbow</code>, <code>2: Flange</code>, <code>3: IBeam</code>, <code>4: Pipe</code>, <code>5: Pump</code>, <code>6: RBeam</code>, <code>7: Reducer</code>, <code>8: Strainer</code>, <code>9: Tank</code>, <code>10: Tee</code>, <code>11: Valve</code>.
+            </p>
+          </div>
         </div>
       </div>
-
     </div>
+  </section>
 
-    <div class="figure-block" style="margin-top:1.5rem" data-zoom="image"
-         data-full="assets/scene_gallery_more_v1.png"
-         data-caption="Additional scenes showing the diversity of industrial environments across the 13 areas.">
-      <picture>
-        <source srcset="assets/scene_gallery_more_v1.webp" type="image/webp">
-        <img
-          src="assets/scene_gallery_more_v1.png"
-          alt="Additional Industrial3D scenes"
-          loading="lazy"
-          width="1800"
-          height="1599"
-        >
-      </picture>
-      <span class="zoom-hint">⤢ Click to enlarge</span>
-      <p class="figure-caption">Additional scenes from the dataset showing the diversity of industrial environments across the 13 areas.</p>
-    </div>
-  </div>
-</section>
+</main>
 
-<!-- ── Data Splits ────────────────────────────────────────────── -->
-<section class="section reveal" style="padding-top:0" id="splits">
-  <div class="container">
-    <span class="section-label">Data Splits</span>
-    <h2 class="section-title">Train / Validation / Test Protocol</h2>
-    <p class="section-subtitle">Area-based splits following S3DIS convention to prevent data leakage between rooms of the same facility.</p>
-
-    <div class="split-table-wrapper">
-      <table class="split-table">
-        <thead>
-          <tr>
-            <th>Split</th>
-            <th>Areas</th>
-            <th>Points</th>
-            <th>% Total</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="split-label split-train">Train</span></td>
-            <td class="mono">1, 2, 3, 4, 5, 7, 8, 10, 11, 13 <em style="color:var(--text-muted)">(10 areas)</em></td>
-            <td class="mono">527.8 M</td>
-            <td class="mono">86.1%</td>
-            <td>Primary training set. Includes the largest area (Area 2, 79.6M pts).</td>
-          </tr>
-          <tr>
-            <td><span class="split-label split-val">Val</span></td>
-            <td class="mono">9 (OSCG) <em style="color:var(--text-muted)">(1 area)</em></td>
-            <td class="mono">15.1 M</td>
-            <td class="mono">2.5%</td>
-            <td>Validation area used for hyperparameter tuning.</td>
-          </tr>
-          <tr>
-            <td><span class="split-label split-test">Test</span></td>
-            <td class="mono">6 (93m Psu/VSPA-1) + 12 (SPH) <em style="color:var(--text-muted)">(2 areas)</em></td>
-            <td class="mono">84.9 M</td>
-            <td class="mono">13.9%</td>
-            <td>Held-out test set. Evaluated via vote-based smooth testing (test_smooth = 0.95).</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <div class="card" style="margin-top:1.25rem;max-width:680px">
-      <h4 style="margin-bottom:0.5rem">Evaluation Metric</h4>
-      <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7">
-        Mean Intersection over Union (mIoU) across all 12 classes. Vote-based evaluation with test_smooth = 0.95 is the standard protocol. Per-class IoU is reported for all 12 classes to expose failure modes on tail classes (Reducer, Strainer, Pump, etc.).
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Download ────────────────────────────────────────────── -->
-<section class="section reveal" style="padding-top:0;padding-bottom:5rem" id="download">
-  <div class="container">
-    <span class="section-label">Download</span>
-    <h2 class="section-title">Access the Dataset</h2>
-
-    <div class="status-banner" style="max-width:680px">
-      <span class="status-banner-icon">⚠</span>
-      <span>
-        <strong>Under Review.</strong> Full dataset (points, labels, splits) and benchmark code will be released upon journal paper acceptance.
-        Preview materials (videos, figures) are available now via GitHub and Google Drive.
-      </span>
-    </div>
-
-    <div class="download-grid">
-      <div class="download-card">
-        <div class="download-icon">📄</div>
-        <div class="download-title">Paper (arXiv)</div>
-        <div class="download-desc">Read the full paper including dataset construction protocol, annotation methodology, benchmark results, and analysis.</div>
-        <a href="https://arxiv.org/abs/2603.28660" class="btn btn-primary btn-sm" target="_blank" rel="noopener noreferrer">arXiv:2603.28660 →</a>
-      </div>
-
-      <div class="download-card">
-        <div class="download-icon">⎘</div>
-        <div class="download-title">GitHub Repository</div>
-        <div class="download-desc">Preview figures and videos. Full benchmark code, training configs, and pre-trained models will be released upon journal acceptance.</div>
-        <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">github.com/PointCloudYC/Industrial3D →</a>
-      </div>
-
-      <div class="download-card">
-        <div class="download-icon">🗂</div>
-        <div class="download-title">Preview Materials</div>
-        <div class="download-desc">RGB + ground-truth videos and renders for 4 representative rooms. Available on Google Drive now.</div>
-        <a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">Google Drive →</a>
-      </div>
-
-      <div class="download-card">
-        <div class="download-icon">📦</div>
-        <div class="download-title">Full Dataset</div>
-        <div class="download-desc">20 room scenes, 612.7M labeled points in .txt + .ply format (XYZRGB + class labels). Released upon journal acceptance.</div>
-        <span class="btn btn-outline btn-sm" style="opacity:0.5;cursor:not-allowed">Coming Soon</span>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:2rem;max-width:680px">
-      <h4 style="margin-bottom:0.75rem">Data Formats</h4>
-      <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7;margin-bottom:0.75rem">
-        The dataset will be provided in two formats:
-      </p>
-      <ul style="font-size:0.875rem;color:var(--text-secondary);list-style:disc;padding-left:1.25rem;line-height:1.9">
-        <li><code>.txt</code> — space-delimited: <code>X Y Z R G B label</code> per point</li>
-        <li><code>.ply</code> — binary PLY with vertex attributes: <code>x y z red green blue label</code></li>
-      </ul>
-      <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7;margin-top:0.75rem">
-        Labels are integer class IDs (0–11) matching the order: Duct, Elbow, Flange, IBeam, Pipe, Pump, RBeam, Reducer, Strainer, Tank, Tee, Valve.
-      </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Footer ──────────────────────────────────────────────── -->
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand-link" style="margin-bottom:0.75rem">
-          <span class="brand-icon">⬡</span>
-          <span class="brand-name">Industrial3D</span>
+        <a href="index.html" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+            <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+            <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+            <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+            <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+            <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+            <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+            <circle cx="16" cy="29" r="2" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
         </a>
         <p class="footer-desc">
-          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
+          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 operational facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
         </p>
       </div>
       <div>
@@ -527,7 +824,7 @@
           <li><a href="index.html"     class="footer-link">Home</a></li>
           <li><a href="dataset.html"   class="footer-link">Dataset &amp; Download</a></li>
           <li><a href="benchmark.html" class="footer-link">Benchmark</a></li>
-          <li><a href="submit.html"    class="footer-link">Submit Results</a></li>
+          <li><a href="submit.html"    class="footer-link">Submit &amp; Cite</a></li>
         </ul>
       </div>
       <div>
@@ -535,15 +832,15 @@
         <ul class="footer-links">
           <li><a href="https://arxiv.org/abs/2603.28660" class="footer-link" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a></li>
           <li><a href="https://github.com/PointCloudYC/Industrial3D" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive (Preview)</a></li>
           <li><a href="submit.html#cite" class="footer-link">Cite</a></li>
-          <li><a href="https://pointcloudyc.github.io" class="footer-link">← Author Homepage</a></li>
+          <li><a href="https://pointcloudyc.github.io" class="footer-link">Chao Yin (Homepage)</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 Industrial3D Authors. Dataset under review — preview materials available.</p>
-      <span class="footer-badge">GPL v3</span>
+      <p class="footer-copy">© 2026–2027 Industrial3D Authors. Dataset under review — preview materials available.</p>
+      <span class="footer-badge">GPL-3.0</span>
     </div>
   </div>
 </footer>

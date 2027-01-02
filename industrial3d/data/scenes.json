@@ -1,0 +1,360 @@
+{
+  "classes": {
+    "duct": {
+      "label": "Ducts",
+      "swatch": "#0000f1"
+    },
+    "tank": {
+      "label": "Tanks",
+      "swatch": "#f5bb00"
+    },
+    "beam": {
+      "label": "Rectangular beams",
+      "swatch": "#d6ec11"
+    },
+    "pipe": {
+      "label": "Pipes",
+      "swatch": "#74ef09"
+    },
+    "ibeam": {
+      "label": "I-beams",
+      "swatch": "#2fe173"
+    },
+    "flange": {
+      "label": "Flanges",
+      "swatch": "#02bfad"
+    },
+    "elbow": {
+      "label": "Elbows",
+      "swatch": "#018bd3"
+    },
+    "valve": {
+      "label": "Valves",
+      "swatch": "#ec0a08"
+    }
+  },
+  "rooms": [
+    {
+      "id": "gallery",
+      "name": "Service Gallery",
+      "area": 2,
+      "areaLabel": "Area 2",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 79592442,
+      "maxDim": 81.04,
+      "initialFrame": 17,
+      "highlights": [
+        "duct",
+        "beam",
+        "pipe"
+      ]
+    },
+    {
+      "id": "tank",
+      "name": "93m Tank Area",
+      "area": 3,
+      "areaLabel": "Area 3",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 61924311,
+      "maxDim": 30.84,
+      "initialFrame": 6,
+      "highlights": [
+        "tank",
+        "beam",
+        "pipe"
+      ]
+    },
+    {
+      "id": "sph",
+      "name": "SPH Pump Room",
+      "area": 12,
+      "areaLabel": "Area 12",
+      "split": "test",
+      "splitBadge": "Test",
+      "points": 37511545,
+      "maxDim": 44.09,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "pipe",
+        "duct",
+        "ibeam",
+        "tank"
+      ]
+    },
+    {
+      "id": "psu",
+      "name": "93m PSU Room",
+      "area": 6,
+      "areaLabel": "Area 6",
+      "split": "test",
+      "splitBadge": "Test",
+      "points": 31186197,
+      "maxDim": 35.71,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe"
+      ]
+    },
+    {
+      "id": "vspa1",
+      "name": "99.2m VSPA-1",
+      "area": 6,
+      "areaLabel": "Area 6",
+      "split": "test",
+      "splitBadge": "Test",
+      "points": 16205776,
+      "maxDim": 21.54,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "chiller",
+      "name": "Chiller Room",
+      "area": 1,
+      "areaLabel": "Area 1",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 46956591,
+      "maxDim": 43.71,
+      "initialFrame": 0,
+      "scanNote": "Authentic BLK360 RGB captures dim plant lighting and dark metallic shadows; use Split or Class labels for fine fittings.",
+      "highlights": [
+        "pipe",
+        "beam",
+        "duct",
+        "flange"
+      ]
+    },
+    {
+      "id": "corridor",
+      "name": "99.2m Corridor",
+      "area": 4,
+      "areaLabel": "Area 4",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 52781122,
+      "maxDim": 84.26,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "pipe",
+        "duct"
+      ]
+    },
+    {
+      "id": "ozone",
+      "name": "99.2m Ozone Gen.",
+      "area": 5,
+      "areaLabel": "Area 5",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 48810137,
+      "maxDim": 32.46,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe"
+      ]
+    },
+    {
+      "id": "o2-rm1",
+      "name": "O2 Compressor Rm 1",
+      "area": 7,
+      "areaLabel": "Area 7",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 14372955,
+      "maxDim": 43.43,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "pipe",
+        "duct",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "o2-rm2",
+      "name": "O2 Compressor Rm 2",
+      "area": 7,
+      "areaLabel": "Area 7",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 16452891,
+      "maxDim": 43.95,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "pipe",
+        "duct",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "instrument",
+      "name": "Instrument Room",
+      "area": 8,
+      "areaLabel": "Area 8",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 6759048,
+      "maxDim": 26.05,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe",
+        "tank"
+      ]
+    },
+    {
+      "id": "vspa2",
+      "name": "99.2m VSPA-2",
+      "area": 8,
+      "areaLabel": "Area 8",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 13387068,
+      "maxDim": 17.64,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "vspa3",
+      "name": "99.2m VSPA-3",
+      "area": 8,
+      "areaLabel": "Area 8",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 12920353,
+      "maxDim": 20.06,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "vspa4",
+      "name": "99.2m VSPA-4",
+      "area": 8,
+      "areaLabel": "Area 8",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 12447205,
+      "maxDim": 20.92,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "vspa5",
+      "name": "99.2m VSPA-5",
+      "area": 8,
+      "areaLabel": "Area 8",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 11710513,
+      "maxDim": 18.07,
+      "initialFrame": 0,
+      "highlights": [
+        "beam",
+        "duct",
+        "pipe",
+        "tank",
+        "ibeam"
+      ]
+    },
+    {
+      "id": "vspa6",
+      "name": "99.2m VSPA-6",
+      "area": 8,
+      "areaLabel": "Area 8",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 12212402,
+      "maxDim": 18.92,
+      "initialFrame": 0,
+      "highlights": [
+        "pipe",
+        "duct",
+        "beam",
+        "ibeam",
+        "tank"
+      ]
+    },
+    {
+      "id": "pbf1",
+      "name": "PBF2-1 Room",
+      "area": 10,
+      "areaLabel": "Area 10",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 52097813,
+      "maxDim": 62.36,
+      "initialFrame": 0,
+      "highlights": [
+        "pipe",
+        "ibeam",
+        "beam"
+      ]
+    },
+    {
+      "id": "pbf2",
+      "name": "PBF2-2 Room",
+      "area": 11,
+      "areaLabel": "Area 11",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 50214572,
+      "maxDim": 72.9,
+      "initialFrame": 0,
+      "scanNote": "Authentic BLK360 RGB reflects industrial lighting color cast; switch to Split or Class labels to isolate beams and piping.",
+      "highlights": [
+        "beam",
+        "pipe"
+      ]
+    },
+    {
+      "id": "wrt2",
+      "name": "WRT2 Room",
+      "area": 13,
+      "areaLabel": "Area 13",
+      "split": "train",
+      "splitBadge": "Train",
+      "points": 19999347,
+      "maxDim": 20.01,
+      "initialFrame": 18,
+      "scanNote": "Authentic BLK360 RGB scan shows real under-beam shadows and low metallic contrast; switch to Split or Class labels to inspect occluded pipes and valves.",
+      "highlights": [
+        "beam",
+        "pipe",
+        "duct",
+        "flange",
+        "valve"
+      ]
+    }
+  ]
+}

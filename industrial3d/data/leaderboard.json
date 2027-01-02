@@ -1,6 +1,24 @@
 {
-  "classes": ["Duct","Elbow","Flange","IBeam","Pipe","Pump","RBeam","Reducer","Strainer","Tank","Tee","Valve"],
-  "last_updated": "2026-06-17",
+  "classes": [
+    "Duct",
+    "Elbow",
+    "Flange",
+    "IBeam",
+    "Pipe",
+    "Pump",
+    "RBeam",
+    "Reducer",
+    "Strainer",
+    "Tank",
+    "Tee",
+    "Valve"
+  ],
+  "tiers": {
+    "head": ["RBeam", "Pipe", "Duct"],
+    "common": ["Tank", "IBeam"],
+    "tail": ["Flange", "Valve", "Elbow", "Tee", "Pump", "Reducer", "Strainer"]
+  },
+  "last_updated": "2027-01-01",
   "entries": [
     {
       "id": 1,
@@ -9,13 +27,26 @@
       "labels": "100%",
       "miou": 55.74,
       "oa": null,
-      "year": 2026,
-      "paper_url": "https://arxiv.org/abs/2603.28660",
+      "year": 2027,
+      "paper_url": "https://doi.org/10.1016/j.aei.2026.105394",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": "Long-tail loss with class-balanced sampling"
+      "per_class": {
+        "Duct": 91.08,
+        "Elbow": 43.23,
+        "Flange": 47.85,
+        "IBeam": 98.51,
+        "Pipe": 78.32,
+        "Pump": 44.37,
+        "RBeam": 95.02,
+        "Reducer": 21.12,
+        "Strainer": 0.00,
+        "Tank": 98.76,
+        "Tee": 3.24,
+        "Valve": 47.32
+      },
+      "notes": "ResPointNet++ with boundary-aware spatial context and class-balanced loss"
     },
     {
       "id": 2,
@@ -25,12 +56,25 @@
       "miou": 53.65,
       "oa": null,
       "year": 2019,
-      "paper_url": null,
+      "paper_url": "https://arxiv.org/abs/1904.08889",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": null
+      "per_class": {
+        "Duct": 91.35,
+        "Elbow": 45.44,
+        "Flange": 50.95,
+        "IBeam": 98.35,
+        "Pipe": 75.96,
+        "Pump": 42.60,
+        "RBeam": 95.04,
+        "Reducer": 0.00,
+        "Strainer": 0.00,
+        "Tank": 97.72,
+        "Tee": 7.72,
+        "Valve": 38.69
+      },
+      "notes": "Kernel point convolution"
     },
     {
       "id": 3,
@@ -39,13 +83,26 @@
       "labels": "100%",
       "miou": 53.18,
       "oa": null,
-      "year": 2021,
-      "paper_url": null,
+      "year": 2020,
+      "paper_url": "https://arxiv.org/abs/2007.01294",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": null
+      "per_class": {
+        "Duct": 90.25,
+        "Elbow": 32.93,
+        "Flange": 42.88,
+        "IBeam": 98.93,
+        "Pipe": 76.35,
+        "Pump": 31.27,
+        "RBeam": 94.18,
+        "Reducer": 34.48,
+        "Strainer": 0.00,
+        "Tank": 95.59,
+        "Tee": 9.17,
+        "Valve": 32.14
+      },
+      "notes": "Position-aware pooling; highest Reducer IoU (34.48%)"
     },
     {
       "id": 4,
@@ -59,8 +116,21 @@
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": null
+      "per_class": {
+        "Duct": 90.73,
+        "Elbow": 40.77,
+        "Flange": 45.23,
+        "IBeam": 98.66,
+        "Pipe": 76.33,
+        "Pump": 43.08,
+        "RBeam": 94.79,
+        "Reducer": 0.00,
+        "Strainer": 0.00,
+        "Tank": 98.99,
+        "Tee": 3.10,
+        "Valve": 38.06
+      },
+      "notes": "Residual PointNet++ baseline"
     },
     {
       "id": 5,
@@ -70,12 +140,25 @@
       "miou": 41.90,
       "oa": null,
       "year": 2024,
-      "paper_url": null,
+      "paper_url": "https://arxiv.org/abs/2312.10035",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": "Point Transformer V3; strong on S3DIS but weaker on industrial domain"
+      "per_class": {
+        "Duct": 97.39,
+        "Elbow": 55.40,
+        "Flange": 33.35,
+        "IBeam": 99.71,
+        "Pipe": 91.80,
+        "Pump": 0.00,
+        "RBeam": 98.53,
+        "Reducer": 0.00,
+        "Strainer": 0.00,
+        "Tank": 0.00,
+        "Tee": 26.61,
+        "Valve": 0.00
+      },
+      "notes": "Highest Head mIoU (95.91%) but 0% on 5 rare/non-planar classes"
     },
     {
       "id": 6,
@@ -85,7 +168,7 @@
       "miou": 39.83,
       "oa": 85.47,
       "year": 2020,
-      "paper_url": null,
+      "paper_url": "https://arxiv.org/abs/1911.11236",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
@@ -103,7 +186,7 @@
         "Tee": 3.03,
         "Valve": 35.36
       },
-      "notes": "Vote-based evaluation"
+      "notes": "Vote-based evaluation (test_smooth = 0.95)"
     },
     {
       "id": 7,
@@ -113,7 +196,7 @@
       "miou": 44.29,
       "oa": 88.78,
       "year": 2022,
-      "paper_url": null,
+      "paper_url": "https://arxiv.org/abs/2104.04891",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
@@ -131,7 +214,7 @@
         "Tee": 1.83,
         "Valve": 31.46
       },
-      "notes": "Semantic Query Network; vote-based evaluation"
+      "notes": "RandLA-Net backbone, vote-based; exceeds 100% RandLA-Net"
     },
     {
       "id": 8,
@@ -141,7 +224,7 @@
       "miou": 33.16,
       "oa": 82.31,
       "year": 2022,
-      "paper_url": null,
+      "paper_url": "https://arxiv.org/abs/2104.04891",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
@@ -159,7 +242,7 @@
         "Tee": 0.00,
         "Valve": 6.70
       },
-      "notes": "Semantic Query Network; vote-based evaluation"
+      "notes": "RandLA-Net backbone, vote-based evaluation"
     },
     {
       "id": 9,
@@ -167,14 +250,27 @@
       "paradigm": "Unsupervised",
       "labels": "0%",
       "miou": 11.73,
-      "oa": null,
+      "oa": 41.81,
       "year": 2023,
-      "paper_url": null,
+      "paper_url": "https://arxiv.org/abs/2305.16404",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": "Via Hungarian matching; geometric shortcut problem observed"
+      "per_class": {
+        "Duct": 16.37,
+        "Elbow": 6.66,
+        "Flange": 6.18,
+        "IBeam": 17.56,
+        "Pipe": 55.02,
+        "Pump": 0.00,
+        "RBeam": 39.00,
+        "Reducer": 0.00,
+        "Strainer": 0.00,
+        "Tank": 0.00,
+        "Tee": 0.00,
+        "Valve": 0.00
+      },
+      "notes": "Post-hoc Hungarian matching (upper bound); geometric shortcut collapse"
     },
     {
       "id": 10,
@@ -183,13 +279,26 @@
       "labels": "0% (zero-shot)",
       "miou": 21.08,
       "oa": null,
-      "year": 2024,
-      "paper_url": null,
+      "year": 2025,
+      "paper_url": "https://arxiv.org/abs/2406.17741",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": "Oracle mask matching; upper bound for zero-shot foundation model"
+      "per_class": {
+        "Duct": 37.32,
+        "Elbow": 12.60,
+        "Flange": 9.06,
+        "IBeam": 27.28,
+        "Pipe": 45.66,
+        "Pump": 15.21,
+        "RBeam": 52.73,
+        "Reducer": 0.84,
+        "Strainer": 3.04,
+        "Tank": 32.68,
+        "Tee": 15.65,
+        "Valve": 0.88
+      },
+      "notes": "GT-guided iterative prompts (T=5); zero-shot upper bound"
     },
     {
       "id": 11,
@@ -198,13 +307,26 @@
       "labels": "0% (zero-shot)",
       "miou": 15.79,
       "oa": null,
-      "year": 2024,
-      "paper_url": null,
+      "year": 2025,
+      "paper_url": "https://arxiv.org/abs/2406.17741",
       "code_url": "https://github.com/PointCloudYC/Industrial3D",
       "submitter": "Authors",
       "verified": true,
-      "per_class": null,
-      "notes": "39.95 pp gap vs. best supervised (55.74%) quantifies industrial domain transfer challenge"
+      "per_class": {
+        "Duct": 37.94,
+        "Elbow": 8.46,
+        "Flange": 6.36,
+        "IBeam": 25.86,
+        "Pipe": 26.86,
+        "Pump": 4.08,
+        "RBeam": 41.83,
+        "Reducer": 0.52,
+        "Strainer": 8.80,
+        "Tank": 21.16,
+        "Tee": 5.48,
+        "Valve": 2.13
+      },
+      "notes": "5 pos/neg prompts per class; 39.95 pp gap vs. Boundary-CB"
     }
   ]
 }

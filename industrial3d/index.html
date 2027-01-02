@@ -1,18 +1,19 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#07091a">
-  <title>Industrial3D — LiDAR Dataset & Benchmark</title>
+  <meta name="theme-color" content="#f7f9fc">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Industrial3D — Water-Treatment TLS Dataset &amp; Benchmark</title>
   <link rel="canonical" href="https://pointcloudyc.github.io/industrial3d/">
-  <meta name="description" content="Industrial3D: A water-treatment TLS point cloud dataset and cross-paradigm benchmark. 612.7M labeled points, 12 classes, 7 water treatment facilities. Preview materials available; full release upon journal acceptance.">
+  <meta name="description" content="Industrial3D: 612.7M expert-labeled terrestrial LiDAR points across 12 MEP classes, 20 rooms, 13 areas, and 7 water treatment facilities, with a 9-method cross-paradigm benchmark.">
   <meta name="tdm-reservation" content="1">
   <meta name="tdm-policy" content="https://pointcloudyc.github.io/LICENSE">
-  <meta property="og:title" content="Industrial3D — LiDAR Point Cloud Dataset & Cross-Paradigm Benchmark">
-  <meta property="og:description" content="612.7M expert-labeled points from 7 water treatment facilities. 12 semantic classes. Cross-paradigm benchmark across fully-supervised, weakly-supervised, unsupervised, and foundation-model settings.">
+  <meta property="og:title" content="Industrial3D — Water-Treatment TLS Point Cloud Dataset &amp; Benchmark">
+  <meta property="og:description" content="612.7M expert-labeled TLS points across 12 semantic classes and 7 operational water treatment facilities. Cross-paradigm benchmark across 4 learning settings.">
   <meta property="og:url" content="https://pointcloudyc.github.io/industrial3d/">
   <meta property="og:image" content="https://pointcloudyc.github.io/industrial3d/assets/graphical_abstract_v6.png">
   <meta property="og:type" content="website">
@@ -63,444 +64,478 @@
     ]
   }
   </script>
-  <link rel="stylesheet" href="css/style.css?v=3">
+  <link rel="stylesheet" href="css/style.css?v=8">
   <link rel="stylesheet" href="css/scenes.css?v=3">
-  <script src="js/nav.js" defer></script>
-  <script src="js/media.js?v=2" defer></script>
-  <script src="js/scenes.js?v=5" defer></script>
+  <script src="js/nav.js?v=2" defer></script>
+  <script src="js/media.js?v=3" defer></script>
+  <script src="js/explorer20.js?v=4" defer></script>
+  <script src="js/submit.js?v=3" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
 
-<!-- ===== READING PROGRESS BAR ===== -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
 
-<!-- ===== BACK TO TOP ===== -->
-<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<!-- ===== SECTION DOT-RAIL (desktop only) ===== -->
 <nav class="section-rail" id="section-rail" aria-label="Page sections">
   <a href="#data-move" data-label="Scene explorer" aria-label="Scene explorer"></a>
-  <a href="#overview" data-label="Overview" aria-label="Overview"></a>
-  <a href="#offer" data-label="What We Offer" aria-label="What We Offer"></a>
-  <a href="#crisis" data-label="The Dual Crisis" aria-label="The Dual Crisis"></a>
-  <a href="#results" data-label="Best Results" aria-label="Best Results"></a>
+  <a href="#overview" data-label="Overview &amp; Dual Crisis" aria-label="Overview and Dual Crisis"></a>
+  <a href="#results" data-label="Benchmark Snapshot" aria-label="Benchmark Snapshot"></a>
   <a href="#facilities" data-label="Facilities" aria-label="Facilities"></a>
-  <a href="#authors" data-label="Authors" aria-label="Authors"></a>
+  <a href="#authors" data-label="Authors &amp; Cite" aria-label="Authors and Cite"></a>
 </nav>
 
-<!-- ── Navigation ─────────────────────────────────────────── -->
 <header class="site-header">
-  <nav class="nav-container">
+  <nav class="nav-container" aria-label="Primary">
     <div class="nav-brand">
       <a href="index.html" class="brand-link">
-        <span class="brand-icon">⬡</span>
-        <span class="brand-name">Industrial3D</span>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+          <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+          <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+          <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+          <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+          <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+          <circle cx="16" cy="29" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
       </a>
     </div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html"      class="nav-link" data-page="index.html">Home</a></li>
-      <li><a href="dataset.html"    class="nav-link" data-page="dataset.html">Dataset</a></li>
-      <li><a href="benchmark.html"  class="nav-link" data-page="benchmark.html">Benchmark</a></li>
-      <li><a href="submit.html"     class="nav-link" data-page="submit.html">Submit</a></li>
+      <li><a href="index.html"     class="nav-link" data-page="index.html">Home</a></li>
+      <li><a href="dataset.html"   class="nav-link" data-page="dataset.html">Dataset</a></li>
+      <li><a href="benchmark.html" class="nav-link" data-page="benchmark.html">Benchmark</a></li>
+      <li><a href="submit.html"    class="nav-link" data-page="submit.html">Submit &amp; Cite</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="../index.html" class="btn-github" aria-label="Author Homepage">
+      <a href="../index.html" class="btn-github" aria-label="Chao Yin's Academic Homepage" title="Chao Yin's Academic Homepage">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/></svg>
-        <span>Author Homepage</span>
+        <span>Chao Yin</span>
       </a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon-dark">☽</span>
-        <span class="theme-icon-light">☀</span>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
-      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
         <span>GitHub</span>
       </a>
-      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 </header>
 
-<!-- ── Hero ───────────────────────────────────────────────── -->
-<section class="hero">
-  <div class="hero-inner">
-    <div class="hero-content">
-      <div class="status-banner" style="max-width:fit-content">
-        <span class="status-banner-icon">⚠</span>
-        <span>Under Review — Preview materials available. Full dataset &amp; code released upon journal acceptance.</span>
+<main id="main-content">
+
+  <!-- ── Hero ───────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="status-pill">
+          <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+          <span>Under review — Preview materials public; full dataset and code released upon journal acceptance.</span>
+        </div>
+
+        <span class="hero-eyebrow">TLS Point Clouds · Industrial MEP · Cross-Paradigm Benchmark</span>
+
+        <h1 class="hero-title">Industrial3D</h1>
+
+        <p class="hero-subtitle">
+          A water-treatment terrestrial LiDAR dataset and cross-paradigm benchmark for industrial mechanical, electrical, and plumbing (MEP) scene understanding.
+        </p>
+
+        <p class="hero-byline"><a href="../index.html" class="author-lead">Chao Yin</a> (1st Author) et al. · <a href="#authors" class="inline-link">Authors &amp; Citation</a></p>
+
+        <div class="hero-buttons">
+          <a href="#data-move" class="btn btn-primary">Explore scenes</a>
+          <a href="https://arxiv.org/abs/2603.28660" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a>
+          <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Preview (GitHub)</a>
+          <a href="benchmark.html" class="btn btn-outline">Leaderboard</a>
+        </div>
       </div>
 
-      <span class="hero-eyebrow">TLS · MEP · Industrial Infrastructure</span>
-
-      <h1 class="hero-title animate-in delay-1">Industrial3D</h1>
-
-      <p class="hero-subtitle animate-in delay-2">
-        A Water-Treatment TLS Point Cloud Dataset and Cross-Paradigm Benchmark for MEP Scene Understanding
-      </p>
-
-      <div class="hero-buttons animate-in delay-3">
-        <a href="#data-move" class="btn btn-primary">Explore scenes ↓</a>
-        <a href="https://arxiv.org/abs/2603.28660" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Paper</a>
-        <a href="https://github.com/PointCloudYC/Industrial3D" class="btn btn-outline" target="_blank" rel="noopener noreferrer">Preview</a>
-        <a href="dataset.html#download" class="btn btn-outline">Download</a>
-        <a href="benchmark.html" class="btn btn-outline">Leaderboard</a>
+      <div class="hero-image-wrapper" data-zoom="image"
+           data-full="assets/graphical_abstract_v6.png"
+           data-caption="Industrial3D graphical abstract summarizing data acquisition, 12-class annotation, and 4-paradigm benchmark performance.">
+        <picture>
+          <source srcset="assets/graphical_abstract_v6.webp" type="image/webp">
+          <img
+            src="assets/graphical_abstract_v6.png"
+            alt="Industrial3D graphical abstract: 2B raw scans, 612.7M labeled points across 12 MEP classes, and benchmark results across 4 paradigms"
+            width="1600"
+            height="1221"
+            fetchpriority="high"
+          >
+        </picture>
+        <span class="zoom-hint">Click to enlarge</span>
       </div>
     </div>
+  </section>
 
-    <div class="hero-image-wrapper animate-in delay-2" data-zoom="image"
-         data-full="assets/graphical_abstract_v6.png"
-         data-caption="Industrial3D graphical abstract — dataset overview and cross-paradigm benchmark framework.">
-      <picture>
-        <source srcset="assets/graphical_abstract_v6.webp" type="image/webp">
-        <img
-          src="assets/graphical_abstract_v6.png"
-          alt="Industrial3D graphical abstract: dataset overview and benchmark framework"
-          width="1600"
-          height="1221"
-          fetchpriority="high"
-        >
-      </picture>
-      <span class="zoom-hint">⤢ Click to enlarge</span>
+  <!-- ── Key Metrics Strip ──────────────────────────────────── -->
+  <div class="stats-strip" aria-label="Dataset summary metrics">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-value">612.7M</span>
+        <span class="stat-label">Labeled points</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">12</span>
+        <span class="stat-label">Semantic classes</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">20 / 13</span>
+        <span class="stat-label">Rooms / areas</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">7</span>
+        <span class="stat-label">Water plants</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">6 mm</span>
+        <span class="stat-label">Spacing @ 10 m</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">754 h</span>
+        <span class="stat-label">Expert labeling</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value">215:1</span>
+        <span class="stat-label">Head-to-tail</span>
+      </div>
     </div>
   </div>
-</section>
 
-<!-- ── Stats Strip ────────────────────────────────────────── -->
-<div class="stats-strip">
-  <div class="stats-grid">
-    <div class="stat-item">
-      <span class="stat-value">612.7M</span>
-      <span class="stat-label">Labeled Points</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">12</span>
-      <span class="stat-label">Semantic Classes</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">13</span>
-      <span class="stat-label">Dataset Areas</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">7</span>
-      <span class="stat-label">Facilities</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">6mm</span>
-      <span class="stat-label">TLS Resolution</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">754</span>
-      <span class="stat-label">Person-hours</span>
-    </div>
-    <div class="stat-item">
-      <span class="stat-value">215:1</span>
-      <span class="stat-label">Class Imbalance</span>
-    </div>
-  </div>
-</div>
+  <!-- ── Interactive Scene Explorer ─────────────────────────── -->
+  <section class="section" id="data-move" aria-labelledby="explorer-title">
+    <div class="container explorer explorer-20" data-view="split">
+      <div class="explorer-sidebar">
+        <div class="explorer-heading">
+          <span class="section-label">Interactive inspection</span>
+          <h2 class="section-title" id="explorer-title">Interactive Scene Explorer</h2>
+          <p class="explorer-sub">Explore 19 upright rooms across 12 dataset areas (Area 9 OSCG omitted pending Z-up re-render; all 20 rooms appear in the Dataset gallery). Drag to orbit, slide the RGB/label divider, zoom in, or isolate highlighted classes.</p>
+        </div>
 
-<!-- ── Scene explorer ──────────────────────────────────────── -->
-<section class="section reveal" id="data-move" aria-labelledby="explorer-title">
-  <div class="container explorer" data-view="split">
-    <div class="explorer-heading">
-      <span class="section-label">Training set</span>
-      <h2 class="section-title" id="explorer-title">Scene explorer</h2>
-      <div class="scene-choices" role="group" aria-label="Training scene" hidden>
-        <button type="button" data-scene="gallery" aria-pressed="true">Service gallery<small>Area 2 · 79.6M points</small></button>
-        <button type="button" data-scene="tank" aria-pressed="false">Tank area<small>Area 3 · 61.9M points</small></button>
+        <div class="room-filters" role="group" aria-label="Filter rooms by split">
+          <button type="button" class="filter-btn active" data-room-filter="all" aria-pressed="true">All (19)</button>
+          <button type="button" class="filter-btn" data-room-filter="train" aria-pressed="false">Train (16)</button>
+          <button type="button" class="filter-btn" data-room-filter="test" aria-pressed="false">Test (3)</button>
+        </div>
+
+        <div class="scene-list" id="sceneList" role="group" aria-label="Select one of 19 Industrial3D rooms">
+          <button type="button" class="room-item" data-scene="gallery" aria-pressed="true">
+            <span class="room-item-top"><span class="room-item-name">Service Gallery</span><span class="split-label split-train">Train</span></span>
+            <span class="room-item-meta mono">Area 2 · 79.6M pts · 81m</span>
+          </button>
+          <button type="button" class="room-item" data-scene="tank" aria-pressed="false">
+            <span class="room-item-top"><span class="room-item-name">93m Tank Area</span><span class="split-label split-train">Train</span></span>
+            <span class="room-item-meta mono">Area 3 · 61.9M pts · 31m</span>
+          </button>
+        </div>
+
+        <a href="dataset.html#scenes" class="inline-link" style="font-size:0.86rem">Browse room stills &amp; full 13-area inventory</a>
       </div>
-    </div>
 
-    <div class="scene-player">
-      <div class="scene-view">
-        <div class="scene-orbit">
-          <div class="scene-rgb">
-            <img src="../static/img/industrial3d-scan.webp?v=2" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="RGB scan of the Area 2 service gallery.">
+      <div class="explorer-main">
+        <div class="scene-player">
+          <div class="scene-view">
+            <div class="scene-orbit">
+              <div class="scene-rgb">
+                <img src="../static/img/industrial3d-scan.webp?v=2" width="640" height="360" decoding="async" draggable="false" alt="RGB scan of the Area 2 service gallery.">
+              </div>
+              <div class="scene-mask">
+                <div class="scene-labels">
+                  <img src="assets/scenes/gallery-preview.webp" width="640" height="360" decoding="async" draggable="false" alt="Ducts, rectangular beams and pipes labeled in the same view.">
+                </div>
+              </div>
+            </div>
+            <input class="scene-split" type="range" min="0" max="100" value="50" aria-label="RGB share of comparison" hidden>
+            <span class="scene-divider" aria-hidden="true" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
+            </span>
           </div>
-          <div class="scene-mask">
-            <div class="scene-labels">
-              <img src="assets/scenes/gallery-preview.webp" width="640" height="360" loading="lazy" decoding="async" draggable="false" alt="Ducts, rectangular beams and pipes labeled in the same view.">
+          <div class="scene-controls" hidden>
+            <div class="scene-rotation">
+              <button type="button" aria-label="Rotate left" value="-1">←</button>
+              <span role="status">Drag to rotate</span>
+              <button type="button" aria-label="Rotate right" value="1">→</button>
+            </div>
+            <div class="scene-zoom" role="group" aria-label="Scene zoom">
+              <button type="button" aria-label="Zoom out">−</button>
+              <button type="button" class="scene-reset" aria-label="Reset zoom" title="Reset zoom"><span aria-live="polite">1×</span></button>
+              <button type="button" aria-label="Zoom in">+</button>
             </div>
           </div>
         </div>
-        <input class="scene-split" type="range" min="0" max="100" value="50" aria-label="RGB share of comparison" hidden>
-        <span class="scene-divider" aria-hidden="true" hidden>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 7-5 5 5 5m6-10 5 5-5 5"/></svg>
-        </span>
-      </div>
-      <div class="scene-controls" hidden>
-        <div class="scene-rotation">
-          <button type="button" aria-label="Rotate left" value="-1">←</button>
-          <span role="status">Drag to rotate</span>
-          <button type="button" aria-label="Rotate right" value="1">→</button>
+
+        <div class="explorer-toolbar">
+          <div class="scene-modes" role="group" aria-label="Point cloud colors" hidden>
+            <button type="button" data-mode="rgb" aria-pressed="false">RGB scan</button>
+            <button type="button" data-mode="split" aria-pressed="true">Split</button>
+            <button type="button" data-mode="gt" aria-pressed="false">Class labels</button>
+          </div>
+          <ul class="scene-key" aria-label="Highlightable classes in active room">
+            <li data-class="duct"><span role="img" aria-label="Blue"></span>Ducts</li>
+            <li data-class="beam"><span role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
+            <li data-class="pipe"><span role="img" aria-label="Green"></span>Pipes</li>
+          </ul>
         </div>
-        <div class="scene-zoom" role="group" aria-label="Scene zoom">
-          <button type="button" aria-label="Zoom out">−</button>
-          <button type="button" class="scene-reset" aria-label="Reset zoom" title="Reset zoom"><span aria-live="polite">1×</span></button>
-          <button type="button" aria-label="Zoom in">+</button>
-        </div>
-      </div>
-    </div>
 
-    <div class="explorer-options">
-      <div class="scene-modes" role="group" aria-label="Point cloud colors" hidden>
-        <button type="button" data-mode="rgb" aria-pressed="false">RGB scan</button>
-        <button type="button" data-mode="split" aria-pressed="true">Split</button>
-        <button type="button" data-mode="gt" aria-pressed="false">Class labels</button>
-      </div>
-      <ul class="scene-key" aria-label="Main component classes">
-        <li data-for="gallery" data-class="duct"><span role="img" aria-label="Blue"></span>Ducts</li>
-        <li data-for="tank" hidden data-class="tank"><span role="img" aria-label="Gold"></span>Tanks</li>
-        <li data-class="beam"><span role="img" aria-label="Yellow-green"></span>Rectangular beams</li>
-        <li data-class="pipe"><span role="img" aria-label="Green"></span>Pipes</li>
-      </ul>
-      <a href="dataset.html#scenes">View all four scene previews →</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Abstract ───────────────────────────────────────────── -->
-<section class="section reveal" id="overview">
-  <div class="container">
-    <span class="section-label">Abstract</span>
-    <h2 class="section-title">Overview</h2>
-
-    <blockquote class="abstract-text">
-      Automated semantic understanding of dense terrestrial laser scanning (TLS) point clouds is a prerequisite for Scan-to-BIM, digital twin maintenance, and as-built verification. Yet for operational industrial mechanical, electrical, and plumbing (MEP) facilities, this challenge remains largely unsolved: water-treatment TLS scans exhibit extreme geometric ambiguity, severe occlusion, and extreme class imbalance that architectural benchmarks such as S3DIS and ScanNet cannot adequately represent. We present Industrial3D, a terrestrial LiDAR dataset with 612.7 million expert-labeled points at 6 mm resolution from 20 room scenes, 13 dataset areas, and 7 operational water treatment facilities. At 6.6× the scale of the closest comparable MEP dataset, Industrial3D provides the largest industrial MEP testbed for within-domain scene understanding. We further establish a cross-paradigm benchmark of nine methods across fully supervised, weakly supervised, unsupervised, and foundation-model settings. The best supervised method reaches 55.74% mIoU, whereas zero-shot Point-SAM reaches 15.79%, a 39.95 percentage-point gap that quantifies unresolved domain transfer for industrial TLS data. Analysis attributes this gap to a dual crisis: 215:1 statistical rarity and cylindrical geometric ambiguity between tail classes and head-class pipes.
-    </blockquote>
-  </div>
-</section>
-
-<!-- ── Key Contributions ───────────────────────────────────── -->
-<section class="section reveal" id="offer" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Contributions</span>
-    <h2 class="section-title">What We Offer</h2>
-    <p class="section-subtitle">Four contributions that advance the state of industrial 3D scene understanding.</p>
-
-    <div class="grid-2">
-      <div class="card card--accent">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem">🗂</div>
-        <h4>Largest Industrial MEP Dataset</h4>
-        <p style="font-size:0.875rem;color:var(--text-secondary);margin-top:0.5rem;line-height:1.7">
-          612.7M expert-labeled points at 6 mm TLS resolution across 12 specialized classes, 20 room scenes, and 13 areas from 7 operational water treatment facilities. 6.6× larger than the closest comparable MEP dataset.
-        </p>
-      </div>
-
-      <div class="card card--accent">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem">🏆</div>
-        <h4>First Cross-Paradigm Benchmark</h4>
-        <p style="font-size:0.875rem;color:var(--text-secondary);margin-top:0.5rem;line-height:1.7">
-          9 representative methods evaluated across fully supervised, weakly supervised, unsupervised, and foundation model settings under a unified evaluation protocol. Benchmark code will be released upon journal acceptance.
-        </p>
-      </div>
-
-      <div class="card card--accent">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem">🔬</div>
-        <h4>Systematic Challenge Analysis</h4>
-        <p style="font-size:0.875rem;color:var(--text-secondary);margin-top:0.5rem;line-height:1.7">
-          Quantifies three persistent industrial challenges: extreme class imbalance, sparse supervision effects, and foundation model domain adaptation gap — connecting results to underlying causes.
-        </p>
-      </div>
-
-      <div class="card card--accent">
-        <div style="font-size:1.8rem;margin-bottom:0.75rem">📐</div>
-        <h4>Quantified Domain Transfer Gap</h4>
-        <p style="font-size:0.875rem;color:var(--text-secondary);margin-top:0.5rem;line-height:1.7">
-          39.95 pp gap between best supervised (55.74% mIoU) and zero-shot foundation model (15.79%). 0.1% labels with SQN matches or exceeds full supervision within the same backbone family.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Dual Crisis ─────────────────────────────────────────── -->
-<section class="section reveal" id="crisis" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Core Challenge</span>
-    <h2 class="section-title">The Dual Crisis</h2>
-    <p class="section-subtitle">Industrial TLS data exposes two compounding failure modes that architectural benchmarks cannot represent.</p>
-
-    <div class="dual-crisis">
-      <div class="crisis-card">
-        <div class="crisis-number">215:1</div>
-        <div class="crisis-title">Statistical Rarity</div>
-        <div class="crisis-desc">
-          Extreme class imbalance between the head class (rectangular beam) and the rarest tail class (strainer) — 3.5× more severe than S3DIS (62:1) and 2.3× worse than construction-domain datasets. Standard frequency-based re-weighting is insufficient.
-        </div>
-      </div>
-
-      <div class="crisis-card">
-        <div class="crisis-number">86%</div>
-        <div class="crisis-title">Cylindrical Geometric Ambiguity</div>
-        <div class="crisis-desc">
-          86% of tail-class points share cylindrical primitive shapes with head-class pipes. Valves, flanges, elbows, and reducers are geometrically confusable with pipes at typical TLS resolution, creating systematic confusion that re-weighting alone cannot resolve.
+        <div class="scene-telemetry" id="sceneTelemetry" aria-live="polite">
+          <div class="telemetry-head">
+            <div><strong class="telemetry-title">Service Gallery</strong><span class="telemetry-sub"> · Area 2</span></div>
+            <span class="split-label split-train">Train</span>
+          </div>
+          <div class="telemetry-stats">
+            <span class="mono">79.59M room pts</span> · <span class="mono">81.0 m span</span> · <a href="dataset.html?area=2#distribution" class="inline-link">Inspect Area 2 distribution</a>
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── Benchmark Snapshot ──────────────────────────────────── -->
-<section class="section reveal" id="results" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Benchmark</span>
-    <h2 class="section-title">Best Results Per Paradigm</h2>
-    <p class="section-subtitle">
-      9 methods evaluated across 4 learning paradigms on Industrial3D test set (Areas 6 + 12, 84.9M points).
-    </p>
+  <!-- ── Overview & Dual Crisis ─────────────────────────────── -->
+  <section class="section" id="overview">
+    <div class="container">
+      <span class="section-label">Overview &amp; Core Challenge</span>
+      <h2 class="section-title">Why Industrial MEP Breaks Indoor Benchmarks</h2>
 
-    <div class="split-table-wrapper" style="max-width:720px">
-      <table class="split-table">
-        <thead>
-          <tr>
-            <th>Paradigm</th>
-            <th>Best Method</th>
-            <th>Labels</th>
-            <th>mIoU</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><span class="paradigm-pill paradigm-full">Fully-Supervised</span></td>
-            <td style="color:var(--text-primary);font-weight:600">Boundary-CB</td>
-            <td class="mono">100%</td>
-            <td class="mono" style="color:#00c8ff;font-weight:600">55.74%</td>
-          </tr>
-          <tr>
-            <td><span class="paradigm-pill paradigm-weak">Weakly-Supervised</span></td>
-            <td style="color:var(--text-primary);font-weight:600">SQN</td>
-            <td class="mono">0.1%</td>
-            <td class="mono" style="color:#4ade80;font-weight:600">44.29%</td>
-          </tr>
-          <tr>
-            <td><span class="paradigm-pill paradigm-unsup">Unsupervised</span></td>
-            <td style="color:var(--text-primary);font-weight:600">GrowSP</td>
-            <td class="mono">0%</td>
-            <td class="mono" style="color:#f87171;font-weight:600">11.73%</td>
-          </tr>
-          <tr>
-            <td><span class="paradigm-pill paradigm-found">Foundation Model</span></td>
-            <td style="color:var(--text-primary);font-weight:600">Point-SAM (Oracle)</td>
-            <td class="mono">0% (zero-shot)</td>
-            <td class="mono" style="color:#fb923c;font-weight:600">21.08%</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+      <div class="prose-lead">
+        <p>
+          Automated semantic segmentation of terrestrial laser scanning (TLS) point clouds underpins Scan-to-BIM, digital twins, and as-built inspection. Architectural datasets such as S3DIS and ScanNet target furnished rooms captured by RGB-D sensors and miss two defining conditions of operational water-treatment facilities: tightly packed cylindrical assemblies under mutual occlusion and severe class skew. <strong>Industrial3D</strong> captures 612.7M expert-labeled points at 6 mm resolution across 20 rooms, 13 areas, and 7 operational water plants in Hong Kong—<strong>6.6× larger</strong> than the closest comparable MEP dataset.
+        </p>
+        <p>
+          We benchmark <strong>9 representative methods across 4 learning paradigms</strong> under a unified PyTorch protocol on held-out Areas 6 and 12 (84.9M points). The best supervised method (<strong>Boundary-CB</strong>) reaches <strong>55.74% mIoU</strong>, whereas zero-shot <strong>Point-SAM</strong> reaches <strong>15.79%</strong>—leaving a <strong>39.95 percentage-point gap</strong>—and 0.1%-labeled <strong>SQN (44.29%)</strong> outperforms 100%-labeled RandLA-Net (39.83%).
+        </p>
+      </div>
 
-    <div style="margin-top:1rem">
-      <a href="benchmark.html" class="btn btn-outline btn-sm">View Full Leaderboard →</a>
-    </div>
-  </div>
-</section>
+      <aside class="lineage-banner" aria-label="PSNet5 dataset lineage">
+        <div class="lineage-copy">
+          <span class="lineage-kicker">Dataset Lineage · PSNet5 (2021) → Industrial3D (2026)</span>
+          <p>
+            Industrial3D directly extends <strong>PSNet5</strong>—our earlier 5-class industrial MEP dataset (80M points, 3 plants) released with <a href="https://doi.org/10.1016/j.autcon.2021.103874" class="inline-link" target="_blank" rel="noopener noreferrer">ResPointNet++</a> (<em>Automation in Construction</em>, 2021; <strong>200+ citations</strong>)—scaling 7.7× to <strong>612.7M points</strong>, <strong>12 semantic classes</strong>, and <strong>20 rooms across 7 water-treatment facilities</strong>.
+          </p>
+        </div>
+        <a href="https://github.com/PointCloudYC/ResPointNet2" class="btn btn-outline btn-sm" target="_blank" rel="noopener noreferrer">PSNet5 &amp; ResPointNet++ (GitHub)</a>
+      </aside>
 
-<!-- ── Facility Overview ────────────────────────────────────── -->
-<section class="section reveal" id="facilities" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">The Dataset</span>
-    <h2 class="section-title">7 Water Treatment Facilities</h2>
-    <p class="section-subtitle">Real operational industrial environments with authentic occlusion, noise, and mechanical complexity.</p>
+      <div class="dual-crisis">
+        <article class="crisis-card">
+          <div class="crisis-number">215:1</div>
+          <h3 class="crisis-title">Statistical Rarity</h3>
+          <p class="crisis-desc">
+            Head-to-tail ratio between Rectangular Beam (32.6% of points) and Strainer (0.15%) is 3.5× steeper than S3DIS (62:1). Even with boundary-aware re-weighting, supervised Boundary-CB still trails by 58.55 pp between Head (88.14%) and Tail (29.59%) classes.
+          </p>
+        </article>
 
-    <div class="figure-block" data-zoom="image"
-         data-full="assets/overview.png"
-         data-caption="Facility-scale overview — UAV photography and color-coded annotated point clouds from operational water treatment facilities.">
-      <picture>
-        <source srcset="assets/overview.webp" type="image/webp">
-        <img
-          src="assets/overview.png"
-          alt="Industrial water treatment facility: UAV photography and annotated point cloud examples"
-          loading="lazy"
-          width="1600"
-          height="923"
-        >
-      </picture>
-      <span class="zoom-hint">⤢ Click to enlarge</span>
-      <p class="figure-caption">Facility-scale overview showing UAV photography and color-coded annotated point clouds from operational water treatment facilities in Hong Kong.</p>
-    </div>
-
-    <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap">
-      <a href="dataset.html" class="btn btn-primary">Explore the Dataset</a>
-      <a href="dataset.html#download" class="btn btn-outline">Download</a>
-    </div>
-  </div>
-</section>
-
-<!-- ── Authors ─────────────────────────────────────────────── -->
-<section class="section reveal" id="authors" style="background:var(--bg-surface);border-top:1px solid var(--border-faint);border-bottom:1px solid var(--border-faint);padding-top:3rem;padding-bottom:3rem">
-  <div class="container">
-    <span class="section-label">Research Team</span>
-    <h2 class="section-title">Authors</h2>
-
-    <div class="authors-grid">
-      <div class="author-item">
-        <div class="author-name">Chao Yin</div>
-        <div class="author-affil">HKUST · Guangzhou Inst. of Geography</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Hongzhe Yue</div>
-        <div class="author-affil">Southeast University</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Qing Han</div>
-        <div class="author-affil">Hengyang Normal University</div>
-      </div>
-      <div class="author-item corresponding">
-        <div class="author-name">Difeng Hu</div>
-        <div class="author-affil">City University of Hong Kong</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Zhenyu Liang</div>
-        <div class="author-affil">HKUST</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Fangzhou Lin</div>
-        <div class="author-affil">HKUST</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Bing Sun</div>
-        <div class="author-affil">HKUST</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Boyu Wang</div>
-        <div class="author-affil">NYU Abu Dhabi</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Mingkai Li</div>
-        <div class="author-affil">National Univ. of Singapore</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Wei Yao</div>
-        <div class="author-affil">Chinese Academy of Sciences (IUE)</div>
-      </div>
-      <div class="author-item">
-        <div class="author-name">Jack C.P. Cheng</div>
-        <div class="author-affil">HKUST</div>
+        <article class="crisis-card crisis-card--secondary">
+          <div class="crisis-number">86%</div>
+          <h3 class="crisis-title">Cylindrical Primitive Ambiguity</h3>
+          <p class="crisis-desc">
+            86% of tail-class points share cylindrical geometry with head-class pipes. Valves, flanges, elbows, tees, and reducers are locally confusable with pipes at TLS resolution, causing frequency weighting and geometry-only clustering to collapse without local context.
+          </p>
+        </article>
       </div>
     </div>
+  </section>
 
-    <p style="margin-top:1.25rem;font-size:0.82rem;color:var(--text-muted)">
-      ✉ Corresponding author: Difeng Hu &lt;difenghu@cityu.edu.hk&gt;
-    </p>
-  </div>
-</section>
+  <!-- ── Benchmark Snapshot ─────────────────────────────────── -->
+  <section class="section section--band" id="results">
+    <div class="container">
+      <span class="section-label">Cross-Paradigm Benchmark</span>
+      <h2 class="section-title">Best Result Per Paradigm</h2>
+      <p class="section-subtitle">
+        Evaluated on held-out test Areas 6 and 12 (84.9M points, 12-class mIoU, vote-based smoothing test_smooth = 0.95).
+      </p>
 
-<!-- ── Footer ──────────────────────────────────────────────── -->
+      <div class="split-table-wrapper">
+        <table class="split-table">
+          <thead>
+            <tr>
+              <th>Paradigm</th>
+              <th>Top Method</th>
+              <th>Label Budget</th>
+              <th class="num">mIoU</th>
+              <th class="num">Head (3)</th>
+              <th class="num">Tail (7)</th>
+              <th class="num">H-IoU</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="paradigm-pill paradigm-full">Fully-Supervised</span></td>
+              <td style="color:var(--text-primary);font-weight:600">Boundary-CB</td>
+              <td class="mono">100%</td>
+              <td class="num score-high">55.74%</td>
+              <td class="num">88.14%</td>
+              <td class="num">29.59%</td>
+              <td class="num">44.31%</td>
+            </tr>
+            <tr>
+              <td><span class="paradigm-pill paradigm-weak">Weakly-Supervised</span></td>
+              <td style="color:var(--text-primary);font-weight:600">SQN</td>
+              <td class="mono">0.1%</td>
+              <td class="num score-good">44.29%</td>
+              <td class="num">85.42%</td>
+              <td class="num">12.68%</td>
+              <td class="num">22.09%</td>
+            </tr>
+            <tr>
+              <td><span class="paradigm-pill paradigm-found">Foundation Model</span></td>
+              <td style="color:var(--text-primary);font-weight:600">Point-SAM (One-vs-Rest / Oracle)</td>
+              <td class="mono">0% (zero-shot)</td>
+              <td class="num score-poor">15.79% / 21.08%</td>
+              <td class="num">35.54% / 45.24%</td>
+              <td class="num">5.12% / 8.18%</td>
+              <td class="num">8.95% / 13.86%</td>
+            </tr>
+            <tr>
+              <td><span class="paradigm-pill paradigm-unsup">Unsupervised</span></td>
+              <td style="color:var(--text-primary);font-weight:600">GrowSP (Hungarian)</td>
+              <td class="mono">0%</td>
+              <td class="num score-poor">11.73%</td>
+              <td class="num">36.80%</td>
+              <td class="num">1.83%</td>
+              <td class="num">3.49%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="action-row" style="margin-top:1.25rem">
+        <a href="benchmark.html" class="btn btn-primary btn-sm">Full 11-configuration leaderboard</a>
+        <a href="dataset.html" class="btn btn-outline btn-sm">Taxonomy, splits &amp; download</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Facility Overview ──────────────────────────────────── -->
+  <section class="section" id="facilities">
+    <div class="container">
+      <span class="section-label">Operational Sites</span>
+      <h2 class="section-title">7 Water Treatment Facilities</h2>
+      <p class="section-subtitle">
+        Multi-station Leica BLK360 scans acquired inside working plants subject to decades of retrofitting, narrow clearances, and metallic specular clutter.
+      </p>
+
+      <div class="figure-block" data-zoom="image"
+           data-full="assets/overview.png"
+           data-caption="Facility overview: (a) aerial site view, (b) interior rooms from Areas 1, 2, 9, 12, and 13, and (c) 12-class annotated MEP point clouds.">
+        <div class="figure-plate" style="position:relative">
+          <picture>
+            <source srcset="assets/overview.webp" type="image/webp">
+            <img
+              src="assets/overview.png"
+              alt="Water treatment facility aerial view, interior room photos, and manually annotated MEP point clouds"
+              loading="lazy"
+              width="1600"
+              height="923"
+            >
+          </picture>
+          <span class="zoom-hint">Click to enlarge</span>
+        </div>
+        <p class="figure-caption">
+          (a) Facility overview, (b) on-site photographs from Areas 1, 2, 9, 12, and 13, and (c) color-coded 12-class point clouds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Authors & Primary Citation ─────────────────────────── -->
+  <section class="section section--band" id="authors">
+    <div class="container">
+      <div class="authors-grid-wrap">
+        <div>
+          <span class="section-label">Research Team</span>
+          <h2 class="section-title">Authors</h2>
+
+          <p class="author-roster">
+            <a href="../index.html" class="author-lead">Chao Yin</a><sup>1,2</sup>,
+            Hongzhe Yue<sup>3</sup>,
+            Qing Han<sup>4</sup>,
+            Difeng Hu*<sup>5</sup>,
+            Zhenyu Liang<sup>1</sup>,
+            Fangzhou Lin<sup>1</sup>,
+            Bing Sun<sup>1</sup>,
+            Boyu Wang<sup>6</sup>,
+            Mingkai Li<sup>7</sup>,
+            Wei Yao<sup>8</sup>,
+            Jack C. P. Cheng<sup>1</sup>
+          </p>
+
+          <ul class="author-affil-list">
+            <li><sup>1</sup>HKUST</li>
+            <li><sup>2</sup>Guangzhou Inst. of Geography (GDAS)</li>
+            <li><sup>3</sup>Southeast Univ.</li>
+            <li><sup>4</sup>Hengyang Normal Univ.</li>
+            <li><sup>5</sup>City Univ. of Hong Kong</li>
+            <li><sup>6</sup>NYU Abu Dhabi</li>
+            <li><sup>7</sup>National Univ. of Singapore</li>
+            <li><sup>8</sup>IUE, Chinese Academy of Sciences</li>
+          </ul>
+
+          <p class="author-corresp">
+            <strong>First author:</strong> <a href="../index.html" class="inline-link">Chao Yin</a> (<code>cyinac@connect.ust.hk</code>)<br>
+            * Corresponding author: Difeng Hu (<code>difenghu@cityu.edu.hk</code>)
+          </p>
+        </div>
+
+        <div class="citation-card">
+          <span class="section-label">Citation</span>
+          <h2 class="section-title">Cite Industrial3D</h2>
+          <div class="citation-box">
+            <pre><code id="bibtex-home">@article{yin2026industrial3d,
+  title   = {Industrial3D: A Water-Treatment TLS Point Cloud Dataset and
+             Cross-Paradigm Benchmark for MEP Scene Understanding},
+  author  = {Yin, Chao and Yue, H. and Han, Q. and Hu, D. and Liang, Z. and
+             Lin, F. and Sun, B. and Wang, B. and Li, M. and Yao, W. and
+             Cheng, Jack C. P.},
+  journal = {arXiv preprint arXiv:2603.28660},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2603.28660}
+}</code></pre>
+            <button type="button" class="btn-copy" data-copy-target="bibtex-home">Copy</button>
+          </div>
+          <p style="margin-top:0.65rem;font-size:0.84rem;color:var(--text-secondary)">
+            <a href="submit.html#cite" class="inline-link">Related papers (AEI 2027, ResPointNet++, SQN)</a> ·
+            <a href="submit.html#how-to-submit" class="inline-link">Submit benchmark results</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand-link" style="margin-bottom:0.75rem">
-          <span class="brand-icon">⬡</span>
-          <span class="brand-name">Industrial3D</span>
+        <a href="index.html" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+            <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+            <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+            <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+            <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+            <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+            <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+            <circle cx="16" cy="29" r="2" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
         </a>
         <p class="footer-desc">
-          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
+          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 operational facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
         </p>
       </div>
 
@@ -510,7 +545,7 @@
           <li><a href="index.html"     class="footer-link">Home</a></li>
           <li><a href="dataset.html"   class="footer-link">Dataset &amp; Download</a></li>
           <li><a href="benchmark.html" class="footer-link">Benchmark</a></li>
-          <li><a href="submit.html"    class="footer-link">Submit Results</a></li>
+          <li><a href="submit.html"    class="footer-link">Submit &amp; Cite</a></li>
         </ul>
       </div>
 
@@ -521,14 +556,14 @@
           <li><a href="https://github.com/PointCloudYC/Industrial3D" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive (Preview)</a></li>
           <li><a href="submit.html#cite" class="footer-link">Cite</a></li>
-          <li><a href="https://pointcloudyc.github.io" class="footer-link">← Author Homepage</a></li>
+          <li><a href="https://pointcloudyc.github.io" class="footer-link">Chao Yin (Homepage)</a></li>
         </ul>
       </div>
     </div>
 
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 Industrial3D Authors. Dataset under review — preview materials available.</p>
-      <span class="footer-badge">GPL v3</span>
+      <p class="footer-copy">© 2026–2027 Industrial3D Authors. Dataset under review — preview materials available.</p>
+      <span class="footer-badge">GPL-3.0</span>
     </div>
   </div>
 </footer>

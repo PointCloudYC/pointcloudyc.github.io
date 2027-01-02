@@ -1,379 +1,442 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#07091a">
-  <title>Submit Results — Industrial3D</title>
+  <meta name="theme-color" content="#f7f9fc">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <title>Submit &amp; Cite — Industrial3D</title>
   <link rel="canonical" href="https://pointcloudyc.github.io/industrial3d/submit.html">
-  <meta name="description" content="Submit your benchmark results to the Industrial3D leaderboard. GitHub PR-based submission, evaluation protocol details, and citation information.">
+  <meta name="description" content="Industrial3D benchmark submission protocol, JSON entry format, evaluation rules, and BibTeX citation entries.">
   <meta name="tdm-reservation" content="1">
   <meta name="tdm-policy" content="https://pointcloudyc.github.io/LICENSE">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/nav.js" defer></script>
-  <script src="js/submit.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/nav.js?v=2" defer></script>
+  <script src="js/submit.js?v=3" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
 
-<!-- ===== READING PROGRESS BAR ===== -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
 
-<!-- ===== BACK TO TOP ===== -->
-<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<!-- ===== SECTION DOT-RAIL (desktop only) ===== -->
 <nav class="section-rail" id="section-rail" aria-label="Page sections">
-  <a href="#how-to-submit" data-label="How to Submit"></a>
-  <a href="#schema" data-label="JSON Schema"></a>
-  <a href="#protocol-details" data-label="Protocol"></a>
-  <a href="#cite" data-label="Cite"></a>
+  <a href="#how-to-submit" data-label="Submission Workflow" aria-label="Submission Workflow"></a>
+  <a href="#schema" data-label="JSON Payload" aria-label="JSON Payload"></a>
+  <a href="#protocol-details" data-label="Evaluation Protocol" aria-label="Evaluation Protocol"></a>
+  <a href="#cite" data-label="Citations" aria-label="Citations"></a>
 </nav>
 
-<!-- ── Navigation ─────────────────────────────────────────── -->
 <header class="site-header">
-  <nav class="nav-container">
+  <nav class="nav-container" aria-label="Primary">
     <div class="nav-brand">
       <a href="index.html" class="brand-link">
-        <span class="brand-icon">⬡</span>
-        <span class="brand-name">Industrial3D</span>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+          <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+          <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+          <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+          <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+          <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+          <circle cx="16" cy="29" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
       </a>
     </div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html"      class="nav-link" data-page="index.html">Home</a></li>
-      <li><a href="dataset.html"    class="nav-link" data-page="dataset.html">Dataset</a></li>
-      <li><a href="benchmark.html"  class="nav-link" data-page="benchmark.html">Benchmark</a></li>
-      <li><a href="submit.html"     class="nav-link" data-page="submit.html">Submit</a></li>
+      <li><a href="index.html"     class="nav-link" data-page="index.html">Home</a></li>
+      <li><a href="dataset.html"   class="nav-link" data-page="dataset.html">Dataset</a></li>
+      <li><a href="benchmark.html" class="nav-link" data-page="benchmark.html">Benchmark</a></li>
+      <li><a href="submit.html"    class="nav-link" data-page="submit.html">Submit &amp; Cite</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="../index.html" class="btn-github" aria-label="Author Homepage">
+      <a href="../index.html" class="btn-github" aria-label="Chao Yin's Academic Homepage" title="Chao Yin's Academic Homepage">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/></svg>
-        <span>Author Homepage</span>
+        <span>Chao Yin</span>
       </a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon-dark">☽</span>
-        <span class="theme-icon-light">☀</span>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
-      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
         <span>GitHub</span>
       </a>
-      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 </header>
 
-<!-- ── Page Hero ─────────────────────────────────────────────── -->
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <span class="section-label">Submissions</span>
-    <h1 class="page-title">Submit Your Results</h1>
-    <p class="page-desc">
-      Got better results on Industrial3D? Submit your method to the leaderboard via a GitHub PR or an issue — no registration required.
-    </p>
-  </div>
-</div>
+<main id="main-content">
 
-<!-- ── How to Submit ──────────────────────────────────────────── -->
-<section class="section reveal" id="how-to-submit">
-  <div class="container">
-    <div class="grid-2" style="gap:3rem;align-items:start">
-
-      <!-- PR method -->
-      <div>
-        <span class="section-label">Option A (recommended)</span>
-        <h2 class="section-title" style="font-size:1.6rem">Submit via Pull Request</h2>
-        <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.5rem;line-height:1.7">
-          The canonical way. Your submission is transparent, versioned, and linked to your GitHub identity.
-        </p>
-
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <h4>Fork the repository</h4>
-              <p>Fork <a href="https://github.com/PointCloudYC/Industrial3D" class="inline-link" target="_blank" rel="noopener noreferrer">github.com/PointCloudYC/Industrial3D</a> to your GitHub account.</p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <h4>Edit <code>website/data/leaderboard.json</code></h4>
-              <p>Append a new entry object to the <code>"entries"</code> array. See the required JSON schema below.</p>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <h4>Open a Pull Request</h4>
-              <p>Open a PR against the <code>main</code> branch of the upstream repo. Title it:</p>
-              <p><code>[Submission] MethodName — XX.XX% mIoU</code></p>
-              <p>In the PR body, include:</p>
-              <ul>
-                <li>Link to paper or preprint (arXiv preferred)</li>
-                <li>Link to code repository (required for verification)</li>
-                <li>Brief description of the method</li>
-                <li>Confirmation that you followed the standard evaluation protocol</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="step">
-            <div class="step-num">4</div>
-            <div class="step-content">
-              <h4>Review &amp; merge</h4>
-              <p>The Industrial3D team will verify your results (code + reproducibility check) and merge the PR. The leaderboard updates automatically on the next deployment.</p>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:1.5rem">
-          <a href="https://github.com/PointCloudYC/Industrial3D/compare" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-            Open a Pull Request →
-          </a>
-        </div>
-      </div>
-
-      <!-- Issue method -->
-      <div>
-        <span class="section-label">Option B</span>
-        <h2 class="section-title" style="font-size:1.6rem">Submit via GitHub Issue</h2>
-        <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.5rem;line-height:1.7">
-          For those not comfortable editing JSON. Open an issue with the Benchmark Submission template and we will add your results.
-        </p>
-
-        <div class="steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-content">
-              <h4>Open a Benchmark Submission issue</h4>
-              <p>
-                Use the prefilled template at: <br>
-                <a href="https://github.com/PointCloudYC/Industrial3D/issues/new?template=benchmark-submission.yml" class="inline-link" target="_blank" rel="noopener noreferrer">New Issue → Benchmark Submission</a>
-              </p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-content">
-              <h4>Fill in all required fields</h4>
-              <p>Method name, paradigm, label budget, mIoU, paper link, code link, and evaluation protocol confirmation.</p>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-content">
-              <h4>We transcribe &amp; add</h4>
-              <p>The team reviews and manually adds your entry to the leaderboard JSON within ~7 days.</p>
-            </div>
-          </div>
-        </div>
-
-        <div style="margin-top:1.5rem">
-          <a href="https://github.com/PointCloudYC/Industrial3D/issues/new?template=benchmark-submission.yml" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-            Open Issue Template →
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── JSON Schema ────────────────────────────────────────────── -->
-<section class="section reveal" id="schema" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Format</span>
-    <h2 class="section-title">Required JSON Entry Schema</h2>
-    <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:1.25rem;line-height:1.7;max-width:60ch">
-      Add one object to the <code>"entries"</code> array in <code>website/data/leaderboard.json</code>. Required fields are marked with <span style="color:var(--danger)">*</span>.
-    </p>
-
-    <div class="schema-box">
-      <div class="schema-header">
-        <span class="schema-title">leaderboard.json — entry object</span>
-      </div>
-      <div class="schema-body">
-        <pre><code>{
-  "id":        &lt;next integer&gt;,          <span style="color:var(--text-muted)">// auto-increment from last entry</span>
-  "method":    "YourMethodName",         <span style="color:var(--text-muted)">// * short, recognisable name</span>
-  "paradigm":  "Fully-Supervised",       <span style="color:var(--text-muted)">// * one of the four paradigms below</span>
-  "labels":    "100%",                   <span style="color:var(--text-muted)">// * label budget used ("0%" for zero-shot)</span>
-  "miou":      52.34,                    <span style="color:var(--text-muted)">// * mIoU as a decimal number (not string)</span>
-  "oa":        null,                     <span style="color:var(--text-muted)">// overall accuracy (null if not reported)</span>
-  "year":      2026,                     <span style="color:var(--text-muted)">// * paper or preprint year</span>
-  "paper_url": "https://arxiv.org/...", <span style="color:var(--text-muted)">// * link to paper/preprint</span>
-  "code_url":  "https://github.com/...", <span style="color:var(--text-muted)">// * public code repo (required for verify)</span>
-  "submitter": "Your Name",             <span style="color:var(--text-muted)">// * your name or team name</span>
-  "verified":  false,                    <span style="color:var(--text-muted)">// set to false; authors flip to true</span>
-  "per_class": {                         <span style="color:var(--text-muted)">// optional but strongly encouraged</span>
-    "Duct": 89.1, "Elbow": 22.3, "Flange": 30.1,
-    "IBeam": 95.2, "Pipe": 72.5, "Pump": 5.1,
-    "RBeam": 93.0, "Reducer": 0.0, "Strainer": 0.0,
-    "Tank": 88.7, "Tee": 4.2, "Valve": 33.6
-  },
-  "notes": "Optional short note about the method or evaluation."
-}</code></pre>
-      </div>
-    </div>
-
-    <div class="card" style="margin-top:1.25rem;max-width:680px">
-      <h4 style="margin-bottom:0.65rem">Valid paradigm values</h4>
-      <div style="display:flex;flex-wrap:wrap;gap:0.5rem">
-        <span class="paradigm-pill paradigm-full">Fully-Supervised</span>
-        <span class="paradigm-pill paradigm-weak">Weakly-Supervised</span>
-        <span class="paradigm-pill paradigm-unsup">Unsupervised</span>
-        <span class="paradigm-pill paradigm-found">Foundation Model</span>
-      </div>
-      <p style="margin-top:0.75rem;font-size:0.82rem;color:var(--text-muted)">
-        If your method doesn't fit cleanly, use the closest paradigm and clarify in the PR description or notes field.
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Submissions &amp; Citations</span>
+      <h1 class="page-title">Submit &amp; Cite</h1>
+      <p class="page-desc">
+        Evaluation protocol, JSON payload format for leaderboard entries, and BibTeX references for Industrial3D and prior baseline works.
       </p>
-    </div>
-  </div>
-</section>
-
-<!-- ── Evaluation Protocol ───────────────────────────────────── -->
-<section class="section reveal" id="protocol-details" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Protocol</span>
-    <h2 class="section-title">Evaluation Protocol Details</h2>
-
-    <div class="card" style="max-width:800px">
-      <div style="display:flex;flex-direction:column;gap:1rem">
-        <div style="padding-bottom:1rem;border-bottom:1px solid var(--border-faint)">
-          <h4 style="margin-bottom:0.4rem">Test Set</h4>
-          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7">
-            Held-out areas 6 (93m PSU / 99.2 VSPA-1) and 12 (Sludge Press House). 84.9M points, 13.9% of the dataset. Area 9 (15.1M points) is reserved for validation only — do not report test-set numbers tuned on Area 9.
-          </p>
-        </div>
-        <div style="padding-bottom:1rem;border-bottom:1px solid var(--border-faint)">
-          <h4 style="margin-bottom:0.4rem">Standard Evaluation</h4>
-          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7">
-            Vote-based smooth testing (<code>test_smooth = 0.95</code>) following the RandLA-Net / SQN convention. Run multiple passes over the test set and accumulate per-point logits before final argmax. Report the 12-class mIoU on the full test set.
-          </p>
-        </div>
-        <div style="padding-bottom:1rem;border-bottom:1px solid var(--border-faint)">
-          <h4 style="margin-bottom:0.4rem">Label Budget (Weakly-Supervised)</h4>
-          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7">
-            Specify the exact fraction of training-set points used as supervision. We report results for 0.01% and 0.1% budgets; other budgets are welcome. Pseudo-label variants should be described in the notes field.
-          </p>
-        </div>
-        <div>
-          <h4 style="margin-bottom:0.4rem">Foundation Model / Zero-Shot</h4>
-          <p style="font-size:0.875rem;color:var(--text-secondary);line-height:1.7">
-            Report the setting (e.g., zero-shot, few-shot N%, oracle matching) clearly. If using class name prompts or GT mask proposals, specify this in the notes field. Hungarian matching results should be accompanied by the matching protocol.
-          </p>
-        </div>
+      <div class="status-banner" style="max-width:740px">
+        <svg class="status-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+        <span>
+          <strong>Under Review.</strong> Community leaderboard submissions open upon full dataset release after journal acceptance. Preview materials and the prefilled issue workflow are documented below.
+        </span>
       </div>
     </div>
   </div>
-</section>
 
-<!-- ── Citation ───────────────────────────────────────────────── -->
-<section class="section reveal" style="padding-top:0" id="cite">
-  <div class="container">
-    <span class="section-label">Citation</span>
-    <h2 class="section-title">Cite Industrial3D</h2>
-    <p style="font-size:0.9rem;color:var(--text-secondary);margin-bottom:0.5rem;max-width:60ch">
-      If you use Industrial3D in your research, please cite the dataset paper. We also ask that you cite the related work below if you compare against those methods.
-    </p>
+  <!-- ── Submission Workflow ────────────────────────────────── -->
+  <section class="section" id="how-to-submit">
+    <div class="container">
+      <span class="section-label">Submission Workflow</span>
+      <h2 class="section-title">Submitting Results via GitHub Issue</h2>
+      <p class="section-subtitle">
+        All benchmark submissions are tracked inside <code>PointCloudYC/Industrial3D</code> using a single prefilled GitHub issue. No pull requests to other repositories are needed.
+      </p>
 
-    <div class="citation-blocks">
+      <div class="card" style="max-width:820px">
+        <div class="steps" style="margin-top:0">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h3>Follow the Standard Evaluation Protocol</h3>
+              <p>Train strictly within the 11-area training split and evaluate on held-out Test Areas 6 and 12 (84.9M points) with <code>test_smooth = 0.95</code>, reporting 12-class mIoU and per-class IoUs.</p>
+            </div>
+          </div>
 
-      <div class="citation-block">
-        <p class="citation-label">Primary — Industrial3D Dataset Paper</p>
-        <div style="position:relative">
-          <pre><code id="bibtex-main">@article{yin2026industrial3d,
-  title={Industrial3D: A Water-Treatment TLS Point Cloud Dataset and
-         Cross-Paradigm Benchmark for MEP Scene Understanding},
-  author={Yin, Chao and Yue, Hongzhe and Han, Qing and Hu, Difeng and
-          Liang, Zhenyu and Lin, Fangzhou and Sun, Bing and Wang, Boyu and
-          Li, Mingkai and Yao, Wei and Cheng, Jack C.P.},
-  journal={arXiv preprint arXiv:2603.28660},
-  year={2026}
-}</code></pre>
-          <button type="button" class="btn-copy" data-copy-target="bibtex-main">copy</button>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h3>Prepare Your JSON Entry Payload</h3>
+              <p>Copy the JSON template below, replace the values with your verified metrics, and keep public links to your paper and reproducible code repository.</p>
+            </div>
+          </div>
+
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h3>Open a Prefilled Submission Issue</h3>
+              <p>Submit the JSON payload alongside protocol confirmation in <code>PointCloudYC/Industrial3D</code>. The authors verify reproducibility against your repository and publish verified entries to the live leaderboard.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-row" style="margin-top:1.5rem">
+          <a id="openIssueBtn"
+             href="https://github.com/PointCloudYC/Industrial3D/issues/new?title=%5BSubmission%5D%20MethodName%20-%20XX.XX%25%20mIoU&body=%23%23%20Method%20Information%0A-%20**Method%20name**%3A%20%0A-%20**Paradigm**%3A%20Fully-Supervised%20%2F%20Weakly-Supervised%20%2F%20Unsupervised%20%2F%20Foundation%20Model%0A-%20**Label%20budget**%3A%20%0A-%20**12-class%20mIoU%20(%25)**%3A%20%0A-%20**Paper%20URL**%3A%20%0A-%20**Code%20URL**%3A%20%0A%0A%23%23%20Protocol%20Confirmation%0A-%20%5B%20%5D%20Evaluated%20on%20Areas%206%20%2B%2012%20(test_smooth%20%3D%200.95)%20without%20tuning%20on%20Test%0A%0A%23%23%20Leaderboard%20JSON%20Entry%0A%60%60%60json%0A%0A%60%60%60"
+             class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Open Prefilled Issue on GitHub
+          </a>
+          <a href="https://github.com/PointCloudYC/Industrial3D/issues" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
+            View Open Issues
+          </a>
         </div>
       </div>
-
-      <div class="citation-block">
-        <p class="citation-label">Related — Companion Methods Paper (Dual Crisis Solutions)</p>
-        <div style="position:relative">
-          <pre><code id="bibtex-methods">@article{yin2027resolving,
-  title={Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial
-         MEP Point Cloud Segmentation via Spatial Context Constraints},
-  author={Yin, Chao and Han, Qing and Hou, Zhiwei and Liu, Yue and
-          Dai, Anjin and Hu, Hongda and Yang, Ji and Yao, Wei},
-  journal={Advanced Engineering Informatics},
-  volume={77},
-  pages={105394},
-  year={2027},
-  doi={10.1016/j.aei.2026.105394}
-}</code></pre>
-          <button type="button" class="btn-copy" data-copy-target="bibtex-methods">copy</button>
-        </div>
-      </div>
-
-      <div class="citation-block">
-        <p class="citation-label">Related — ResPointNet++ / PSNet5 (Prior Supervised Baseline)</p>
-        <div style="position:relative">
-          <pre><code id="bibtex-respp">@article{yin2021,
-  title={Automated semantic segmentation of industrial point clouds
-         using ResPointNet++},
-  author={Yin, Chao and Wang, Boyu and Gan, Vincent JL and Wang, Mi
-          and Cheng, Jack CP},
-  journal={Automation in Construction},
-  volume={130},
-  pages={103874},
-  year={2021},
-  publisher={Elsevier},
-  doi={10.1016/j.autcon.2021.103874}
-}</code></pre>
-          <button type="button" class="btn-copy" data-copy-target="bibtex-respp">copy</button>
-        </div>
-      </div>
-
-      <div class="citation-block">
-        <p class="citation-label">Related — SQN (Prior Weakly-Supervised Baseline)</p>
-        <div style="position:relative">
-          <pre><code id="bibtex-sqn">@article{yin2023,
-  title={Label-efficient semantic segmentation of large-scale industrial
-         point clouds using weakly supervised learning},
-  author={Yin, Chao and Yang, Bo and Cheng, Jack CP and Gan, Vincent JL
-          and Wang, Boyu and Yang, Ji},
-  journal={Automation in Construction},
-  volume={148},
-  pages={104757},
-  year={2023},
-  issn={0926-5805},
-  doi={10.1016/j.autcon.2023.104757}
-}</code></pre>
-          <button type="button" class="btn-copy" data-copy-target="bibtex-sqn">copy</button>
-        </div>
-      </div>
-
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── Footer ──────────────────────────────────────────────── -->
+  <!-- ── Interactive Payload Builder & JSON Schema ─────────── -->
+  <section class="section section--band" id="schema">
+    <div class="container">
+      <span class="section-label">Payload Builder &amp; Format</span>
+      <h2 class="section-title">Interactive Submission Builder &amp; JSON Schema</h2>
+      <p class="section-subtitle">
+        Enter your 12 per-class IoUs (or load a reference baseline) to calculate mIoU, Head, Common, Tail, and H-IoU live, validate JSON formatting, and sync the prefilled GitHub issue button above.
+      </p>
+
+      <div class="builder-grid">
+        <div class="builder-card" id="payloadBuilder">
+          <div class="builder-presets" role="group" aria-label="Load reference preset">
+            <button type="button" class="filter-btn" data-preset="boundary">Load Boundary-CB</button>
+            <button type="button" class="filter-btn" data-preset="sqn">Load SQN (0.1%)</button>
+            <button type="button" class="filter-btn" data-preset="example">Reset Example</button>
+          </div>
+
+          <div class="builder-form-grid">
+            <div class="builder-field">
+              <label for="inpMethod">Method Name *</label>
+              <input id="inpMethod" type="text" value="YourMethodName" autocomplete="off">
+            </div>
+            <div class="builder-field">
+              <label for="inpParadigm">Paradigm *</label>
+              <select id="inpParadigm">
+                <option value="Fully-Supervised">Fully-Supervised</option>
+                <option value="Weakly-Supervised">Weakly-Supervised</option>
+                <option value="Unsupervised">Unsupervised</option>
+                <option value="Foundation Model">Foundation Model</option>
+              </select>
+            </div>
+            <div class="builder-field">
+              <label for="inpLabels">Label Budget *</label>
+              <input id="inpLabels" type="text" value="100%">
+            </div>
+            <div class="builder-field">
+              <label for="inpOa">OA (%) — optional</label>
+              <input id="inpOa" type="number" step="0.01" min="0" max="100" placeholder="null">
+            </div>
+            <div class="builder-field">
+              <label for="inpYear">Year *</label>
+              <input id="inpYear" type="number" step="1" min="2015" max="2035" value="2027">
+            </div>
+            <div class="builder-field">
+              <label for="inpSubmitter">Submitter *</label>
+              <input id="inpSubmitter" type="text" value="Your Name" autocomplete="off">
+            </div>
+            <div class="builder-field builder-field--full">
+              <label for="inpPaperUrl">Paper URL (https://) *</label>
+              <input id="inpPaperUrl" type="url" value="https://arxiv.org/abs/...">
+            </div>
+            <div class="builder-field builder-field--full">
+              <label for="inpCodeUrl">Code Repository URL (https://) *</label>
+              <input id="inpCodeUrl" type="url" value="https://github.com/...">
+            </div>
+            <div class="builder-field builder-field--full">
+              <label for="inpNotes">Notes (backbone, loss, evaluation detail)</label>
+              <input id="inpNotes" type="text" value="Brief note on backbone, loss, or inference protocol">
+            </div>
+          </div>
+
+          <div class="card-kicker" style="margin-bottom:0.5rem">Per-Class IoU Inputs (%)</div>
+          <div class="builder-perclass-grid">
+            <div class="builder-field"><label for="inpRBeam" title="Head class">RBeam (H)</label><input id="inpRBeam" data-class-key="RBeam" type="number" step="0.01" min="0" max="100" value="95.10"></div>
+            <div class="builder-field"><label for="inpPipe" title="Head class">Pipe (H)</label><input id="inpPipe" data-class-key="Pipe" type="number" step="0.01" min="0" max="100" value="79.00"></div>
+            <div class="builder-field"><label for="inpDuct" title="Head class">Duct (H)</label><input id="inpDuct" data-class-key="Duct" type="number" step="0.01" min="0" max="100" value="91.20"></div>
+            <div class="builder-field"><label for="inpTank" title="Common class">Tank (C)</label><input id="inpTank" data-class-key="Tank" type="number" step="0.01" min="0" max="100" value="98.80"></div>
+            <div class="builder-field"><label for="inpIBeam" title="Common class">IBeam (C)</label><input id="inpIBeam" data-class-key="IBeam" type="number" step="0.01" min="0" max="100" value="98.50"></div>
+            <div class="builder-field"><label for="inpFlange" title="Tail class">Flange (T)</label><input id="inpFlange" data-class-key="Flange" type="number" step="0.01" min="0" max="100" value="48.30"></div>
+            <div class="builder-field"><label for="inpValve" title="Tail class">Valve (T)</label><input id="inpValve" data-class-key="Valve" type="number" step="0.01" min="0" max="100" value="45.40"></div>
+            <div class="builder-field"><label for="inpElbow" title="Tail class">Elbow (T)</label><input id="inpElbow" data-class-key="Elbow" type="number" step="0.01" min="0" max="100" value="44.10"></div>
+            <div class="builder-field"><label for="inpTee" title="Tail class">Tee (T)</label><input id="inpTee" data-class-key="Tee" type="number" step="0.01" min="0" max="100" value="4.10"></div>
+            <div class="builder-field"><label for="inpPump" title="Tail class">Pump (T)</label><input id="inpPump" data-class-key="Pump" type="number" step="0.01" min="0" max="100" value="45.20"></div>
+            <div class="builder-field"><label for="inpReducer" title="Tail class">Reducer (T)</label><input id="inpReducer" data-class-key="Reducer" type="number" step="0.01" min="0" max="100" value="22.00"></div>
+            <div class="builder-field"><label for="inpStrainer" title="Tail class">Strainer (T)</label><input id="inpStrainer" data-class-key="Strainer" type="number" step="0.01" min="0" max="100" value="1.50"></div>
+          </div>
+
+          <div class="builder-metrics" aria-live="polite">
+            <div class="delta-stat"><span class="delta-stat-label">mIoU</span><span class="delta-stat-val mono" id="calcMiou">56.10%</span></div>
+            <div class="delta-stat"><span class="delta-stat-label">Head (3)</span><span class="delta-stat-val mono" id="calcHead">88.43%</span></div>
+            <div class="delta-stat"><span class="delta-stat-label">Common (2)</span><span class="delta-stat-val mono" id="calcCommon">98.65%</span></div>
+            <div class="delta-stat"><span class="delta-stat-label">Tail (7)</span><span class="delta-stat-val mono" id="calcTail">30.09%</span></div>
+            <div class="delta-stat"><span class="delta-stat-label">H-IoU</span><span class="delta-stat-val mono" id="calcHiou">44.90%</span></div>
+          </div>
+
+          <div class="builder-status status-warn" id="builderStatus" aria-live="polite">
+            Complete before submitting: method name, valid https:// paper URL, valid https:// code URL, submitter name.
+          </div>
+        </div>
+
+        <div class="schema-box">
+          <div class="schema-header">
+            <span class="schema-title">leaderboard-entry.json</span>
+            <span class="mono" style="font-size:0.72rem;color:var(--text-muted)">Valid JSON · Live Output</span>
+          </div>
+          <div class="schema-body">
+            <pre><code id="json-template">{
+  "method": "YourMethodName",
+  "paradigm": "Fully-Supervised",
+  "labels": "100%",
+  "miou": 56.1,
+  "oa": null,
+  "year": 2027,
+  "paper_url": "https://arxiv.org/abs/...",
+  "code_url": "https://github.com/...",
+  "submitter": "Your Name",
+  "verified": false,
+  "per_class": {
+    "Duct": 91.2,
+    "Elbow": 44.1,
+    "Flange": 48.3,
+    "IBeam": 98.5,
+    "Pipe": 79,
+    "Pump": 45.2,
+    "RBeam": 95.1,
+    "Reducer": 22,
+    "Strainer": 1.5,
+    "Tank": 98.8,
+    "Tee": 4.1,
+    "Valve": 45.4
+  },
+  "notes": "Brief note on backbone, loss, or inference protocol"
+}</code></pre>
+            <button type="button" class="btn-copy" data-copy-target="json-template">Copy JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:1.25rem">
+        <div class="card-kicker">Field Reference</div>
+        <div class="field-list">
+          <div><strong>Required:</strong> <code>method</code>, <code>paradigm</code>, <code>labels</code>, <code>miou</code>, <code>year</code>, <code>paper_url</code>, <code>code_url</code>, <code>submitter</code></div>
+          <div><strong>Optional (strongly encouraged):</strong> <code>oa</code>, <code>per_class</code> (all 12 keys enable H-IoU), <code>notes</code></div>
+          <div><strong>Maintainer-assigned:</strong> numeric <code>id</code> and <code>verified: true</code> after code check</div>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-top:0.9rem">
+          <span class="paradigm-pill paradigm-full">Fully-Supervised</span>
+          <span class="paradigm-pill paradigm-weak">Weakly-Supervised</span>
+          <span class="paradigm-pill paradigm-unsup">Unsupervised</span>
+          <span class="paradigm-pill paradigm-found">Foundation Model</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Evaluation Protocol ────────────────────────────────── -->
+  <section class="section" id="protocol-details">
+    <div class="container">
+      <span class="section-label">Protocol</span>
+      <h2 class="section-title">Evaluation Rules</h2>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Area-Based Split Boundary</h3>
+          <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:0.4rem;line-height:1.65">
+            Training covers 11 areas (527.8M points, 86.1%). Area 9 (OSCG, 15.1M points) is reserved inside the training split when hyperparameter validation is needed. Test Areas 6 (PSU / VSPA-1) and 12 (SPH) totaling 84.9M points (13.9%) must stay strictly held out.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>2. Standard &amp; Long-Tail Metrics</h3>
+          <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:0.4rem;line-height:1.65">
+            Use vote-based smooth testing (<code>test_smooth = 0.95</code>) and report 12-class mIoU alongside <code>Head</code> (RBeam, Pipe, Duct), <code>Common</code> (Tank, IBeam), <code>Tail</code> (Flange, Valve, Elbow, Tee, Pump, Reducer, Strainer), and <code>H-IoU</code>. Unclassified background points are excluded.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>3. Weakly-Supervised Budgets</h3>
+          <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:0.4rem;line-height:1.65">
+            State the exact labeled point ratio used during training (standard budgets: <code>0.01%</code> and <code>0.1%</code>) and document any pseudo-label generation or filtering stage in <code>notes</code>.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>4. Unsupervised &amp; Foundation Models</h3>
+          <p style="font-size:0.87rem;color:var(--text-secondary);margin-top:0.4rem;line-height:1.65">
+            Unsupervised entries must state optimal post-hoc Hungarian matching (as reported for GrowSP). Foundation models must distinguish ground-truth <code>Oracle</code> prompts from realistic <code>One-vs-Rest</code> / prompt-free evaluation.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Citations ──────────────────────────────────────────── -->
+  <section class="section section--band" id="cite">
+    <div class="container">
+      <span class="section-label">BibTeX</span>
+      <h2 class="section-title">Citations</h2>
+      <p class="section-subtitle">
+        Cite the primary Industrial3D preprint when using the dataset or benchmark, and include the relevant baseline/method papers when comparing against those architectures.
+      </p>
+
+      <div class="citation-blocks">
+        <div class="citation-block">
+          <p class="citation-label">Primary — Industrial3D Dataset &amp; Benchmark (arXiv:2603.28660)</p>
+          <div class="citation-box">
+            <pre><code id="bibtex-main">@article{yin2026industrial3d,
+  title   = {Industrial3D: A Water-Treatment TLS Point Cloud Dataset and
+             Cross-Paradigm Benchmark for MEP Scene Understanding},
+  author  = {Yin, Chao and Yue, H. and Han, Q. and Hu, D. and Liang, Z. and
+             Lin, F. and Sun, B. and Wang, B. and Li, M. and Yao, W. and
+             Cheng, Jack C. P.},
+  journal = {arXiv preprint arXiv:2603.28660},
+  year    = {2026},
+  url     = {https://arxiv.org/abs/2603.28660}
+}</code></pre>
+            <button type="button" class="btn-copy" data-copy-target="bibtex-main">Copy</button>
+          </div>
+        </div>
+
+        <div class="citation-block">
+          <p class="citation-label">Companion — Dual Crisis Methods (Boundary-CB, AEI 2027)</p>
+          <div class="citation-box">
+            <pre><code id="bibtex-methods">@article{yin2027resolving,
+  title   = {Resolving Primitive-Sharing Ambiguity in Long-Tailed TLS-Based Industrial
+             MEP Point Cloud Segmentation via Spatial Context Constraints},
+  author  = {Yin, Chao and Han, Qing and Hou, Zhiwei and Liu, Yue and
+             Dai, Anjin and Hu, Hongda and Yang, Ji and Yao, Wei},
+  journal = {Advanced Engineering Informatics},
+  volume  = {77},
+  pages   = {105394},
+  year    = {2027},
+  doi     = {10.1016/j.aei.2026.105394}
+}</code></pre>
+            <button type="button" class="btn-copy" data-copy-target="bibtex-methods">Copy</button>
+          </div>
+        </div>
+
+        <div class="citation-block">
+          <p class="citation-label">Predecessor Dataset — PSNet5 &amp; ResPointNet++ (AutoCon 2021 · 200+ citations · 5-class MEP precursor · <a href="https://github.com/PointCloudYC/ResPointNet2" class="inline-link" target="_blank" rel="noopener noreferrer">GitHub</a>)</p>
+          <div class="citation-box">
+            <pre><code id="bibtex-respp">@article{yin2021,
+  title   = {Automated semantic segmentation of industrial point clouds
+             using ResPointNet++},
+  author  = {Yin, Chao and Wang, Boyu and Gan, Vincent JL and Wang, Mi
+             and Cheng, Jack CP},
+  journal = {Automation in Construction},
+  volume  = {130},
+  pages   = {103874},
+  year    = {2021},
+  doi     = {10.1016/j.autcon.2021.103874}
+}</code></pre>
+            <button type="button" class="btn-copy" data-copy-target="bibtex-respp">Copy</button>
+          </div>
+        </div>
+
+        <div class="citation-block">
+          <p class="citation-label">Prior Work — Weakly-Supervised Industrial Segmentation (AutoCon 2023)</p>
+          <div class="citation-box">
+            <pre><code id="bibtex-sqn">@article{yin2023,
+  title   = {Label-efficient semantic segmentation of large-scale industrial
+             point clouds using weakly supervised learning},
+  author  = {Yin, Chao and Yang, Bo and Cheng, Jack CP and Gan, Vincent JL
+             and Wang, Boyu and Yang, Ji},
+  journal = {Automation in Construction},
+  volume  = {148},
+  pages   = {104757},
+  year    = {2023},
+  issn    = {0926-5805},
+  doi     = {10.1016/j.autcon.2023.104757}
+}</code></pre>
+            <button type="button" class="btn-copy" data-copy-target="bibtex-sqn">Copy</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand-link" style="margin-bottom:0.75rem">
-          <span class="brand-icon">⬡</span>
-          <span class="brand-name">Industrial3D</span>
+        <a href="index.html" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+            <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+            <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+            <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+            <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+            <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+            <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+            <circle cx="16" cy="29" r="2" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
         </a>
         <p class="footer-desc">
-          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
+          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 operational facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
         </p>
       </div>
       <div>
@@ -382,7 +445,7 @@
           <li><a href="index.html"     class="footer-link">Home</a></li>
           <li><a href="dataset.html"   class="footer-link">Dataset &amp; Download</a></li>
           <li><a href="benchmark.html" class="footer-link">Benchmark</a></li>
-          <li><a href="submit.html"    class="footer-link">Submit Results</a></li>
+          <li><a href="submit.html"    class="footer-link">Submit &amp; Cite</a></li>
         </ul>
       </div>
       <div>
@@ -390,15 +453,15 @@
         <ul class="footer-links">
           <li><a href="https://arxiv.org/abs/2603.28660" class="footer-link" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a></li>
           <li><a href="https://github.com/PointCloudYC/Industrial3D" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive (Preview)</a></li>
           <li><a href="submit.html#cite" class="footer-link">Cite</a></li>
-          <li><a href="https://pointcloudyc.github.io" class="footer-link">← Author Homepage</a></li>
+          <li><a href="https://pointcloudyc.github.io" class="footer-link">Chao Yin (Homepage)</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 Industrial3D Authors. Dataset under review — preview materials available.</p>
-      <span class="footer-badge">GPL v3</span>
+      <p class="footer-copy">© 2026–2027 Industrial3D Authors. Dataset under review — preview materials available.</p>
+      <span class="footer-badge">GPL-3.0</span>
     </div>
   </div>
 </footer>

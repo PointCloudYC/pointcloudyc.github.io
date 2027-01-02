@@ -1,262 +1,360 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; media-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta name="theme-color" content="#07091a">
+  <meta name="theme-color" content="#f7f9fc">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <title>Benchmark — Industrial3D</title>
   <link rel="canonical" href="https://pointcloudyc.github.io/industrial3d/benchmark.html">
-  <meta name="description" content="Industrial3D cross-paradigm benchmark leaderboard: 9 methods across fully-supervised, weakly-supervised, unsupervised, and foundation-model settings. Sortable results.">
+  <meta name="description" content="Industrial3D cross-paradigm benchmark leaderboard: all 11 evaluated settings across 9 methods, full 12-class IoU table, Head/Tail/H-IoU breakdown, and ablation studies.">
   <meta name="tdm-reservation" content="1">
   <meta name="tdm-policy" content="https://pointcloudyc.github.io/LICENSE">
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/nav.js" defer></script>
-  <script src="js/leaderboard.js" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=8">
+  <script src="js/nav.js?v=2" defer></script>
+  <script src="js/leaderboard.js?v=3" defer></script>
+  <script src="js/benchmark-widgets.js?v=2" defer></script>
   <script src="../static/js/site-enhance.js" defer></script>
 </head>
 <body>
 
-<!-- ===== READING PROGRESS BAR ===== -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+
 <div id="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
 
-<!-- ===== BACK TO TOP ===== -->
-<button class="back-to-top" id="back-to-top" aria-label="Back to top">
+<button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top">
   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
 </button>
 
-<!-- ===== SECTION DOT-RAIL (desktop only) ===== -->
 <nav class="section-rail" id="section-rail" aria-label="Page sections">
-  <a href="#protocol" data-label="Protocol"></a>
-  <a href="#methods" data-label="All Methods"></a>
-  <a href="#per-class-iou" data-label="Per-Class IoU"></a>
-  <a href="#domain-gap" data-label="Domain Gap"></a>
+  <a href="#protocol" data-label="Protocol" aria-label="Evaluation protocol"></a>
+  <a href="#methods" data-label="Leaderboard" aria-label="Leaderboard"></a>
+  <a href="#visual-analysis" data-label="Visual Analysis" aria-label="Visual Analysis and Method Comparator"></a>
+  <a href="#per-class-iou" data-label="Per-Class IoU" aria-label="Per-Class IoU"></a>
+  <a href="#domain-gap" data-label="Findings &amp; Ablations" aria-label="Findings and Ablations"></a>
 </nav>
 
-<!-- ── Navigation ─────────────────────────────────────────── -->
 <header class="site-header">
-  <nav class="nav-container">
+  <nav class="nav-container" aria-label="Primary">
     <div class="nav-brand">
       <a href="index.html" class="brand-link">
-        <span class="brand-icon">⬡</span>
-        <span class="brand-name">Industrial3D</span>
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+          <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+          <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+          <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+          <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+          <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+          <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+          <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+          <circle cx="16" cy="29" r="2" fill="currentColor"/>
+        </svg>
+        <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
       </a>
     </div>
     <ul class="nav-links" id="navLinks">
-      <li><a href="index.html"      class="nav-link" data-page="index.html">Home</a></li>
-      <li><a href="dataset.html"    class="nav-link" data-page="dataset.html">Dataset</a></li>
-      <li><a href="benchmark.html"  class="nav-link" data-page="benchmark.html">Benchmark</a></li>
-      <li><a href="submit.html"     class="nav-link" data-page="submit.html">Submit</a></li>
+      <li><a href="index.html"     class="nav-link" data-page="index.html">Home</a></li>
+      <li><a href="dataset.html"   class="nav-link" data-page="dataset.html">Dataset</a></li>
+      <li><a href="benchmark.html" class="nav-link" data-page="benchmark.html">Benchmark</a></li>
+      <li><a href="submit.html"    class="nav-link" data-page="submit.html">Submit &amp; Cite</a></li>
     </ul>
     <div class="nav-actions">
-      <a href="../index.html" class="btn-github" aria-label="Author Homepage">
+      <a href="../index.html" class="btn-github" aria-label="Chao Yin's Academic Homepage" title="Chao Yin's Academic Homepage">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-9"/></svg>
-        <span>Author Homepage</span>
+        <span>Chao Yin</span>
       </a>
-      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon-dark">☽</span>
-        <span class="theme-icon-light">☀</span>
+      <button type="button" class="theme-toggle" id="themeToggle" aria-label="Switch to dark theme" aria-pressed="false" title="Switch to dark theme">
+        <svg class="theme-icon-dark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        <svg class="theme-icon-light" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
       </button>
-      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+      <a href="https://github.com/PointCloudYC/Industrial3D" class="btn-github" target="_blank" rel="noopener noreferrer" aria-label="GitHub repository" title="GitHub repository">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.374 0 0 5.373 0 12c0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23A11.509 11.509 0 0 1 12 5.803c1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576C20.566 21.797 24 17.3 24 12c0-6.627-5.373-12-12-12z"/></svg>
         <span>GitHub</span>
       </a>
-      <button class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
+      <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Toggle menu" aria-expanded="false">
         <span></span><span></span><span></span>
       </button>
     </div>
   </nav>
 </header>
 
-<!-- ── Page Hero ─────────────────────────────────────────────── -->
-<div class="page-hero">
-  <div class="page-hero-inner">
-    <span class="section-label">Benchmark</span>
-    <h1 class="page-title">Cross-Paradigm Leaderboard</h1>
-    <p class="page-desc">
-      9 methods evaluated across 4 learning paradigms on the Industrial3D test set (Areas 6 + 12, 84.9M points). Metric: mean IoU (mIoU) over 12 classes via vote-based evaluation.
-    </p>
-  </div>
-</div>
+<main id="main-content">
 
-<!-- ── Evaluation Protocol ───────────────────────────────────── -->
-<section class="section--tight reveal" id="protocol">
-  <div class="container">
-    <div class="protocol-grid">
-      <div class="protocol-item">
-        <div class="protocol-key">Test Set</div>
-        <div class="protocol-value">Areas 6 + 12</div>
-        <div class="protocol-note">84.9M points, 2 areas from different facilities</div>
-      </div>
-      <div class="protocol-item">
-        <div class="protocol-key">Metric</div>
-        <div class="protocol-value">mIoU (12-class)</div>
-        <div class="protocol-note">Mean intersection over union across all classes</div>
-      </div>
-      <div class="protocol-item">
-        <div class="protocol-key">Evaluation</div>
-        <div class="protocol-value">Vote-Based</div>
-        <div class="protocol-note">test_smooth = 0.95, multi-pass inference</div>
-      </div>
-      <div class="protocol-item">
-        <div class="protocol-key">Split Protocol</div>
-        <div class="protocol-value">Area-Based</div>
-        <div class="protocol-note">S3DIS-style, no room-level leakage</div>
-      </div>
-      <div class="protocol-item">
-        <div class="protocol-key">Framework</div>
-        <div class="protocol-value">PyTorch</div>
-        <div class="protocol-note">Unified codebase for all methods; TF methods re-implemented</div>
-      </div>
-      <div class="protocol-item">
-        <div class="protocol-key">Val Set</div>
-        <div class="protocol-value">Area 9</div>
-        <div class="protocol-note">15.1M points, used for hyperparameter selection only</div>
-      </div>
+  <!-- ── Page Hero ──────────────────────────────────────────── -->
+  <div class="page-hero">
+    <div class="page-hero-inner">
+      <span class="section-label">Benchmark</span>
+      <h1 class="page-title">Cross-Paradigm Leaderboard</h1>
+      <p class="page-desc">
+        9 methods (11 evaluated configurations) spanning fully-supervised, weakly-supervised, unsupervised, and zero-shot foundation-model segmentation on Industrial3D test Areas 6 and 12 (84.9M points).
+      </p>
     </div>
   </div>
-</section>
 
-<hr class="divider" style="margin:0">
-
-<!-- ── Leaderboard ───────────────────────────────────────────── -->
-<section class="section reveal" id="methods">
-  <div class="container--wide">
-    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
-      <div>
-        <span class="section-label">Results</span>
-        <h2 class="section-title" style="margin-bottom:0">All Methods</h2>
-      </div>
-      <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
-        <span id="lbLastUpdated" style="font-family:'JetBrains Mono',monospace;font-size:0.72rem;color:var(--text-muted)"></span>
-        <a href="submit.html" class="btn btn-primary btn-sm">+ Submit Result</a>
-      </div>
-    </div>
-
-    <!-- Filter controls -->
-    <div class="lb-controls">
-      <div class="lb-filters">
-        <button class="filter-btn active" data-filter="All">All Paradigms</button>
-        <button class="filter-btn" data-filter="Fully-Supervised">
-          <span class="paradigm-pill paradigm-full" style="pointer-events:none">Fully-Supervised</span>
-        </button>
-        <button class="filter-btn" data-filter="Weakly-Supervised">
-          <span class="paradigm-pill paradigm-weak" style="pointer-events:none">Weakly-Supervised</span>
-        </button>
-        <button class="filter-btn" data-filter="Unsupervised">
-          <span class="paradigm-pill paradigm-unsup" style="pointer-events:none">Unsupervised</span>
-        </button>
-        <button class="filter-btn" data-filter="Foundation Model">
-          <span class="paradigm-pill paradigm-found" style="pointer-events:none">Foundation Model</span>
-        </button>
-      </div>
-      <span class="lb-sort-info" id="sortInfo">sorted by miou ↓</span>
-    </div>
-
-    <!-- Main leaderboard table -->
-    <div class="lb-table-wrapper">
-      <table class="lb-table" aria-label="Industrial3D benchmark results">
-        <thead>
-          <tr>
-            <th style="width:40px;text-align:center">#</th>
-            <th data-sort="method">Method</th>
-            <th data-sort="paradigm">Paradigm</th>
-            <th data-sort="labels">Labels</th>
-            <th data-sort="miou" style="min-width:160px">mIoU (%)</th>
-            <th data-sort="oa">OA (%)</th>
-            <th data-sort="year">Year</th>
-            <th>Code / Status</th>
-          </tr>
-        </thead>
-        <tbody id="lbTbody">
-          <tr>
-            <td colspan="8" style="text-align:center;padding:3rem;color:var(--text-muted)">
-              Loading results…
-            </td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted)">
-      Click column headers to sort. Results verified by the Industrial3D team. OA = overall accuracy. — = not reported.
-    </p>
-  </div>
-</section>
-
-<!-- ── Per-class IoU ─────────────────────────────────────────── -->
-<section class="section reveal" id="per-class-iou" style="padding-top:0">
-  <div class="container--wide" id="perClassSection">
-    <span class="section-label">Per-Class Breakdown</span>
-    <h2 class="section-title">Per-Class IoU (12 Classes)</h2>
-    <p class="section-subtitle">
-      Vote-based per-class IoU for methods with full results available. Head classes dominate performance; tail classes (Reducer, Strainer, Pump, Elbow, Tee) remain near zero for most methods.
-    </p>
-
-    <div class="perclass-wrapper">
-      <table class="perclass-table" aria-label="Per-class IoU breakdown">
-        <thead id="pcThead"></thead>
-        <tbody id="pcTbody">
-          <tr><td colspan="14" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading…</td></tr>
-        </tbody>
-      </table>
-    </div>
-
-    <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted)">
-      <span style="color:var(--accent)">Cyan</span> = best per class among listed methods.
-      <span style="color:var(--text-muted)">0.00</span> = zero IoU on that class.
-      Only vote-based (smooth test) results shown.
-    </p>
-  </div>
-</section>
-
-<!-- ── Gap Analysis ───────────────────────────────────────────── -->
-<section class="section reveal" id="domain-gap" style="padding-top:0">
-  <div class="container">
-    <span class="section-label">Key Finding</span>
-    <h2 class="section-title">The Domain Transfer Gap</h2>
-
-    <div class="gap-callout">
-      <div class="gap-number">39.95 pp</div>
-      <div class="gap-desc">
-        <p>
-          <strong>Best supervised method (Boundary-CB): 55.74% mIoU</strong><br>
-          <strong>Best zero-shot foundation model (Point-SAM One-vs-Rest): 15.79% mIoU</strong>
-        </p>
-        <p style="margin-top:0.75rem">
-          A <strong>39.95 percentage-point gap</strong> quantifies the unresolved industrial domain transfer challenge. Even the oracle Point-SAM (21.08%) — given GT mask proposals — trails the best supervised method by 34.66 pp. This gap arises from the dual crisis: foundation models trained on architectural/outdoor data are ill-equipped to distinguish geometrically ambiguous MEP fittings under extreme class imbalance.
-        </p>
-        <p style="margin-top:0.75rem;font-size:0.875rem;color:var(--text-muted)">
-          Remarkably, <strong>SQN with only 0.1% labels (44.29%)</strong> outperforms fully-supervised RandLA-Net (39.83%), suggesting that the inductive bias of sparse-label training may be better suited to this domain than dense supervision with vanilla architectures.
-        </p>
+  <!-- ── Evaluation Protocol Strip ──────────────────────────── -->
+  <section class="section--tight" id="protocol">
+    <div class="container">
+      <div class="protocol-grid">
+        <div class="protocol-item">
+          <div class="protocol-key">Test Set</div>
+          <div class="protocol-value">Areas 6 + 12</div>
+          <div class="protocol-note">84.9M points (13.9%), unseen water-plant areas</div>
+        </div>
+        <div class="protocol-item">
+          <div class="protocol-key">Train / Tuning</div>
+          <div class="protocol-value">11 Areas (527.8M)</div>
+          <div class="protocol-note">Area 9 (15.1M) reserved when validation tuning</div>
+        </div>
+        <div class="protocol-item">
+          <div class="protocol-key">Metrics</div>
+          <div class="protocol-value">mIoU &amp; H-IoU</div>
+          <div class="protocol-note">12-class mean IoU plus Head (3) / Tail (7) balance</div>
+        </div>
+        <div class="protocol-item">
+          <div class="protocol-key">Inference</div>
+          <div class="protocol-value">Vote-Based</div>
+          <div class="protocol-note">Multi-pass smoothing (<code>test_smooth = 0.95</code>)</div>
+        </div>
+        <div class="protocol-item">
+          <div class="protocol-key">Split Rule</div>
+          <div class="protocol-value">Area-Based</div>
+          <div class="protocol-note">S3DIS convention preventing room-level leakage</div>
+        </div>
+        <div class="protocol-item">
+          <div class="protocol-key">Codebase</div>
+          <div class="protocol-value">Unified PyTorch</div>
+          <div class="protocol-note">TensorFlow methods ported and parity-validated</div>
+        </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<!-- ── Call to Action ─────────────────────────────────────────── -->
-<section class="section--tight reveal" style="background:var(--bg-surface);border-top:1px solid var(--border-faint);border-bottom:1px solid var(--border-faint)">
-  <div class="container" style="text-align:center">
-    <h3 style="margin-bottom:0.75rem">Have better results?</h3>
-    <p style="color:var(--text-secondary);margin:0 auto 1.5rem;max-width:48ch">
-      Submit your method's results to the leaderboard. We welcome results from all paradigms, including few-shot, semi-supervised, and multi-modal approaches.
-    </p>
-    <a href="submit.html" class="btn btn-primary">Submit Results →</a>
-  </div>
-</section>
+  <!-- ── Main Leaderboard ───────────────────────────────────── -->
+  <section class="section section--band" id="methods">
+    <div class="container--wide">
+      <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.25rem">
+        <div>
+          <span class="section-label">Leaderboard</span>
+          <h2 class="section-title" style="margin-bottom:0">All Evaluated Configurations</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.85rem;flex-wrap:wrap">
+          <span id="lbLastUpdated" style="font-family:'JetBrains Mono',monospace;font-size:0.74rem;color:var(--text-muted)"></span>
+          <a href="submit.html" class="btn btn-outline btn-sm">Submission Protocol</a>
+        </div>
+      </div>
 
-<!-- ── Footer ──────────────────────────────────────────────── -->
+      <div class="lb-controls">
+        <div class="lb-filters" role="group" aria-label="Filter by learning paradigm">
+          <button type="button" class="filter-btn active" data-filter="All" aria-pressed="true">All (11)</button>
+          <button type="button" class="filter-btn" data-filter="Fully-Supervised" aria-pressed="false">Fully-Supervised (6)</button>
+          <button type="button" class="filter-btn" data-filter="Weakly-Supervised" aria-pressed="false">Weakly-Supervised (2)</button>
+          <button type="button" class="filter-btn" data-filter="Unsupervised" aria-pressed="false">Unsupervised (1)</button>
+          <button type="button" class="filter-btn" data-filter="Foundation Model" aria-pressed="false">Foundation Model (2)</button>
+        </div>
+        <span class="lb-sort-info" id="sortInfo" aria-live="polite">Sorted by mIoU ↓</span>
+      </div>
+
+      <div class="lb-table-wrapper">
+        <table class="lb-table" aria-label="Industrial3D benchmark leaderboard">
+          <thead>
+            <tr>
+              <th style="width:38px;text-align:center">#</th>
+              <th data-sort="method">Method</th>
+              <th data-sort="paradigm">Paradigm</th>
+              <th data-sort="labels">Labels</th>
+              <th data-sort="miou" style="min-width:130px">mIoU (%)</th>
+              <th data-sort="headMiou">Head (%)</th>
+              <th data-sort="tailMiou">Tail (%)</th>
+              <th data-sort="hIou">H-IoU (%)</th>
+              <th data-sort="oa">OA (%)</th>
+              <th data-sort="year">Year</th>
+              <th>Code</th>
+            </tr>
+          </thead>
+          <tbody id="lbTbody">
+            <tr>
+              <td colspan="11" style="text-align:center;padding:2.5rem;color:var(--text-muted)">
+                Loading leaderboard results…
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted)">
+        Click any column header (or press Enter/Space) to sort. Head (3) = RBeam, Pipe, Duct; Tail (7) = Flange, Valve, Elbow, Tee, Pump, Reducer, Strainer; H-IoU = harmonic mean of Head and Tail mIoU.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Visual Analysis: Scatter + Method Comparator ───────── -->
+  <section class="section" id="visual-analysis">
+    <div class="container--wide">
+      <span class="section-label">Interactive Diagnostics</span>
+      <h2 class="section-title">Head-vs-Tail Trade-Off &amp; Method Comparator</h2>
+      <p class="section-subtitle">
+        Inspect how every baseline balances Head (3) vs. Tail (7) classes along dashed iso-H-IoU contours, or diff any two configurations across all 12 classes.
+      </p>
+
+      <div class="bench-widgets-grid">
+        <div class="scatter-card">
+          <div class="widget-head">
+            <h3>Head vs. Tail mIoU &amp; Iso-H-IoU Contours</h3>
+          </div>
+          <div class="scatter-legend" aria-label="Paradigm colors">
+            <span class="scatter-legend-item"><span class="scatter-swatch pt-full"></span>Fully-Supervised</span>
+            <span class="scatter-legend-item"><span class="scatter-swatch pt-weak"></span>Weakly-Supervised</span>
+            <span class="scatter-legend-item"><span class="scatter-swatch pt-unsup"></span>Unsupervised</span>
+            <span class="scatter-legend-item"><span class="scatter-swatch pt-found"></span>Foundation Model</span>
+          </div>
+          <div id="scatterContainer"></div>
+          <div class="scatter-readout" id="scatterReadout" aria-live="polite">
+            Hover any point for metrics; click a point to load it as Method A in the comparator.
+          </div>
+        </div>
+
+        <div class="comparator-card" id="comparatorContainer">
+          <div class="widget-head">
+            <h3>Head-to-Head Class Comparator (Method A − B)</h3>
+          </div>
+
+          <div class="preset-pills" role="group" aria-label="Comparison insight presets">
+            <button type="button" class="filter-btn active" data-cmp-preset="domain-gap" aria-pressed="true">Domain Gap</button>
+            <button type="button" class="filter-btn" data-cmp-preset="transformer" aria-pressed="false">Transformer Collapse</button>
+            <button type="button" class="filter-btn" data-cmp-preset="sparse-win" aria-pressed="false">Sparse Win</button>
+            <button type="button" class="filter-btn" data-cmp-preset="long-tail" aria-pressed="false">Long-Tail Gain</button>
+          </div>
+
+          <div class="cmp-selects">
+            <div class="cmp-select-group">
+              <label for="cmpSelectA">Method A</label>
+              <select id="cmpSelectA" class="cmp-select"></select>
+            </div>
+            <span class="mono" style="font-size:0.78rem;color:var(--text-muted);padding-top:1rem">vs</span>
+            <div class="cmp-select-group">
+              <label for="cmpSelectB">Method B</label>
+              <select id="cmpSelectB" class="cmp-select"></select>
+            </div>
+          </div>
+
+          <div class="delta-grid" id="cmpDeltaGrid"></div>
+          <div class="diverge-list" id="cmpDivergeList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Per-Class IoU Breakdown ────────────────────────────── -->
+  <section class="section section--band" id="per-class-iou">
+    <div class="container--wide" id="perClassSection">
+      <span class="section-label">Per-Class Breakdown</span>
+      <h2 class="section-title">Complete 12-Class IoU Across Tiers</h2>
+      <p class="section-subtitle">
+        Classes are ordered by frequency tier (Head → Common → Tail) to expose tail-class collapse. Table follows the active paradigm filter and sort order above.
+      </p>
+
+      <div class="perclass-wrapper">
+        <table class="perclass-table" aria-label="Per-class IoU breakdown ordered by frequency tier">
+          <thead id="pcThead"></thead>
+          <tbody id="pcTbody">
+            <tr><td colspan="16" style="text-align:center;padding:2rem;color:var(--text-muted)">Loading per-class results…</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <p style="margin-top:0.75rem;font-size:0.78rem;color:var(--text-muted)">
+        Highlighted blue values indicate the best score in each column among the displayed rows; dimmed <code>0.00</code> values mark total class collapse.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── Key Findings & Ablations ───────────────────────────── -->
+  <section class="section" id="domain-gap">
+    <div class="container">
+      <span class="section-label">Analysis &amp; Ablations</span>
+      <h2 class="section-title">Key Benchmark Findings</h2>
+
+      <div class="gap-callout">
+        <div class="gap-number">39.95 pp</div>
+        <div class="gap-desc">
+          <p>
+            <strong>Supervised Boundary-CB (55.74% mIoU) vs. Zero-Shot Point-SAM One-vs-Rest (15.79% mIoU).</strong> Even Oracle Point-SAM (21.08%) given ground-truth mask prompts trails by 34.66 pp. The small 5.29 pp prompt sensitivity gap confirms that 3D foundation encoders trained on architectural scenes lack industrial MEP representations—requiring encoder adaptation rather than prompt engineering alone.
+          </p>
+          <p>
+            Meanwhile, <strong>SQN with 0.1% labels (44.29%)</strong> surpasses fully-supervised <strong>RandLA-Net (39.83%)</strong> within the same backbone family, reducing the train–validation overfitting gap from 45.6 pp to 37.0 pp.
+          </p>
+        </div>
+      </div>
+
+      <div class="ablation-grid">
+        <div class="data-table-wrapper">
+          <table class="data-table" aria-label="Long-tail loss ablation on ResPointNet++">
+            <thead>
+              <tr>
+                <th>Loss Setting (Table 12)</th>
+                <th class="num">mIoU</th>
+                <th class="num">Head</th>
+                <th class="num">Tail</th>
+                <th class="num">H-IoU</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>ResPointNet++ (Baseline)</td><td class="num">52.48</td><td class="num">87.28</td><td class="num">24.32</td><td class="num">38.04</td></tr>
+              <tr><td>+ CB + Focal Loss</td><td class="num">54.09</td><td class="num">87.39</td><td class="num">26.97</td><td class="num">41.21</td></tr>
+              <tr class="row-highlight"><td>+ Boundary-CB (k=64)</td><td class="num">55.74</td><td class="num">88.14</td><td class="num">29.59</td><td class="num">44.31</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="data-table-wrapper">
+          <table class="data-table" aria-label="Weakly-supervised SQN ablation at 0.1% labels">
+            <thead>
+              <tr>
+                <th>SQN 0.1% Setting (Table 13)</th>
+                <th class="num">S3DIS A5</th>
+                <th class="num">Ind.3D</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Base (single-pass)</td><td class="num">54.41</td><td class="num">40.11</td></tr>
+              <tr class="row-highlight"><td>+ TTA voting (test_smooth = 0.95)</td><td class="num">57.52</td><td class="num">44.29</td></tr>
+              <tr><td>+ PL retraining (single-pass)</td><td class="num">57.55</td><td class="num">35.46</td></tr>
+              <tr><td>+ TTA + PL retraining (voting)</td><td class="num">60.55</td><td class="num">39.45</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <p style="margin-top:0.85rem;font-size:0.8rem;color:var(--text-muted)">
+        Note: Global pseudo-label (PL) retraining improves S3DIS (+3.03 pp after voting) but degrades Industrial3D due to rare-class and boundary noise (a later stratified PL variant reaches 40.59%, still below voting SQN at 44.29%).
+      </p>
+    </div>
+  </section>
+
+</main>
+
 <footer class="site-footer">
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-brand">
-        <a href="index.html" class="brand-link" style="margin-bottom:0.75rem">
-          <span class="brand-icon">⬡</span>
-          <span class="brand-name">Industrial3D</span>
+        <a href="index.html" class="brand-link">
+          <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <polygon points="16 3 27 9.3 16 15.6 5 9.3" fill="currentColor" fill-opacity="0.16"/>
+            <polygon points="5 9.3 16 15.6 16 29 5 22.7" fill="currentColor" fill-opacity="0.07"/>
+            <path d="M16 3 27 9.3v13.4L16 29 5 22.7V9.3L16 3Z" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/>
+            <path d="M5 9.3 16 15.6 27 9.3M16 15.6V29" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-opacity="0.72"/>
+            <circle cx="16" cy="3" r="2.2" fill="currentColor"/>
+            <circle cx="27" cy="9.3" r="2.2" class="brand-node-pipe"/>
+            <circle cx="5" cy="22.7" r="2.2" class="brand-node-pipe"/>
+            <circle cx="16" cy="15.6" r="2.5" class="brand-node-valve"/>
+            <circle cx="16" cy="29" r="2" fill="currentColor"/>
+          </svg>
+          <span class="brand-name">Industrial<span class="brand-accent">3D</span></span>
         </a>
         <p class="footer-desc">
-          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
+          Water-treatment TLS point-cloud dataset and cross-paradigm benchmark from 7 operational facilities in Hong Kong. Preview materials available; full release upon journal acceptance.
         </p>
       </div>
       <div>
@@ -265,7 +363,7 @@
           <li><a href="index.html"     class="footer-link">Home</a></li>
           <li><a href="dataset.html"   class="footer-link">Dataset &amp; Download</a></li>
           <li><a href="benchmark.html" class="footer-link">Benchmark</a></li>
-          <li><a href="submit.html"    class="footer-link">Submit Results</a></li>
+          <li><a href="submit.html"    class="footer-link">Submit &amp; Cite</a></li>
         </ul>
       </div>
       <div>
@@ -273,15 +371,15 @@
         <ul class="footer-links">
           <li><a href="https://arxiv.org/abs/2603.28660" class="footer-link" target="_blank" rel="noopener noreferrer">Paper (arXiv)</a></li>
           <li><a href="https://github.com/PointCloudYC/Industrial3D" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive</a></li>
+          <li><a href="https://drive.google.com/drive/folders/1T6viLM-SKrDZBCaoKghgld2pIyRq6XLZ" class="footer-link" target="_blank" rel="noopener noreferrer">Google Drive (Preview)</a></li>
           <li><a href="submit.html#cite" class="footer-link">Cite</a></li>
-          <li><a href="https://pointcloudyc.github.io" class="footer-link">← Author Homepage</a></li>
+          <li><a href="https://pointcloudyc.github.io" class="footer-link">Chao Yin (Homepage)</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-bottom">
-      <p class="footer-copy">© 2026 Industrial3D Authors. Dataset under review — preview materials available.</p>
-      <span class="footer-badge">GPL v3</span>
+      <p class="footer-copy">© 2026–2027 Industrial3D Authors. Dataset under review — preview materials available.</p>
+      <span class="footer-badge">GPL-3.0</span>
     </div>
   </div>
 </footer>
